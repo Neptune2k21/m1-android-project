@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 211" width="19" height="211">
+  <!-- le couteau : lame, mitre et manche à rivets -->
+  <g transform="translate(-324 -253)">
+    <path d="M326,261 A2.74,2.74 0 0,1 330.98,259.84 L337.48,269.37 A26,26 0 0,1 342,284.02 L342,364 A2,2 0 0,1 340,366 L327,366 A2,2 0 0,1 325,364 L325,268.71 A10,10 0 0,1 325.1,267.3 Z" fill="#AEBCB3" stroke="#8C9B92" stroke-width="1"/>
+    <rect x="336.75" y="281" width="2.5" height="66" rx="1.25" fill="#FFFFFF" opacity="0.45"/>
+    <rect x="325.5" y="363.5" width="17" height="7" rx="3" fill="#7C8B82"/>
+    <rect x="326.5" y="367" width="15" height="96" rx="7.5" fill="#0F1F17"/>
+    <g fill="#9DB1A5">
+      <circle cx="334" cy="396" r="1.75"/>
+      <circle cx="334" cy="434" r="1.75"/>
+    </g>
+  </g>
+</svg>

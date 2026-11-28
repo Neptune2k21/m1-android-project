@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Généré depuis design/illustrations/table/table-fourchette.svg par vers_drawable.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="61.244dp"
+    android:height="200dp"
+    android:viewportWidth="64"
+    android:viewportHeight="209">
+    <group
+        android:translateX="-24"
+        android:translateY="-255">
+        <path
+            android:pathData="M31,280 H81 A6,6 0 0 1 87,286 V450 A6,6 0 0 1 81,456 H31 A6,6 0 0 1 25,450 V286 A6,6 0 0 1 31,280 Z"
+            android:fillColor="#EFDFE0" />
+        <path
+            android:pathData="M32.25,280 H35.75 V456 H32.25 Z"
+            android:fillColor="#D08B96" />
+        <path
+            android:pathData="M76.25,280 H79.75 V456 H76.25 Z"
+            android:fillColor="#D08B96" />
+        <path
+            android:pathData="M56,280 H81 A6,6 0 0 1 87,286 V450 A6,6 0 0 1 81,456 H56 Z"
+            android:fillColor="#0F1F17"
+            android:fillAlpha="0.06" />
+        <path
+            android:pathData="M45.5,265.2 A2.2,2.2 0 0,1 47.7,263 L70.3,263 A2.2,2.2 0 0,1 72.5,265.2 L72.5,309.49 A9,9 0 0,1 72,312.43 L64.11,335.25 A10,10 0 0,0 63.56,338.85 L64.5,366.97 A30,30 0 0,1 64.5,367.03 L67.24,454.75 A8,8 0 0,1 59.25,463 L58.75,463 A8,8 0 0,1 50.76,454.75 L53.5,367.03 A30,30 0 0,1 53.5,366.97 L54.44,338.85 A10,10 0 0,0 53.89,335.25 L46,312.43 A9,9 0 0,1 45.5,309.49 Z"
+            android:fillColor="#0F1F17"
+            android:fillAlpha="0.1" />
+        <path
+            android:pathData="M42.5,258.2 A2.2,2.2 0 0,1 44.7,256 L44.8,256 A2.2,2.2 0 0,1 47,258.2 L47,290.6 A1.4,1.4 0 0,0 48.4,292 L48.6,292 A1.4,1.4 0 0,0 50,290.6 L50,258.2 A2.2,2.2 0 0,1 52.2,256 L52.3,256 A2.2,2.2 0 0,1 54.5,258.2 L54.5,290.6 A1.4,1.4 0 0,0 55.9,292 L56.1,292 A1.4,1.4 0 0,0 57.5,290.6 L57.5,258.2 A2.2,2.2 0 0,1 59.7,256 L59.8,256 A2.2,2.2 0 0,1 62,258.2 L62,290.6 A1.4,1.4 0 0,0 63.4,292 L63.6,292 A1.4,1.4 0 0,0 65,290.6 L65,258.2 A2.2,2.2 0 0,1 67.2,256 L67.3,256 A2.2,2.2 0 0,1 69.5,258.2 L69.5,302.49 A9,9 0 0,1 69,305.43 L61.11,328.25 A10,10 0 0,0 60.56,331.85 L61.5,359.97 A30,30 0 0,1 61.5,360.03 L64.24,447.75 A8,8 0 0,1 56.25,456 L55.75,456 A8,8 0 0,1 47.76,447.75 L50.5,360.03 A30,30 0 0,1 50.5,359.97 L51.44,331.85 A10,10 0 0,0 50.89,328.25 L43,305.43 A9,9 0 0,1 42.5,302.49 Z"
+            android:fillColor="#AEBCB3"
+            android:strokeColor="#8C9B92"
+            android:strokeWidth="1" />
+        <path
+            android:pathData="M54,367 H54 A1.25,1.25 0 0 1 55.25,368.25 V427.75 A1.25,1.25 0 0 1 54,429 H54 A1.25,1.25 0 0 1 52.75,427.75 V368.25 A1.25,1.25 0 0 1 54,367 Z"
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.45" />
+        <group
+            android:translateX="50"
+            android:translateY="312"
+            android:rotation="17.19">
+            <path
+                android:pathData="M0,-7 H0 A1,1 0 0 1 1,-6 V6 A1,1 0 0 1 0,7 H0 A1,1 0 0 1 -1,6 V-6 A1,1 0 0 1 0,-7 Z"
+                android:fillColor="#FFFFFF"
+                android:fillAlpha="0.45" />
+        </group>
+    </group>
+</vector>
