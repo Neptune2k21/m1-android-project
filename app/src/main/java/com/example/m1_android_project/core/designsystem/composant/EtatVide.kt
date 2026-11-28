@@ -1,19 +1,25 @@
 package com.example.m1_android_project.core.designsystem.composant
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.example.m1_android_project.R
 import com.example.m1_android_project.core.designsystem.theme.Planche
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
 
-/** Liste vide ->la table vide, une rubrique, un titre, un texte et l'action qui la remplit */
+/** Liste vide ->la carte blanche, une rubrique, un titre, un texte et l'action qui la remplit */
 @Composable
 fun EtatVide(
     rubrique: String,
@@ -22,7 +28,7 @@ fun EtatVide(
     modifier: Modifier = Modifier,
     action: String? = null,
     onAction: () -> Unit = {},
-    illustration: (@Composable () -> Unit)? = { TableVide() },
+    illustration: Painter? = painterResource(R.drawable.illustration_etat_carte_blanche),
 ) {
     val espacements = TableTheme.espacements
 
@@ -30,7 +36,7 @@ fun EtatVide(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(espacements.l),
     ) {
-        illustration?.invoke()
+        if (illustration != null) Image(illustration, contentDescription = null, modifier = Modifier.size(TailleIllustration))
         Column {
             Rubrique(rubrique)
             Text(
@@ -49,6 +55,8 @@ fun EtatVide(
         if (action != null) BoutonSecondaire(action, onClick = onAction)
     }
 }
+
+private val TailleIllustration = 112.dp
 
 @ThemePreviews
 @Composable
