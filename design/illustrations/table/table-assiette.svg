@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 214" width="214" height="214">
+  <!-- le plat du splash : spaghettis à la tomate, parmesan et une feuille de basilic -->
+  <g transform="translate(-88 -238)">
+    <circle cx="195" cy="345" r="107" fill="#FFFFFF"/>
+    <circle cx="195" cy="345" r="76" fill="none" stroke="#E3E8E4" stroke-width="1.5"/>
+    <circle cx="195" cy="345" r="75" fill="#F6F8F6"/>
+    <!-- le nid de pâtes -->
+    <ellipse cx="195" cy="345" rx="62" ry="59" fill="#F6D27E"/>
+    <g fill="none" stroke="#E7B552" stroke-width="2.4" stroke-linecap="round">
+      <path d="M247.54,361.25 A55,49 17.19 1,1 225.01,305.5"/>
+      <path d="M219.32,384.89 A47,41 63.03 1,1 239.34,338.26"/>
+      <path d="M223.19,370.02 A39,35 34.38 1,1 219.74,327.33"/>
+      <path d="M189.96,377.19 A31,26 103.13 1,1 218.9,361.95"/>
+      <path d="M207.3,360.02 A23,20 51.57 1,1 212.32,335.74"/>
+      <path d="M169.99,390.23 A51,45 126.05 1,1 225.33,386.93"/>
+      <path d="M151.48,360.4 A43,38 160.43 1,1 191.59,384.5"/>
+    </g>
+    <g fill="none" stroke="#FFF2C9" stroke-width="1.2" stroke-linecap="round">
+      <path d="M229,385.66 A55,49 17.19 0,1 140.55,344.01"/>
+      <path d="M205.42,382.79 A39,35 34.38 0,1 154.28,335.98"/>
+      <path d="M195.36,363.88 A23,20 51.57 0,1 174.56,328.71"/>
+      <path d="M151.74,336.61 A43,38 160.43 0,1 226.6,321.24"/>
+    </g>
+    <!-- la sauce -->
+    <path d="M223,345 C222.21,354.97 217.68,358.87 210,362.5 C202.32,366.13 195.72,367.77 187,364 C178.28,360.23 177.07,355.44 176,346 C174.93,336.56 177.74,330.33 185,325 C192.26,319.67 198.08,319.74 207,323 C215.92,326.26 223.79,335.03 223,345 Z" fill="#C8412E"/>
+    <ellipse cx="194" cy="338" rx="8.5" ry="7.5" fill="#E0664D"/>
+    <ellipse cx="0" cy="0" rx="4" ry="2" fill="#FFFFFF" opacity="0.6" transform="translate(191 334) rotate(-34.38)"/>
+    <!-- copeaux de parmesan -->
+    <g fill="#FFF6DC">
+      <rect x="-3.5" y="-1.8" width="7" height="3.6" rx="1" transform="translate(169 341) rotate(22.92)"/>
+      <rect x="-3.5" y="-1.8" width="7" height="3.6" rx="1" transform="translate(227 337) rotate(-34.38)"/>
+      <rect x="-3" y="-1.7" width="6" height="3.4" rx="1" transform="translate(193 373) rotate(68.75)"/>
+      <rect x="-3" y="-1.7" width="6" height="3.4" rx="1" transform="translate(219 367) rotate(11.46)"/>
+      <rect x="-3" y="-1.7" width="6" height="3.4" rx="1" transform="translate(183 316) rotate(-17.19)"/>
+      <rect x="-2.5" y="-1.5" width="5" height="3" rx="1" transform="translate(205 339) rotate(51.57)"/>
+    </g>
+    <!-- la feuille qui reste sur le plat -->
+    <g transform="translate(168 365) rotate(-63.03) scale(0.8)">
+      <path d="M0,-21 C14.04,-13.33 14.04,13.33 0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z" fill="#0F1F17" opacity="0.15" transform="translate(2 3)"/>
+      <path d="M0,-21 C14.04,-13.33 14.04,13.33 0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z" fill="#16764A"/>
+      <path d="M0,-21 L0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z" fill="#0E5C39"/>
+      <g fill="#FFFFFF" opacity="0.3">
+        <rect x="-0.7" y="-16" width="1.4" height="32"/>
+        <rect x="-0.5" y="-4" width="1" height="8" transform="translate(-3 -9) rotate(-45.84)"/>
+        <rect x="-0.5" y="-4" width="1" height="8" transform="translate(3 -9) rotate(45.84)"/>
+        <rect x="-0.5" y="-4.5" width="1" height="9" transform="translate(-3.5 -1) rotate(-45.84)"/>
+        <rect x="-0.5" y="-4.5" width="1" height="9" transform="translate(3.5 -1) rotate(45.84)"/>
+      </g>
+    </g>
+  </g>
+</svg>

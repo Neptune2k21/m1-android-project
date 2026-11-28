@@ -1,5 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="app_name">m1-android-project</string>
+    <string name="langue" translatable="false">fr</string>
     <string name="mention_sanitaire">Un verre, ça va. Trois verres, c\'est l\'onglet Accords.</string>
 
     <string name="onglet_carte">Carte</string>
@@ -15,4 +16,34 @@
     <string name="fiche_titre">Fiche %1$s</string>
 
     <string name="etape_sur">Étape %1$d sur %2$d, %3$s</string>
+
+    <string name="portions_unite">pers.</string>
+    <string name="portions_moins">Une personne de moins</string>
+    <string name="portions_plus">Une personne de plus</string>
+    <string name="chargement_table">On dresse la table</string>
+    <string name="favori">Favori</string>
+    <string name="favori_oui">Dans vos favoris</string>
+    <string name="favori_non">Pas dans vos favoris</string>
+    <string name="carte_du_jour">Carte du %1$s</string>
+
+    <string name="reessayer">Réessayer</string>
+    <string name="erreur_hors_ligne">Hors ligne</string>
+    <string name="erreur_hors_ligne_titre">Pas de réseau, pas de service.</string>
+    <string name="erreur_hors_ligne_texte">Cette page n\'a pas encore été enregistrée. Reconnectez-vous puis réessayez.</string>
+    <string name="erreur_delai">Délai dépassé</string>
+    <string name="erreur_delai_titre">La cuisine tarde à répondre.</string>
+    <string name="erreur_delai_texte">Le serveur met trop de temps à répondre. Réessayez dans un instant.</string>
+    <string name="erreur_serveur">Service interrompu</string>
+    <string name="erreur_serveur_titre">La carte n\'a pas pu s\'écrire.</string>
+    <string name="erreur_serveur_texte">Le serveur ne répond pas correctement. Réessayez un peu plus tard.</string>
+    <string name="bandeau_hors_ligne">Hors ligne</string>
+    <string name="bandeau_hors_ligne_message">Vous voyez la dernière version enregistrée.</string>
+    <string name="bandeau_rafraichir">Impossible de rafraîchir</string>
+    <string name="bandeau_delai_message">Le serveur tarde à répondre, voici la dernière version enregistrée.</string>
+    <string name="bandeau_serveur_message">Le serveur ne répond pas, voici la dernière version enregistrée.</string>
+    <plurals name="portions">
+        <item quantity="one">%d personne</item>
+        <item quantity="many">%d de personnes</item>
+        <item quantity="other">%d personnes</item>
+    </plurals>
 </resources>
