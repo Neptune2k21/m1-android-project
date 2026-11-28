@@ -36,6 +36,26 @@ class EtatsTest {
     }
 
     @Test
+    fun lEtatVideAnnonceSonTitreEtProposeSonAction() {
+        var clics = 0
+        regle.setContent {
+            TableTheme {
+                EtatVide(
+                    rubrique = "Vos favoris",
+                    titre = "La carte est encore blanche.",
+                    texte = "Touchez le cœur d'un plat pour l'inscrire ici.",
+                    action = "Voir la carte du jour",
+                    onAction = { clics++ },
+                )
+            }
+        }
+
+        regle.onNodeWithText("La carte est encore blanche.").assert(isHeading())
+        regle.onNodeWithText("Voir la carte du jour").assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(1, clics)
+    }
+
+    @Test
     fun laDateDuBandeauEstUnTitre() {
         regle.setContent {
             TableTheme { BandeauDate(LocalDate.of(2026, 11, 5), meteo = "13° éclaircies") }

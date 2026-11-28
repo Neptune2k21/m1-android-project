@@ -88,12 +88,21 @@ fun BandeauDate(
     modifier: Modifier = Modifier,
     meteo: String? = null,
 ) {
+    val langue = langueDesTextes()
+    val jour = remember(date, langue) { date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", langue)) }
+    Rubrique(stringResource(R.string.carte_du_jour, jour), modifier, droite = meteo)
+}
+
+/** Intitulé en capitales entre un filet épais et un filet fin */
+@Composable
+internal fun Rubrique(
+    texte: String,
+    modifier: Modifier = Modifier,
+    droite: String? = null,
+) {
     val couleurs = TableTheme.couleurs
     val espacements = TableTheme.espacements
-    // La langue des textes de l'app et non celle du téléphone
-    val langue = Locale.forLanguageTag(stringResource(R.string.langue))
-    val jour = remember(date, langue) { date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", langue)) }
-    val carte = stringResource(R.string.carte_du_jour, jour)
+    val langue = langueDesTextes()
 
     Column(modifier.fillMaxWidth()) {
         HorizontalDivider(thickness = espacements.filetFort, color = couleurs.filetFort)
@@ -104,18 +113,18 @@ fun BandeauDate(
         ) {
             // En capitales à l'écran mais lu normalement par TalkBack
             Text(
-                text = carte.uppercase(langue),
+                text = texte.uppercase(langue),
                 modifier = Modifier.weight(1f).semantics {
-                    contentDescription = carte
+                    contentDescription = texte
                     heading()
                 },
                 style = TableTheme.typo.rubrique,
                 color = couleurs.texte,
             )
-            if (meteo != null) {
+            if (droite != null) {
                 Text(
-                    text = meteo.uppercase(langue),
-                    modifier = Modifier.semantics { contentDescription = meteo },
+                    text = droite.uppercase(langue),
+                    modifier = Modifier.semantics { contentDescription = droite },
                     style = TableTheme.typo.rubrique,
                     color = couleurs.texte,
                 )
@@ -124,6 +133,10 @@ fun BandeauDate(
         HorizontalDivider(thickness = espacements.filet, color = couleurs.filet)
     }
 }
+
+/** La langue des textes de l'app et non celle du téléphone */
+@Composable
+private fun langueDesTextes(): Locale = Locale.forLanguageTag(stringResource(R.string.langue))
 
 private val TaillePastille = 8.dp
 

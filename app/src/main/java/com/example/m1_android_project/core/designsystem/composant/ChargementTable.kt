@@ -104,6 +104,32 @@ private fun TableQuiSeDresse(modifier: Modifier) {
     }
 }
 
+/** Le set sans rien dessus que la feuille ->rien à servir pour l'instant */
+@Composable
+fun TableVide(modifier: Modifier = Modifier) {
+    val feuille = painterResource(R.drawable.illustration_table_feuille)
+    val couleurs = TableTheme.couleurs
+    val nappe = if (couleurs.fond.luminance() < 0.5f) NappeSombre else NappeClaire
+
+    Canvas(modifier.size(TailleTableVide)) {
+        val k = size.minDimension / Cote
+        nappe(nappe, k) {
+            // Feuille doublée pour rester lisible sur un petit set
+            val pivot = PivotFeuille * 2f
+            poser(
+                peintre = feuille,
+                coin = Offset(Cote / 2, Cote / 2) - pivot,
+                tailleDessin = TailleFeuille * 2f,
+                pivot = pivot,
+                pose = Pose(rotation = RotationFeuille),
+                ombreAuRepos = Offset(4f, 8f),
+                k = k,
+                ombre = ColorFilter.tint(nappe.ombre),
+            )
+        }
+    }
+}
+
 /** Ce qu'il faut pour dessiner un objet à un instant */
 private class Pose(
     val decalage: Offset = Offset.Zero,
@@ -317,9 +343,11 @@ private const val Boucle = 3750f
 private const val TableDressee = 2900f
 
 private val TailleTable = 160.dp
+private val TailleTableVide = 112.dp
 
 @ThemePreviews
 @Composable
 private fun ApercuChargementTable() = Planche {
     ChargementTable()
+    TableVide()
 }
