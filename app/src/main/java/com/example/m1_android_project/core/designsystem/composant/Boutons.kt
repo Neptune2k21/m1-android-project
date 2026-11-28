@@ -23,12 +23,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,9 +46,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.m1_android_project.R
+import com.example.m1_android_project.core.designsystem.icone.IconeFavoris
 import com.example.m1_android_project.core.designsystem.icone.Picto
 import com.example.m1_android_project.core.designsystem.icone.Pictogramme
 import com.example.m1_android_project.core.designsystem.theme.Planche
@@ -140,6 +144,57 @@ fun BoutonTexte(
         marge = PaddingValues(horizontal = TableTheme.espacements.m),
     ) {
         Text(texte, style = TableTheme.typo.action)
+    }
+}
+
+/** Cœur de l'onglet Favoris ->tamponné d'agrume quand on l'ajoute */
+@Composable
+fun BoutonFavori(
+    favori: Boolean,
+    onFavoriChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    surPhoto: Boolean = false,
+) {
+    val interactions = remember { MutableInteractionSource() }
+    val presse by interactions.collectIsPressedAsState()
+    val echelle by animateFloatAsState(if (presse) 0.88f else 1f, label = "echelle")
+    val nom = stringResource(R.string.favori)
+    val etat = stringResource(if (favori) R.string.favori_oui else R.string.favori_non)
+
+    Box(
+        modifier = modifier
+            .size(TableTheme.espacements.cibleTactile)
+            .toggleable(
+                value = favori,
+                interactionSource = interactions,
+                indication = null,
+                role = Role.Checkbox,
+                onValueChange = onFavoriChange,
+            )
+            .semantics {
+                contentDescription = nom
+                stateDescription = etat
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .graphicsLayer {
+                    scaleX = echelle
+                    scaleY = echelle
+                }
+                // Une tuile claire pour rester lisible sur la photo
+                .then(
+                    if (surPhoto) {
+                        Modifier.size(TuileFavori).background(TableTheme.couleurs.fond, TableTheme.formes.puce)
+                    } else {
+                        Modifier
+                    },
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            IconeFavoris(favori)
+        }
     }
 }
 
@@ -289,6 +344,7 @@ private val Hauteur = 56.dp
 private val MargeBouton = 20.dp
 private val TailleCompteur = 28.dp
 private val AvanceeFleche = 3.dp
+private val TuileFavori = 36.dp
 private const val OpaciteInactif = 0.4f
 
 @ThemePreviews
@@ -313,4 +369,11 @@ private fun ApercuBoutons() = Planche {
         CompteurPortions(portions, onPortionsChange = { portions = it })
     }
     BoutonPrincipal("Continuer", onClick = {}, Modifier.fillMaxWidth(), actif = false)
+    var favori by remember { mutableStateOf(true) }
+    Row(horizontalArrangement = Arrangement.spacedBy(espacements.s), verticalAlignment = Alignment.CenterVertically) {
+        BoutonFavori(favori, onFavoriChange = { favori = it })
+        Box(Modifier.size(96.dp).background(TableTheme.couleurs.accent, TableTheme.formes.photo)) {
+            BoutonFavori(favori, onFavoriChange = { favori = it }, Modifier.align(Alignment.TopEnd), surPhoto = true)
+        }
+    }
 }

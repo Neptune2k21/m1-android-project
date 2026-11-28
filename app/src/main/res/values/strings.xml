@@ -20,6 +20,9 @@
     <string name="portions_moins">Une personne de moins</string>
     <string name="portions_plus">Une personne de plus</string>
     <string name="chargement_table">On dresse la table</string>
+    <string name="favori">Favori</string>
+    <string name="favori_oui">Dans vos favoris</string>
+    <string name="favori_non">Pas dans vos favoris</string>
     <plurals name="portions">
         <item quantity="one">%d personne</item>
         <item quantity="many">%d de personnes</item>
