@@ -1,5 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="app_name">m1-android-project</string>
+    <string name="langue" translatable="false">fr</string>
     <string name="mention_sanitaire">Un verre, ça va. Trois verres, c\'est l\'onglet Accords.</string>
 
     <string name="onglet_carte">Carte</string>
@@ -23,6 +24,7 @@
     <string name="favori">Favori</string>
     <string name="favori_oui">Dans vos favoris</string>
     <string name="favori_non">Pas dans vos favoris</string>
+    <string name="carte_du_jour">Carte du %1$s</string>
     <plurals name="portions">
         <item quantity="one">%d personne</item>
         <item quantity="many">%d de personnes</item>
