@@ -15,4 +15,13 @@
     <string name="fiche_titre">Fiche %1$s</string>
 
     <string name="etape_sur">Étape %1$d sur %2$d, %3$s</string>
+
+    <string name="portions_unite">pers.</string>
+    <string name="portions_moins">Une personne de moins</string>
+    <string name="portions_plus">Une personne de plus</string>
+    <plurals name="portions">
+        <item quantity="one">%d personne</item>
+        <item quantity="many">%d de personnes</item>
+        <item quantity="other">%d personnes</item>
+    </plurals>
 </resources>
