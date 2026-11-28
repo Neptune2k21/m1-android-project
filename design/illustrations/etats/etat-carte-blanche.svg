@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- la carte du restaurant, encore blanche : numéros et pointillés, rien d'inscrit -->
+  <g transform="rotate(-4 56 58)">
+    <rect x="27" y="17" width="62" height="82" rx="4" fill="#0F1F17" opacity="0.1"/>
+    <rect x="23" y="13" width="62" height="82" rx="4" fill="#FBFBF8"/>
+    <rect x="23" y="13" width="62" height="82" rx="4" fill="none" stroke="#C5D3CA" stroke-width="1.5"/>
+    <!-- le double filet des cartes de restaurant -->
+    <rect x="26.5" y="16.5" width="55" height="75" rx="2" fill="none" stroke="#E3E8E4" stroke-width="0.8"/>
+    <!-- la feuille en emblème, au-dessus du filet épais -->
+    <g transform="translate(54 23) rotate(28)">
+      <path d="M0,-6 C4,-3.8 4,3.8 0,6 C-4,3.8 -4,-3.8 0,-6 Z" fill="#16764A"/>
+      <path d="M0,-6 L0,6 C-4,3.8 -4,-3.8 0,-6 Z" fill="#0E5C39"/>
+    </g>
+    <rect x="31" y="32" width="46" height="1.8" fill="#0F1F17"/>
+    <!-- I, II, III dans leurs pastilles Herbe, suivis de pointillés vides -->
+    <g fill="#16764A">
+      <circle cx="35" cy="45" r="4.4"/>
+      <circle cx="35" cy="58" r="4.4"/>
+      <circle cx="35" cy="71" r="4.4"/>
+    </g>
+    <g fill="#FFFFFF">
+      <rect x="34.45" y="42.6" width="1.1" height="4.8" rx="0.4"/>
+      <rect x="33.4" y="55.6" width="1.1" height="4.8" rx="0.4"/>
+      <rect x="35.5" y="55.6" width="1.1" height="4.8" rx="0.4"/>
+      <rect x="32.6" y="68.6" width="1.1" height="4.8" rx="0.4"/>
+      <rect x="34.45" y="68.6" width="1.1" height="4.8" rx="0.4"/>
+      <rect x="36.3" y="68.6" width="1.1" height="4.8" rx="0.4"/>
+    </g>
+    <g fill="#B8C6BD">
+      <circle cx="43" cy="45" r="0.75"/><circle cx="46.6" cy="45" r="0.75"/><circle cx="50.2" cy="45" r="0.75"/><circle cx="53.8" cy="45" r="0.75"/><circle cx="57.4" cy="45" r="0.75"/><circle cx="61" cy="45" r="0.75"/><circle cx="64.6" cy="45" r="0.75"/><circle cx="68.2" cy="45" r="0.75"/><circle cx="71.8" cy="45" r="0.75"/><circle cx="75.4" cy="45" r="0.75"/>
+      <circle cx="43" cy="58" r="0.75"/><circle cx="46.6" cy="58" r="0.75"/><circle cx="50.2" cy="58" r="0.75"/><circle cx="53.8" cy="58" r="0.75"/><circle cx="57.4" cy="58" r="0.75"/><circle cx="61" cy="58" r="0.75"/><circle cx="64.6" cy="58" r="0.75"/><circle cx="68.2" cy="58" r="0.75"/><circle cx="71.8" cy="58" r="0.75"/><circle cx="75.4" cy="58" r="0.75"/>
+      <circle cx="43" cy="71" r="0.75"/><circle cx="46.6" cy="71" r="0.75"/><circle cx="50.2" cy="71" r="0.75"/><circle cx="53.8" cy="71" r="0.75"/><circle cx="57.4" cy="71" r="0.75"/><circle cx="61" cy="71" r="0.75"/><circle cx="64.6" cy="71" r="0.75"/><circle cx="68.2" cy="71" r="0.75"/><circle cx="71.8" cy="71" r="0.75"/><circle cx="75.4" cy="71" r="0.75"/>
+    </g>
+    <rect x="31" y="83" width="46" height="0.8" fill="#C5D3CA"/>
+  </g>
+  <!-- le crayon posé en travers : à vous d'écrire -->
+  <g transform="translate(92 92) rotate(-45)">
+    <rect x="-18" y="0.5" width="40" height="7" rx="1.5" fill="#0F1F17" opacity="0.1" transform="translate(2.5 3.5)"/>
+    <path d="M-27,3.5 L-20,0 L-20,7 Z" fill="#F6D27E"/>
+    <path d="M-27,3.5 L-24.4,2.2 L-24.4,4.8 Z" fill="#0F1F17"/>
+    <rect x="-20" y="0" width="32" height="7" fill="#FFB020"/>
+    <rect x="-20" y="2.6" width="32" height="1.8" fill="#FFC247"/>
+    <rect x="12" y="0" width="4" height="7" fill="#AEBCB3"/>
+    <rect x="16" y="0" width="6" height="7" rx="1.8" fill="#D08B96"/>
+  </g>
+</svg>
