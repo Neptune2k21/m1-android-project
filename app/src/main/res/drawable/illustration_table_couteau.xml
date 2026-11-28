@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Généré depuis design/illustrations/table/table-couteau.svg par vers_drawable.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18.009dp"
+    android:height="200dp"
+    android:viewportWidth="19"
+    android:viewportHeight="211">
+    <group
+        android:translateX="-324"
+        android:translateY="-253">
+        <path
+            android:pathData="M326,261 A2.74,2.74 0 0,1 330.98,259.84 L337.48,269.37 A26,26 0 0,1 342,284.02 L342,364 A2,2 0 0,1 340,366 L327,366 A2,2 0 0,1 325,364 L325,268.71 A10,10 0 0,1 325.1,267.3 Z"
+            android:fillColor="#AEBCB3"
+            android:strokeColor="#8C9B92"
+            android:strokeWidth="1" />
+        <path
+            android:pathData="M338,281 H338 A1.25,1.25 0 0 1 339.25,282.25 V345.75 A1.25,1.25 0 0 1 338,347 H338 A1.25,1.25 0 0 1 336.75,345.75 V282.25 A1.25,1.25 0 0 1 338,281 Z"
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.45" />
+        <path
+            android:pathData="M328.5,363.5 H339.5 A3,3 0 0 1 342.5,366.5 V367.5 A3,3 0 0 1 339.5,370.5 H328.5 A3,3 0 0 1 325.5,367.5 V366.5 A3,3 0 0 1 328.5,363.5 Z"
+            android:fillColor="#7C8B82" />
+        <path
+            android:pathData="M334,367 H334 A7.5,7.5 0 0 1 341.5,374.5 V455.5 A7.5,7.5 0 0 1 334,463 H334 A7.5,7.5 0 0 1 326.5,455.5 V374.5 A7.5,7.5 0 0 1 334,367 Z"
+            android:fillColor="#0F1F17" />
+        <path
+            android:pathData="M332.25,396 a1.75,1.75 0 1,0 3.5,0 a1.75,1.75 0 1,0 -3.5,0 Z"
+            android:fillColor="#9DB1A5" />
+        <path
+            android:pathData="M332.25,434 a1.75,1.75 0 1,0 3.5,0 a1.75,1.75 0 1,0 -3.5,0 Z"
+            android:fillColor="#9DB1A5" />
+    </group>
+</vector>

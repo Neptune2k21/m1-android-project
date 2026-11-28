@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 94" width="94" height="94">
+  <!-- le dessert : part de tarte framboise et sa cerise sur la soucoupe -->
+  <g transform="translate(-45 -153)">
+    <circle cx="92" cy="200" r="47" fill="#FFFFFF"/>
+    <circle cx="92" cy="200" r="35" fill="none" stroke="#E3E8E4" stroke-width="1.5"/>
+    <path d="M94,236 L64,198 C73.98,178.39 114.1,178.35 124,198 Z" fill="#0F1F17" opacity="0.1"/>
+    <path d="M92,232 L62,194 C71.98,174.39 112.1,174.35 122,194 Z" fill="#D08B96"/>
+    <path d="M62,194 C71.98,174.39 112.1,174.35 122,194" fill="none" stroke="#E3A13F" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#B9536A">
+      <circle cx="81" cy="208" r="4.5"/>
+      <circle cx="101" cy="211" r="4.5"/>
+      <circle cx="91" cy="219" r="4.5"/>
+    </g>
+    <g fill="#FFFFFF" opacity="0.6">
+      <circle cx="79.5" cy="206.5" r="1.5"/>
+      <circle cx="99.5" cy="209.5" r="1.5"/>
+      <circle cx="89.5" cy="217.5" r="1.5"/>
+    </g>
+    <circle cx="94" cy="193" r="8" fill="#0F1F17" opacity="0.15"/>
+    <path d="M92,181 C93.34,176.18 94.57,174.06 98,172" fill="none" stroke="#16764A" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="92" cy="188" r="8.5" fill="#8A2638"/>
+    <circle cx="89" cy="185" r="2.25" fill="#FFFFFF" opacity="0.8"/>
+  </g>
+</svg>

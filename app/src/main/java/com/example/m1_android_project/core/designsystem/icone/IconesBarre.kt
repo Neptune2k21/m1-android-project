@@ -164,8 +164,8 @@ private val Jus = chemin("M5.35 7.6H9.65V8.5Q9.65 11.25 7.5 11.25Q5.35 11.25 5.3
 private val Fourchette = chemin("M16.5 19V11.2M14 5.5V9Q14 11.2 16.5 11.2Q19 11.2 19 9V5.5M16.5 5.5V11.2")
 private val Eclats = chemin("M11.9 3.2V1.7M9.9 3.6L9.1 2.8M13.9 3.6L14.7 2.8")
 private val Entailles = chemin("M-.6 -1.7L.6 -2.5M-.6 .8L.6 0")
-private val Anse = chemin("M9.5 10.5V8.5Q9.5 5.5 12 5.5Q14.5 5.5 14.5 8.5V10.5")
-private val Cabas = chemin("M5.5 10.5H18.5L17.6 19.3Q17.4 20.5 16.2 20.5H7.8Q6.6 20.5 6.4 19.3Z")
+internal val Anse = chemin("M9.5 10.5V8.5Q9.5 5.5 12 5.5Q14.5 5.5 14.5 8.5V10.5")
+internal val Cabas = chemin("M5.5 10.5H18.5L17.6 19.3Q17.4 20.5 16.2 20.5H7.8Q6.6 20.5 6.4 19.3Z")
 private val Coeur = chemin(
     "M12 20.5C12 20.5 3.5 15.3 3.5 9.3C3.5 6.6 5.6 4.5 8.2 4.5C9.8 4.5 11.2 5.3 12 6.6" +
         "C12.8 5.3 14.2 4.5 15.8 4.5C18.4 4.5 20.5 6.6 20.5 9.3C20.5 15.3 12 20.5 12 20.5Z",

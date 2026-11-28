@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 49" width="22" height="49">
+  <!-- la feuille de basilic, celle qui devient l'accent du è -->
+  <g transform="translate(11 22)">
+    <rect x="-0.9" y="19.5" width="1.8" height="7" rx="0.9" fill="#0E5C39"/>
+    <path d="M0,-21 C14.04,-13.33 14.04,13.33 0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z" fill="#16764A"/>
+    <path d="M0,-21 L0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z" fill="#0E5C39"/>
+    <g fill="#FFFFFF" opacity="0.3">
+      <rect x="-0.7" y="-16" width="1.4" height="32"/>
+      <rect x="-0.5" y="-4" width="1" height="8" transform="translate(-3 -9) rotate(-45.84)"/>
+      <rect x="-0.5" y="-4" width="1" height="8" transform="translate(3 -9) rotate(45.84)"/>
+      <rect x="-0.5" y="-4.5" width="1" height="9" transform="translate(-3.5 -1) rotate(-45.84)"/>
+      <rect x="-0.5" y="-4.5" width="1" height="9" transform="translate(3.5 -1) rotate(45.84)"/>
+      <rect x="-0.5" y="-3.5" width="1" height="7" transform="translate(-3 7) rotate(-45.84)"/>
+      <rect x="-0.5" y="-3.5" width="1" height="7" transform="translate(3 7) rotate(45.84)"/>
+    </g>
+  </g>
+</svg>

@@ -8,7 +8,8 @@ app/src/main/res/drawable/illustration_<nom>.xml (tirets -> soulignés).
 Sous-ensemble SVG pris en charge, celui des dessins du projet :
 g, path, circle, ellipse, rect (rx), line, clipPath ;
 fill, stroke, stroke-width, stroke-linecap, stroke-linejoin, opacity ;
-transform rotate(a [cx cy]) et translate(x [y]).
+transform translate(x [y]), rotate(a [cx cy]) et scale(s [sy]),
+écrits dans cet ordre comme Android les applique (échelle, rotation, translation).
 """
 
 import re
@@ -21,6 +22,7 @@ SOURCES = RACINE / "design" / "illustrations"
 SORTIE = RACINE / "app" / "src" / "main" / "res" / "drawable"
 SVG = "{http://www.w3.org/2000/svg}"
 HERITES = ("fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin")
+TAILLE_MAX = 200
 
 
 def nombre(x):
@@ -64,15 +66,18 @@ def chemin(el):
 
 
 def transformation(texte):
-    """rotate et translate en attributs de groupe Android"""
+    """rotate, translate et scale en attributs de groupe Android"""
     attributs = {}
-    for fonction, args in re.findall(r"(rotate|translate)\(([^)]*)\)", texte or ""):
+    for fonction, args in re.findall(r"(rotate|translate|scale)\(([^)]*)\)", texte or ""):
         valeurs = [float(v) for v in re.split(r"[\s,]+", args.strip())]
         if fonction == "rotate":
             attributs["android:rotation"] = nombre(valeurs[0])
             if len(valeurs) == 3:
                 attributs["android:pivotX"] = nombre(valeurs[1])
                 attributs["android:pivotY"] = nombre(valeurs[2])
+        elif fonction == "scale":
+            attributs["android:scaleX"] = nombre(valeurs[0])
+            attributs["android:scaleY"] = nombre(valeurs[1] if len(valeurs) > 1 else valeurs[0])
         else:
             attributs["android:translateX"] = nombre(valeurs[0])
             attributs["android:translateY"] = nombre(valeurs[1] if len(valeurs) > 1 else 0)
@@ -161,10 +166,12 @@ def vers_drawable(svg):
         c.get("id"): " ".join(chemin(f) for f in c if chemin(f))
         for c in racine.iter(f"{SVG}clipPath")
     }
+    # Lint limite la taille déclarée à 200 dp ; le viewport garde les coordonnées du dessin
+    reduction = min(1.0, TAILLE_MAX / max(largeur, hauteur))
     entete = (f'<?xml version="1.0" encoding="utf-8"?>\n'
               f"<!-- Généré depuis design/illustrations/{svg.parent.name}/{svg.name} par vers_drawable.py -->\n"
               f'<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
-              f'    android:width="{nombre(largeur)}dp"\n    android:height="{nombre(hauteur)}dp"\n'
+              f'    android:width="{nombre(largeur * reduction)}dp"\n    android:height="{nombre(hauteur * reduction)}dp"\n'
               f'    android:viewportWidth="{nombre(largeur)}"\n    android:viewportHeight="{nombre(hauteur)}">')
     corps = convertir_enfants(racine, {"opacity": 1.0}, clips, 4)
     return "\n".join([entete, *corps, "</vector>", ""])
