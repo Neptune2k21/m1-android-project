@@ -19,6 +19,7 @@
     <string name="portions_unite">pers.</string>
     <string name="portions_moins">Une personne de moins</string>
     <string name="portions_plus">Une personne de plus</string>
+    <string name="chargement_table">On dresse la table</string>
     <plurals name="portions">
         <item quantity="one">%d personne</item>
         <item quantity="many">%d de personnes</item>
