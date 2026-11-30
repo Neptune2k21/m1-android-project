@@ -14,7 +14,7 @@ import com.example.m1_android_project.core.designsystem.theme.Planche
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
 
-enum class Picto { Fleche, Plus, Moins, Minuteur, Panier }
+enum class Picto { Fleche, Retour, Plus, Moins, Minuteur, Panier }
 
 /** Pictogramme fixe des boutons à la couleur du texte */
 @Composable
@@ -27,6 +27,7 @@ fun Pictogramme(
         grille {
             when (picto) {
                 Picto.Fleche -> trait(Fleche, couleur)
+                Picto.Retour -> trait(Retour, couleur)
                 Picto.Plus -> trait(Plus, couleur)
                 Picto.Moins -> trait(Moins, couleur)
                 Picto.Minuteur -> {
@@ -43,6 +44,7 @@ fun Pictogramme(
 }
 
 private val Fleche = chemin("M5 12H19M13.5 6.5L19 12L13.5 17.5")
+private val Retour = chemin("M14.5 6L8.5 12L14.5 18")
 private val Plus = chemin("M12 5.5V18.5M5.5 12H18.5")
 private val Moins = chemin("M5.5 12H18.5")
 private val Remontoir = chemin("M10 2.75H14M12 2.75V6.5M12 13.75V10M17.4 7.6L18.6 6.4")

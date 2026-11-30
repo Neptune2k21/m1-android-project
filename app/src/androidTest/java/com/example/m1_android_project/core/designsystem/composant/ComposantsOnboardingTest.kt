@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -97,5 +98,56 @@ class ComposantsOnboardingTest {
         }
 
         regle.onNodeWithContentDescription("Étape 2 sur 3, Matériel").assertExists()
+    }
+
+    @Test
+    fun uneEtapeEnDeuxPartiesAnnonceSaPartie() {
+        regle.setContent {
+            TableTheme { EtapesNumerotees(listOf("Régime", "Matériel", "Boissons"), active = 0, partie = 2, parties = 2) }
+        }
+
+        regle.onNodeWithContentDescription("Étape 1 sur 3, Régime, partie 2 sur 2").assertExists()
+    }
+
+    @Test
+    fun uneTuileUniqueSAnnonceCommeBoutonRadio() {
+        var choisie by mutableStateOf(false)
+        regle.setContent {
+            TableTheme {
+                TuileChoix(
+                    illustration = painterResource(R.drawable.illustration_regime_vegetarien),
+                    titre = "Végétarien",
+                    precision = "Ni viande ni poisson",
+                    cochee = choisie,
+                    onCocheChange = { choisie = it },
+                    unique = true,
+                )
+            }
+        }
+
+        regle.onNodeWithText("Végétarien")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
+            .assertIsNotSelected()
+            .performClick()
+            .assertIsSelected()
+    }
+
+    @Test
+    fun uneTuileInactiveNeSeDecochePas() {
+        var cochee by mutableStateOf(true)
+        regle.setContent {
+            TableTheme {
+                TuileChoix(
+                    illustration = painterResource(R.drawable.illustration_regime_sans_lactose),
+                    titre = "Sans lactose",
+                    precision = "Déjà exclu en végétalien",
+                    cochee = cochee,
+                    onCocheChange = { cochee = it },
+                    actif = false,
+                )
+            }
+        }
+
+        regle.onNodeWithText("Sans lactose").assertIsNotEnabled().performClick().assertIsOn()
     }
 }

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -40,7 +41,7 @@ import com.example.m1_android_project.core.designsystem.theme.Planche
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
 
-/** Tuile d'un choix multiple : illustration, titre, précision et pastille qui se coche */
+/** Tuile d'un choix : illustration, titre, précision et pastille qui se coche ->bouton radio si unique */
 @Composable
 fun TuileChoix(
     illustration: Painter,
@@ -49,6 +50,8 @@ fun TuileChoix(
     cochee: Boolean,
     onCocheChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    actif: Boolean = true,
+    unique: Boolean = false,
 ) {
     val couleurs = TableTheme.couleurs
     val espacements = TableTheme.espacements
@@ -72,16 +75,31 @@ fun TuileChoix(
             .graphicsLayer {
                 scaleX = echelle
                 scaleY = echelle
+                alpha = if (actif) 1f else OpaciteInactive
             }
             .clip(forme)
             .background(fond)
             .border(espacements.filet, bord, forme)
-            .toggleable(
-                value = cochee,
-                interactionSource = interactions,
-                indication = null,
-                role = Role.Checkbox,
-                onValueChange = onCocheChange,
+            .then(
+                if (unique) {
+                    Modifier.selectable(
+                        selected = cochee,
+                        enabled = actif,
+                        interactionSource = interactions,
+                        indication = null,
+                        role = Role.RadioButton,
+                        onClick = { onCocheChange(true) },
+                    )
+                } else {
+                    Modifier.toggleable(
+                        value = cochee,
+                        enabled = actif,
+                        interactionSource = interactions,
+                        indication = null,
+                        role = Role.Checkbox,
+                        onValueChange = onCocheChange,
+                    )
+                },
             )
             .heightIn(min = HauteurMin)
             .padding(espacements.m),
@@ -134,6 +152,7 @@ private val TailleIllustration = 56.dp
 private val TaillePastille = 24.dp
 private val HauteurMin = 148.dp
 private val HauteurSaut = 4.dp
+private const val OpaciteInactive = 0.6f
 
 @ThemePreviews
 @Composable

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <!-- assiette vue de dessus -->
+  <circle cx="51" cy="52" r="42" fill="#0F1F17" opacity="0.10"/>
+  <circle cx="48" cy="48" r="42" fill="#FFFFFF"/>
+  <circle cx="48" cy="48" r="31.5" fill="none" stroke="#E3E8E4" stroke-width="1.5"/>
+  <!-- nouilles sautées -->
+  <circle cx="45.5" cy="47" r="21" fill="#0F1F17" opacity="0.06"/>
+  <circle cx="44" cy="45.5" r="20" fill="#F2D9A6"/>
+  <g fill="none" stroke="#D9B878" stroke-width="1.8" stroke-linecap="round">
+    <path d="M27 42 C 33 36, 40 48, 47 41 C 53 35, 58 44, 62 40"/>
+    <path d="M26 50 C 32 44, 39 56, 46 49 C 52 43, 57 52, 62 47"/>
+    <path d="M30 57 C 35 52, 41 62, 48 56 C 53 51, 56 58, 59 55"/>
+    <path d="M31 34 C 36 30, 41 38, 47 33 C 51 30, 54 34, 57 32"/>
+  </g>
+  <g fill="none" stroke="#FBEBC8" stroke-width="1.2" stroke-linecap="round">
+    <path d="M28 46 C 34 40, 40 52, 47 45 C 53 39, 57 48, 61 44"/>
+    <path d="M29 38 C 34 33, 40 43, 46 37 C 51 33, 55 39, 59 36"/>
+    <path d="M28 54 C 33 49, 39 59, 46 53 C 51 48, 55 55, 60 51"/>
+  </g>
+  <!-- carottes, poivron, oignon nouveau -->
+  <g stroke-linecap="round">
+    <line x1="34" y1="40" x2="41" y2="37" stroke="#FFB020" stroke-width="2"/>
+    <line x1="47" y1="52" x2="54" y2="55" stroke="#FFB020" stroke-width="2"/>
+    <line x1="50" y1="38" x2="56" y2="43" stroke="#E7A33A" stroke-width="2"/>
+    <line x1="36" y1="53" x2="42" y2="49" stroke="#C8412E" stroke-width="2.2"/>
+    <line x1="53" y1="47" x2="58" y2="49" stroke="#C8412E" stroke-width="2.2"/>
+  </g>
+  <g fill="none" stroke="#6DAA5C" stroke-width="1.2">
+    <circle cx="44" cy="44" r="1.8"/><circle cx="38" cy="47" r="1.6"/><circle cx="50" cy="45" r="1.7"/><circle cx="46" cy="57" r="1.5"/><circle cx="40" cy="35" r="1.5"/>
+  </g>
+  <g fill="#FFF6DC">
+    <ellipse cx="42" cy="50" rx="0.9" ry="0.5" transform="rotate(30 42 50)"/>
+    <ellipse cx="48" cy="40" rx="0.9" ry="0.5" transform="rotate(-20 48 40)"/>
+    <ellipse cx="53" cy="51" rx="0.9" ry="0.5" transform="rotate(60 53 51)"/>
+    <ellipse cx="36" cy="44" rx="0.9" ry="0.5"/>
+  </g>
+  <!-- baguettes posées sur l'assiette -->
+  <g stroke-linecap="round">
+    <line x1="58" y1="22" x2="80" y2="54" stroke="#0F1F17" stroke-width="2.4" opacity="0.10" transform="translate(1.5 1.5)"/>
+    <line x1="64" y1="20" x2="84" y2="51" stroke="#0F1F17" stroke-width="2.4" opacity="0.10" transform="translate(1.5 1.5)"/>
+    <line x1="58" y1="22" x2="80" y2="54" stroke="#C9A06A" stroke-width="2.4"/>
+    <line x1="64" y1="20" x2="84" y2="51" stroke="#C9A06A" stroke-width="2.4"/>
+  </g>
+  <!-- cacahuète en coque laissée au bord -->
+  <g transform="rotate(-35 78 80)">
+    <g fill="#0F1F17" opacity="0.12" transform="translate(2.5 2)">
+      <ellipse cx="72" cy="80" rx="6" ry="5.2"/>
+      <ellipse cx="83" cy="80" rx="6.4" ry="5.6"/>
+      <rect x="72" y="77" width="11" height="6" rx="2"/>
+    </g>
+    <ellipse cx="72" cy="80" rx="6" ry="5.2" fill="#E9C27A"/>
+    <ellipse cx="83" cy="80" rx="6.4" ry="5.6" fill="#E9C27A"/>
+    <rect x="72" y="77" width="11" height="6" rx="2" fill="#E9C27A"/>
+    <g stroke="#D4A85C" stroke-width="0.8" stroke-linecap="round" fill="none">
+      <path d="M67.5 78.5 L 76.5 78.5 M67 81.5 L 76.5 81.5 M79 77.5 L 88 77.5 M78.6 80.5 L 88.8 80.5 M79 83.5 L 88 83.5"/>
+      <path d="M70 75.5 L 70 84.5 M73.5 75.2 L 73.5 84.8 M81 74.8 L 81 85.2 M84.6 74.8 L 84.6 85.2"/>
+    </g>
+    <path d="M77.5 77.2 C 76.8 79, 76.8 81, 77.5 82.8" stroke="#C9A06A" stroke-width="1" stroke-linecap="round" fill="none"/>
+    <ellipse cx="70.6" cy="77.6" rx="2" ry="1" fill="#FFF6DC" opacity="0.6"/>
+  </g>
+  <!-- une graine décortiquée -->
+  <ellipse cx="68.5" cy="88.5" rx="3.6" ry="2.6" fill="#0F1F17" opacity="0.12" transform="rotate(-20 69.5 89.5)"/>
+  <ellipse cx="67.5" cy="87.5" rx="3.6" ry="2.6" fill="#C9935A" transform="rotate(-20 67.5 87.5)"/>
+  <ellipse cx="66.6" cy="86.6" rx="1.4" ry="0.8" fill="#E9C27A" opacity="0.7" transform="rotate(-20 66.6 86.6)"/>
+</svg>

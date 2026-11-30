@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <!-- assiette vue de dessus -->
+  <circle cx="51" cy="52" r="42" fill="#0F1F17" opacity="0.10"/>
+  <circle cx="48" cy="48" r="42" fill="#FFFFFF"/>
+  <circle cx="48" cy="48" r="31.5" fill="none" stroke="#E3E8E4" stroke-width="1.5"/>
+  <!-- deux brochettes de bœuf et poivrons, en diagonale -->
+  <g transform="rotate(-32 48 46)">
+    <line x1="17" y1="40" x2="79" y2="40" stroke="#C9A06A" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="21" y1="54" x2="83" y2="54" stroke="#C9A06A" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- première brochette -->
+    <rect x="23.5" y="35.5" width="9" height="9" rx="2.6" fill="#A6493A"/>
+    <line x1="25.5" y1="42" x2="30.5" y2="37.5" stroke="#6E2A20" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="33.5" y="36" width="8" height="8" rx="2" fill="#2F8A55"/>
+    <rect x="35" y="37.2" width="3" height="1.4" rx="0.7" fill="#FFFFFF" opacity="0.35"/>
+    <rect x="42.5" y="35.5" width="9" height="9" rx="2.6" fill="#A6493A"/>
+    <line x1="44.5" y1="42" x2="49.5" y2="37.5" stroke="#6E2A20" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="52.5" y="36" width="8" height="8" rx="2" fill="#FFC247"/>
+    <rect x="54" y="37.2" width="3" height="1.4" rx="0.7" fill="#FFFFFF" opacity="0.4"/>
+    <rect x="61.5" y="35.5" width="9" height="9" rx="2.6" fill="#A6493A"/>
+    <line x1="63.5" y1="42" x2="68.5" y2="37.5" stroke="#6E2A20" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- seconde brochette -->
+    <rect x="27.5" y="50" width="8" height="8" rx="2" fill="#C8412E"/>
+    <rect x="29" y="51.2" width="3" height="1.4" rx="0.7" fill="#FFFFFF" opacity="0.35"/>
+    <rect x="36.5" y="49.5" width="9" height="9" rx="2.6" fill="#A6493A"/>
+    <line x1="38.5" y1="56" x2="43.5" y2="51.5" stroke="#6E2A20" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="46.5" y="50" width="8" height="8" rx="2.5" fill="#F3DCE1"/>
+    <path d="M48.5 56 C 48.5 53, 50.5 52, 52.5 52" stroke="#D08B96" stroke-width="0.8" stroke-linecap="round" fill="none"/>
+    <rect x="55.5" y="49.5" width="9" height="9" rx="2.6" fill="#A6493A"/>
+    <line x1="57.5" y1="56" x2="62.5" y2="51.5" stroke="#6E2A20" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="65.5" y="50" width="8" height="8" rx="2" fill="#2F8A55"/>
+    <rect x="67" y="51.2" width="3" height="1.4" rx="0.7" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+  <!-- persil -->
+  <g fill="#2F8A55">
+    <ellipse cx="27" cy="62" rx="2.8" ry="1.4" transform="rotate(-20 27 62)"/>
+    <ellipse cx="30.5" cy="66" rx="2.6" ry="1.3" transform="rotate(35 30.5 66)"/>
+    <ellipse cx="25" cy="66.5" rx="2.4" ry="1.2" transform="rotate(-60 25 66.5)"/>
+  </g>
+  <!-- sardine laissée au bord -->
+  <g transform="translate(77 78)">
+    <g transform="rotate(-38)">
+      <g transform="scale(0.42)">
+        <g transform="translate(-48 -47)">
+          <path d="M18 47 C 24 35, 48 33, 66 46 C 66.5 46.5, 66.5 47.5, 66 48 C 48 61, 24 59, 18 47 Z" fill="#0F1F17" opacity="0.12" transform="translate(4 7)"/>
+          <path d="M64 47 L 77 37 C 79 43, 79 51, 77 57 Z" fill="#7F948A"/>
+          <path d="M40 37.5 C 45 31, 53 31, 58 37 Z" fill="#7F948A"/>
+          <path d="M18 47 C 24 35, 48 33, 66 46 C 66.5 46.5, 66.5 47.5, 66 48 C 48 61, 24 59, 18 47 Z" fill="#9DB1A5"/>
+          <path d="M20 49 C 28 57, 48 58, 64 48.5 C 48 54, 30 54, 20 49 Z" fill="#DCE5DF"/>
+          <path d="M24 41 C 34 35.5, 50 35, 62 43 C 50 39, 36 39, 24 41 Z" fill="#7F948A"/>
+          <path d="M30 39.5 C 27 44, 27 50, 30 55" stroke="#5E7268" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <circle cx="24.5" cy="45.5" r="3" fill="#0F1F17"/>
+          <circle cx="23.6" cy="44.6" r="1" fill="#FFFFFF"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
