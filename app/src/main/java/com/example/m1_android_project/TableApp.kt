@@ -49,6 +49,7 @@ import com.example.m1_android_project.core.navigation.onglet
 import com.example.m1_android_project.courses.CoursesEcran
 import com.example.m1_android_project.explorer.ExplorerEcran
 import com.example.m1_android_project.favoris.FavorisEcran
+import com.example.m1_android_project.premierlancement.premierLancement
 import com.example.m1_android_project.recette.FicheRecetteEcran
 import kotlinx.coroutines.flow.MutableSharedFlow
 
@@ -101,6 +102,11 @@ fun TableApp(modifier: Modifier = Modifier, navController: NavHostController = r
                     ecran<Routes.Accords> { AccordsEcran() }
                     ecran<Routes.Courses> { CoursesEcran() }
                     ecran<Routes.Favoris> { FavorisEcran() }
+                    premierLancement(
+                        onTermine = {
+                            navController.navigate(Routes.Carte) { popUpTo<Routes.PremierLancement> { inclusive = true } }
+                        },
+                    )
                     // La photo vole jusqu'à l'en-tête pendant que le reste apparaît autour
                     ecran<Routes.Fiche>(
                         entree = { fadeIn(tween(260, delayMillis = 120)) },

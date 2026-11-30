@@ -14,6 +14,9 @@ object Routes {
 
     @Serializable data object Favoris
 
+    /** Âge puis préférences ->une seule fois avant les onglets */
+    @Serializable data object PremierLancement
+
     /** id au format mealdb:52777 */
     @Serializable data class Fiche(val id: String)
 }
