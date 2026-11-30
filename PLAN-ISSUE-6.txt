@@ -3,7 +3,21 @@ Créer la base Room et les préférences DataStore
 Parent — Mettre en place le core
 Branche — feature/room-datastore
 Base de départ — dev, synchronisée avec origin/dev
-État — Préparation du développement, le 27 novembre 2026
+État — Room et DataStore implémentés, le 30 novembre 2026
+
+Avancement validé
+- Room : fiches, DAO, schéma exporté, injection et tests instrumentés passants.
+- DataStore : profil atomique, thème et haptique, instance unique via Hilt.
+- Haptique activée par défaut ; valeurs inconnues ignorées ou remplacées
+  par le défaut du champ, sans perdre les autres valeurs valides.
+- Erreurs de lecture, corruption et écriture propagées au consommateur.
+  Aucun remplacement silencieux du fichier corrompu.
+- Tests : valeurs initiales, émission Flow, persistance après réouverture,
+  remise à vide du profil, préservation des réglages, clés inconnues,
+  propagation des erreurs. Build debug et tests JVM validés.
+- Les cases historiques ci-dessous décrivent le plan initial.
+- Restent la revue et la PR vers dev ; raccordement UI et repositories
+  dans leurs tickets respectifs.
 
 Objectif
 Stocker les fiches et le profil local, observables en Flow.
