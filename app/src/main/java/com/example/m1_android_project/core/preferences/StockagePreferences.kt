@@ -36,19 +36,29 @@ class StockagePreferences @Inject constructor(private val dataStore: DataStore<P
         )
     }
 
-    suspend fun modifierProfil(profil: Profil) {
+    val premierLancementTermine: Flow<Boolean> = dataStore.data.map { it[premierLancement] ?: false }
+
+    suspend fun modifierProfil(profil: Profil) { dataStore.edit { it.ecrireProfil(profil) } }
+
+    /** Profil et fin du premier lancement dans la même transaction */
+    suspend fun terminerPremierLancement(profil: Profil) {
         dataStore.edit {
-            it[majorite] = profil.majorite.name
-            it[boissons] = profil.preferenceBoissons.name
-            it[regimes] = profil.regimes.map { valeur -> valeur.name }.toSet()
-            it[equipements] = profil.equipements.map { valeur -> valeur.name }.toSet()
-            profil.prenom?.let { valeur -> it[prenom] = valeur } ?: it.remove(prenom)
-            profil.avatar?.let { valeur -> it[avatar] = valeur } ?: it.remove(avatar)
+            it.ecrireProfil(profil)
+            it[premierLancement] = true
         }
     }
 
     suspend fun modifierTheme(choix: Theme) { dataStore.edit { it[theme] = choix.name } }
     suspend fun modifierHaptique(active: Boolean) { dataStore.edit { it[haptique] = active } }
+
+    private fun MutablePreferences.ecrireProfil(profil: Profil) {
+        this[majorite] = profil.majorite.name
+        this[boissons] = profil.preferenceBoissons.name
+        this[regimes] = profil.regimes.map { it.name }.toSet()
+        this[equipements] = profil.equipements.map { it.name }.toSet()
+        profil.prenom?.let { this[prenom] = it } ?: remove(prenom)
+        profil.avatar?.let { this[avatar] = it } ?: remove(avatar)
+    }
 
     private inline fun <reified T : Enum<T>> enumOuDefaut(cle: String?, defaut: T): T =
         enumValues<T>().firstOrNull { it.name == cle } ?: defaut
@@ -62,5 +72,6 @@ class StockagePreferences @Inject constructor(private val dataStore: DataStore<P
         val avatar = stringPreferencesKey("avatar")
         val theme = stringPreferencesKey("theme")
         val haptique = booleanPreferencesKey("haptique_active")
+        val premierLancement = booleanPreferencesKey("premier_lancement_termine")
     }
 }
