@@ -4,7 +4,10 @@ enum class Majorite { NonRenseignee, Mineur, Majeur }
 
 enum class PreferenceBoissons { SansAlcool, VinsEtCocktails }
 
-enum class Regime { DeTout, Vegetarien, Vegetalien, Pescetarien, SansGluten, SansLactose }
+enum class Regime {
+    DeTout, Vegetarien, Vegetalien, Pescetarien,
+    SansGluten, SansLactose, SansPorc, SansOeufs, SansPoisson, SansFruitsDeMer, SansFruitsACoque, SansArachides,
+}
 
 enum class Equipement { Plaques, Four, MicroOndes, AirFryer, Mixeur, Grill }
 

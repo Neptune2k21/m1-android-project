@@ -16,6 +16,7 @@
     <string name="fiche_titre">Fiche %1$s</string>
 
     <string name="etape_sur">Étape %1$d sur %2$d, %3$s</string>
+    <string name="etape_partie">partie %1$d sur %2$d</string>
 
     <string name="portions_unite">pers.</string>
     <string name="portions_moins">Une personne de moins</string>
@@ -41,9 +42,92 @@
     <string name="bandeau_rafraichir">Impossible de rafraîchir</string>
     <string name="bandeau_delai_message">Le serveur tarde à répondre, voici la dernière version enregistrée.</string>
     <string name="bandeau_serveur_message">Le serveur ne répond pas, voici la dernière version enregistrée.</string>
+
+    <string name="age_rubrique">Avant de passer à table</string>
+    <string name="age_titre">Avez-vous 18 ans ou\u00A0plus\u00A0?</string>
+    <string name="age_titre_accent">ou\u00A0plus</string>
+    <string name="age_texte">Table complète propose des accords avec du vin et des cocktails. Si vous avez moins de 18 ans, l\'app reste entière, en version sans alcool.</string>
+    <string name="age_oui">Oui, j\'ai 18 ans ou plus</string>
+    <string name="age_non">Non, continuer sans alcool</string>
+
+    <string name="etape_regime">Régime</string>
+    <string name="etape_materiel">Matériel</string>
+    <string name="etape_boissons">Boissons</string>
+    <string name="etape_precedente">Étape précédente</string>
+    <string name="passer">Passer</string>
+    <string name="continuer">Continuer</string>
+    <string name="dresser_ma_table">Dresser ma table</string>
+
+    <string name="regime_titre">Comment mangez-vous\u00A0?</string>
+    <string name="regime_titre_accent">mangez</string>
+    <string name="regime_texte">Un seul choix. On adapte les recettes sans les dénaturer.</string>
+    <string name="regime_note">Sans choix, on part sur De tout.</string>
+    <string name="regime_de_tout">De tout</string>
+    <string name="regime_de_tout_precision">Viande et poisson compris</string>
+    <string name="regime_vegetarien">Végétarien</string>
+    <string name="regime_vegetarien_precision">Ni viande ni poisson</string>
+    <string name="regime_vegetalien">Végétalien</string>
+    <string name="regime_vegetalien_precision">Aucun produit animal</string>
+    <string name="regime_pescetarien">Pescétarien</string>
+    <string name="regime_pescetarien_precision">Poisson, pas de viande</string>
+    <string name="evictions_titre">Qu\'évitez-vous\u00A0?</string>
+    <string name="evictions_titre_accent">évitez</string>
+    <string name="evictions_texte">Plusieurs choix possibles.</string>
+    <string name="evictions_texte_compris">Plusieurs choix possibles. Ce que votre régime exclut déjà est coché d\'office.</string>
+    <string name="evictions_note">Indicatif\u00A0: vérifiez toujours les étiquettes pour les allergènes.</string>
+    <string name="regime_sans_gluten">Sans gluten</string>
+    <string name="regime_sans_gluten_precision">Blé, orge, seigle</string>
+    <string name="regime_sans_lactose">Sans lactose</string>
+    <string name="regime_sans_lactose_precision">Lait et dérivés</string>
+    <string name="regime_sans_porc">Sans porc</string>
+    <string name="regime_sans_porc_precision">Jambon, lardons, saucisses</string>
+    <string name="regime_sans_oeufs">Sans œufs</string>
+    <string name="regime_sans_oeufs_precision">Omelettes, mayonnaise, pâtisseries</string>
+    <string name="regime_sans_poisson">Sans poisson</string>
+    <string name="regime_sans_poisson_precision">Saumon, thon, sardines</string>
+    <string name="regime_sans_fruits_de_mer">Sans fruits de mer</string>
+    <string name="regime_sans_fruits_de_mer_precision">Crevettes, moules, calamars</string>
+    <string name="regime_sans_fruits_a_coque">Sans fruits à coque</string>
+    <string name="regime_sans_fruits_a_coque_precision">Noix, amandes, noisettes</string>
+    <string name="regime_sans_arachides">Sans arachides</string>
+    <string name="regime_sans_arachides_precision">Cacahuètes et leur huile</string>
+    <string name="regime_exclu_pescetarien">Déjà exclu en pescétarien</string>
+    <string name="regime_exclu_vegetarien">Déjà exclu en végétarien</string>
+    <string name="regime_exclu_vegetalien">Déjà exclu en végétalien</string>
+
+    <string name="materiel_titre">Qu\'y a-t-il dans votre cuisine\u00A0?</string>
+    <string name="materiel_titre_accent">cuisine</string>
+    <string name="materiel_texte">On ne vous proposera que ce que vous pouvez vraiment cuisiner.</string>
+    <string name="materiel_note_aucun">Rien de coché\u00A0: toutes les recettes restent proposées.</string>
+    <string name="materiel_plaques">Plaques</string>
+    <string name="materiel_plaques_precision">Gaz, électriques, induction</string>
+    <string name="materiel_four">Four</string>
+    <string name="materiel_four_precision">Gratins, rôtis, gâteaux</string>
+    <string name="materiel_micro_ondes">Micro-ondes</string>
+    <string name="materiel_micro_ondes_precision">Réchauffer, faire fondre</string>
+    <string name="materiel_air_fryer">Air fryer</string>
+    <string name="materiel_air_fryer_precision">Croustillant sans friture</string>
+    <string name="materiel_mixeur">Mixeur</string>
+    <string name="materiel_mixeur_precision">Soupes, sauces, smoothies</string>
+    <string name="materiel_grill">Grill</string>
+    <string name="materiel_grill_precision">Barbecue, plancha</string>
+
+    <string name="boissons_titre">Et dans le verre\u00A0?</string>
+    <string name="boissons_titre_accent">verre</string>
+    <string name="boissons_texte">Les accords s\'adaptent à votre choix. Vous pourrez changer d\'avis dans les réglages.</string>
+    <string name="boissons_texte_mineur">Moins de 18 ans\u00A0: tous les accords restent sans alcool.</string>
+    <string name="boissons_vins_et_cocktails">Vins et cocktails</string>
+    <string name="boissons_vins_et_cocktails_texte">Accords vin, cocktails, et une alternative sans alcool à chaque fois.</string>
+    <string name="boissons_sans_alcool">Uniquement sans alcool</string>
+    <string name="boissons_sans_alcool_texte">Mocktails, thés glacés, citronnades. Aucun alcool affiché nulle part.</string>
     <plurals name="portions">
         <item quantity="one">%d personne</item>
         <item quantity="many">%d de personnes</item>
         <item quantity="other">%d personnes</item>
+    </plurals>
+    <plurals name="materiel_note">
+        <item quantity="one">%d appareil\u00A0: les recettes qui en demandent d\'autres seront adaptées ou signalées.</item>
+        <item quantity="many">%d d\'appareils\u00A0: les recettes qui en demandent d\'autres seront adaptées ou signalées.</item>
+        <item quantity="other">%d appareils\u00A0: les recettes qui en demandent d\'autres seront adaptées ou signalées.</item>
     </plurals>
 </resources>
