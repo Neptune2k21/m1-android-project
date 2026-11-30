@@ -2,6 +2,7 @@ package com.example.m1_android_project.core.database.mapper
 
 import com.example.m1_android_project.core.model.Cocktail
 import com.example.m1_android_project.core.model.CouleurVin
+import com.example.m1_android_project.core.model.Equipement
 import com.example.m1_android_project.core.model.Ingredient
 import com.example.m1_android_project.core.model.Quantite as QuantiteMetier
 import com.example.m1_android_project.core.model.Recette
@@ -68,6 +69,22 @@ class FicheEntityMapperTest {
     }
 
     @Test
+    fun recette_preserveMaterielInconnuEtEnsembleVide() {
+        val inconnue = recetteTest(emptyList(), materiel = null)
+        val aucun = recetteTest(emptyList(), materiel = emptySet())
+
+        assertNull(inconnue.toEntity(1L).toDomain().materiel)
+        assertEquals(emptySet<Equipement>(), aucun.toEntity(1L).toDomain().materiel)
+    }
+
+    @Test
+    fun recette_preserveMaterielRenseigne() {
+        val recette = recetteTest(emptyList(), materiel = setOf(Equipement.Four, Equipement.Plaques))
+
+        assertEquals(recette, recette.toEntity(1L).toDomain())
+    }
+
+    @Test
     fun cocktail_conserveLesMesuresLibresEtLesChampsFacultatifs() {
         val cocktail = Cocktail(
             id = "cocktaildb:11000",
@@ -86,6 +103,7 @@ class FicheEntityMapperTest {
         val restored = entity.toDomain() as Cocktail
 
         assertEquals(cocktail, restored)
+        assertEquals("COCKTAIL", entity.type)
         assertEquals(88L, entity.dateMiseEnCacheEpochMillis)
     }
 
@@ -121,6 +139,7 @@ class FicheEntityMapperTest {
         val restored = entity.toDomain() as Vin
 
         assertEquals(vin, restored)
+        assertEquals("VIN", entity.type)
         assertEquals(99L, entity.dateMiseEnCacheEpochMillis)
     }
 
@@ -150,10 +169,14 @@ class FicheEntityMapperTest {
         assertEquals(lireQuantite("375 g"), quantite.mettreAEchelle(2, 3))
     }
 
-    private fun recetteTest(ingredients: List<Ingredient>) = Recette(
+    private fun recetteTest(
+        ingredients: List<Ingredient>,
+        materiel: Set<Equipement>? = null,
+    ) = Recette(
         id = "mealdb:test",
         nom = "Recette de test",
         ingredients = ingredients,
         etapes = listOf("Mélanger."),
+        materiel = materiel,
     )
 }
