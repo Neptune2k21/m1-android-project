@@ -1,0 +1,31 @@
+package com.example.m1_android_project.core.di
+
+import android.content.Context
+import androidx.room.Room
+import com.example.m1_android_project.core.database.TableDatabase
+import com.example.m1_android_project.core.database.dao.BoissonDao
+import com.example.m1_android_project.core.database.dao.RecetteDao
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object DatabaseModule {
+    @Provides
+    @Singleton
+    fun provideTableDatabase(@ApplicationContext context: Context): TableDatabase =
+        Room.databaseBuilder(context, TableDatabase::class.java, DATABASE_NAME)
+            .build()
+
+    @Provides
+    fun provideRecetteDao(database: TableDatabase): RecetteDao = database.recetteDao()
+
+    @Provides
+    fun provideBoissonDao(database: TableDatabase): BoissonDao = database.boissonDao()
+
+    private const val DATABASE_NAME = "table.db"
+}

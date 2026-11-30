@@ -1,0 +1,178 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "4b5cdc970b87418633f6c210c8d64f33",
+    "entities": [
+      {
+        "tableName": "recette",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nom` TEXT NOT NULL, `photoUrl` TEXT, `pays` TEXT, `origineCulinaire` TEXT, `categorie` TEXT, `portionsBase` INTEGER NOT NULL, `ingredients` TEXT NOT NULL, `etapes` TEXT NOT NULL, `materielJson` TEXT, `dureeMinutes` INTEGER, `dateMiseEnCacheEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoUrl",
+            "columnName": "photoUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "pays",
+            "columnName": "pays",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "origineCulinaire",
+            "columnName": "origineCulinaire",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "categorie",
+            "columnName": "categorie",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "portionsBase",
+            "columnName": "portionsBase",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ingredientsJson",
+            "columnName": "ingredients",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "etapesJson",
+            "columnName": "etapes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "materielJson",
+            "columnName": "materielJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dureeMinutes",
+            "columnName": "dureeMinutes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "dateMiseEnCacheEpochMillis",
+            "columnName": "dateMiseEnCacheEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "boisson",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nom` TEXT NOT NULL, `photoUrl` TEXT, `type` TEXT NOT NULL, `contientAlcool` INTEGER NOT NULL, `ingredientsJson` TEXT, `etapesJson` TEXT, `verre` TEXT, `cepage` TEXT, `couleur` TEXT, `profilGustatif` TEXT, `accordsJson` TEXT, `temperatureServiceCelsius` INTEGER, `dateMiseEnCacheEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoUrl",
+            "columnName": "photoUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contientAlcool",
+            "columnName": "contientAlcool",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ingredientsJson",
+            "columnName": "ingredientsJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "etapesJson",
+            "columnName": "etapesJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "verre",
+            "columnName": "verre",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cepage",
+            "columnName": "cepage",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "couleur",
+            "columnName": "couleur",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "profilGustatif",
+            "columnName": "profilGustatif",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "accordsJson",
+            "columnName": "accordsJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "temperatureServiceCelsius",
+            "columnName": "temperatureServiceCelsius",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "dateMiseEnCacheEpochMillis",
+            "columnName": "dateMiseEnCacheEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4b5cdc970b87418633f6c210c8d64f33')"
+    ]
+  }
+}
