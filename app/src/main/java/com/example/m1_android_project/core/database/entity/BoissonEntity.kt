@@ -1,11 +1,11 @@
 package com.example.m1_android_project.core.database.entity
 
-/**
- * A typed Room view over the common boisson table.
- * Only columns used by one beverage variant are populated.
- */
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "boisson")
 data class BoissonEntity(
-    val id: String,
+    @PrimaryKey val id: String,
     val nom: String,
     val photoUrl: String?,
     val type: String,

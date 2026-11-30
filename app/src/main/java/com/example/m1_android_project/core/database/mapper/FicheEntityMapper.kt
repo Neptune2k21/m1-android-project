@@ -3,7 +3,6 @@ package com.example.m1_android_project.core.database.mapper
 import com.example.m1_android_project.core.database.entity.BoissonEntity
 import com.example.m1_android_project.core.database.entity.FicheEntity
 import com.example.m1_android_project.core.model.Cocktail
-import com.example.m1_android_project.core.model.Ingredient
 import com.example.m1_android_project.core.model.Recette
 import com.example.m1_android_project.core.model.Vin
 import com.example.m1_android_project.core.model.Equipement
