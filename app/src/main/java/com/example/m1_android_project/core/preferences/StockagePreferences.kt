@@ -1,8 +1,17 @@
 package com.example.m1_android_project.core.preferences
 
 import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.*
-import com.example.m1_android_project.core.model.*
+import androidx.datastore.preferences.core.MutablePreferences
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.example.m1_android_project.core.model.Equipement
+import com.example.m1_android_project.core.model.Majorite
+import com.example.m1_android_project.core.model.PreferenceBoissons
+import com.example.m1_android_project.core.model.Profil
+import com.example.m1_android_project.core.model.Regime
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -16,8 +25,9 @@ data class PreferencesUtilisateur(
 )
 
 /**
- * Stockage local observable. Les erreurs de lecture, corruption et écriture sont
- * propagées au consommateur : aucune préférence existante n'est écrasée en repli.
+ * Stockage local observable. Les erreurs de lecture et d'écriture sont propagées
+ * au consommateur : aucune préférence existante n'est écrasée en repli.
+ * Seul un fichier corrompu est remplacé, par PreferencesModule.
  * Les noms persistés sont des clés de schéma à conserver lors des renommages.
  */
 class StockagePreferences @Inject constructor(private val dataStore: DataStore<Preferences>) {

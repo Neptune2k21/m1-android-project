@@ -5,4 +5,7 @@ sealed interface AppError {
     data object HorsLigne : AppError
     data object DelaiDepasse : AppError
     data object Serveur : AppError
+
+    /** La source ne connaît pas cette fiche */
+    data object Introuvable : AppError
 }

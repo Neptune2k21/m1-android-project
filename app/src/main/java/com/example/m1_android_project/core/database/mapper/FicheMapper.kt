@@ -1,15 +1,14 @@
 package com.example.m1_android_project.core.database.mapper
 
 import com.example.m1_android_project.core.database.entity.BoissonEntity
-import com.example.m1_android_project.core.database.entity.FicheEntity
+import com.example.m1_android_project.core.database.entity.RecetteEntity
+import com.example.m1_android_project.core.model.Boisson
 import com.example.m1_android_project.core.model.Cocktail
 import com.example.m1_android_project.core.model.Recette
 import com.example.m1_android_project.core.model.Vin
-import com.example.m1_android_project.core.model.Equipement
-import com.example.m1_android_project.core.model.CouleurVin
 
-fun Recette.toEntity(dateMiseEnCacheEpochMillis: Long): FicheEntity =
-    FicheEntity(
+fun Recette.toEntity(dateMiseEnCacheEpochMillis: Long): RecetteEntity =
+    RecetteEntity(
         id = id,
         nom = nom,
         photoUrl = photoUrl,
@@ -24,7 +23,7 @@ fun Recette.toEntity(dateMiseEnCacheEpochMillis: Long): FicheEntity =
         dateMiseEnCacheEpochMillis = dateMiseEnCacheEpochMillis,
     )
 
-fun FicheEntity.toDomain(): Recette =
+fun RecetteEntity.toDomain(): Recette =
     Recette(
         id = id,
         nom = nom,
@@ -75,7 +74,7 @@ fun Vin.toEntity(dateMiseEnCacheEpochMillis: Long): BoissonEntity =
         dateMiseEnCacheEpochMillis = dateMiseEnCacheEpochMillis,
     )
 
-fun BoissonEntity.toDomain(): com.example.m1_android_project.core.model.Boisson =
+fun BoissonEntity.toDomain(): Boisson =
     when (type) {
         TYPE_COCKTAIL -> Cocktail(
             id = id,
@@ -97,6 +96,22 @@ fun BoissonEntity.toDomain(): com.example.m1_android_project.core.model.Boisson 
             temperatureServiceCelsius = temperatureServiceCelsius,
         )
         else -> error("Type de boisson de stockage inconnu: $type")
+    }
+
+/** Une ligne illisible compte comme absente ->la fiche est retéléchargée */
+fun RecetteEntity.toDomainOuNull(): Recette? = illisibleEnNull { toDomain() }
+
+/** Une ligne illisible compte comme absente ->la fiche est retéléchargée */
+fun BoissonEntity.toDomainOuNull(): Boisson? = illisibleEnNull { toDomain() }
+
+// JSON abîmé, enum renommé, champ manquant ou fiche refusée par le modèle
+private inline fun <T> illisibleEnNull(lire: () -> T): T? =
+    try {
+        lire()
+    } catch (e: IllegalArgumentException) {
+        null
+    } catch (e: IllegalStateException) {
+        null
     }
 
 private const val TYPE_COCKTAIL = "COCKTAIL"

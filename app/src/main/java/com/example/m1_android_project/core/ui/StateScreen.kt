@@ -90,6 +90,7 @@ private fun Erreur(cause: AppError, onReessayer: () -> Unit) {
         AppError.HorsLigne -> Triple(R.string.erreur_hors_ligne, R.string.erreur_hors_ligne_titre, R.string.erreur_hors_ligne_texte)
         AppError.DelaiDepasse -> Triple(R.string.erreur_delai, R.string.erreur_delai_titre, R.string.erreur_delai_texte)
         AppError.Serveur -> Triple(R.string.erreur_serveur, R.string.erreur_serveur_titre, R.string.erreur_serveur_texte)
+        AppError.Introuvable -> Triple(R.string.erreur_introuvable, R.string.erreur_introuvable_titre, R.string.erreur_introuvable_texte)
     }
     // Centrée s'il y a la place, défilante sinon
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -141,7 +142,8 @@ private fun BandeauErreur(erreur: AppError, onReessayer: () -> Unit) {
     val (titre, message) = when (erreur) {
         AppError.HorsLigne -> R.string.bandeau_hors_ligne to R.string.bandeau_hors_ligne_message
         AppError.DelaiDepasse -> R.string.bandeau_rafraichir to R.string.bandeau_delai_message
-        AppError.Serveur -> R.string.bandeau_rafraichir to R.string.bandeau_serveur_message
+        // Introuvable n'accompagne jamais un contenu, voir cachedResource
+        AppError.Serveur, AppError.Introuvable -> R.string.bandeau_rafraichir to R.string.bandeau_serveur_message
     }
     Bandeau(
         titre = stringResource(titre),

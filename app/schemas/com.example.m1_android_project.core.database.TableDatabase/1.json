@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "4b5cdc970b87418633f6c210c8d64f33",
+    "identityHash": "dc5e913347e2723eb67d00ecf9728a6a",
     "entities": [
       {
         "tableName": "recette",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nom` TEXT NOT NULL, `photoUrl` TEXT, `pays` TEXT, `origineCulinaire` TEXT, `categorie` TEXT, `portionsBase` INTEGER NOT NULL, `ingredients` TEXT NOT NULL, `etapes` TEXT NOT NULL, `materielJson` TEXT, `dureeMinutes` INTEGER, `dateMiseEnCacheEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nom` TEXT NOT NULL, `photoUrl` TEXT, `pays` TEXT, `origineCulinaire` TEXT, `categorie` TEXT, `portionsBase` INTEGER NOT NULL, `ingredients` TEXT NOT NULL, `etapes` TEXT NOT NULL, `materiel` TEXT, `dureeMinutes` INTEGER, `dateMiseEnCacheEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -60,7 +60,7 @@
           },
           {
             "fieldPath": "materielJson",
-            "columnName": "materielJson",
+            "columnName": "materiel",
             "affinity": "TEXT"
           },
           {
@@ -84,7 +84,7 @@
       },
       {
         "tableName": "boisson",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nom` TEXT NOT NULL, `photoUrl` TEXT, `type` TEXT NOT NULL, `contientAlcool` INTEGER NOT NULL, `ingredientsJson` TEXT, `etapesJson` TEXT, `verre` TEXT, `cepage` TEXT, `couleur` TEXT, `profilGustatif` TEXT, `accordsJson` TEXT, `temperatureServiceCelsius` INTEGER, `dateMiseEnCacheEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nom` TEXT NOT NULL, `photoUrl` TEXT, `type` TEXT NOT NULL, `contientAlcool` INTEGER NOT NULL, `ingredients` TEXT, `etapes` TEXT, `verre` TEXT, `cepage` TEXT, `couleur` TEXT, `profilGustatif` TEXT, `accords` TEXT, `temperatureServiceCelsius` INTEGER, `dateMiseEnCacheEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -117,12 +117,12 @@
           },
           {
             "fieldPath": "ingredientsJson",
-            "columnName": "ingredientsJson",
+            "columnName": "ingredients",
             "affinity": "TEXT"
           },
           {
             "fieldPath": "etapesJson",
-            "columnName": "etapesJson",
+            "columnName": "etapes",
             "affinity": "TEXT"
           },
           {
@@ -147,7 +147,7 @@
           },
           {
             "fieldPath": "accordsJson",
-            "columnName": "accordsJson",
+            "columnName": "accords",
             "affinity": "TEXT"
           },
           {
@@ -172,7 +172,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4b5cdc970b87418633f6c210c8d64f33')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'dc5e913347e2723eb67d00ecf9728a6a')"
     ]
   }
 }

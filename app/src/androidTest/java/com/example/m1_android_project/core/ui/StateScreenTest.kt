@@ -40,6 +40,13 @@ class StateScreenTest {
     }
 
     @Test
+    fun uneFicheInconnueDeLaSourceLeDit() {
+        regle.setContent { Ecran(UiState.Erreur(AppError.Introuvable)) }
+
+        regle.onNodeWithText("Cette fiche n'est plus à la carte.").assertExists()
+    }
+
+    @Test
     fun leContenuEnCacheResteAfficheSousLeBandeauHorsLigne() {
         regle.setContent { Ecran(UiState.Contenu("Salade de pâtes", AppError.HorsLigne)) }
 
