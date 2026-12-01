@@ -41,7 +41,7 @@ class UiStateTest {
 
     @Test
     fun `un echec sans donnees expose sa cause pour chaque type de contenu`() {
-        listOf(AppError.HorsLigne, AppError.DelaiDepasse, AppError.Serveur).forEach { cause ->
+        listOf(AppError.HorsLigne, AppError.DelaiDepasse, AppError.Serveur, AppError.Introuvable).forEach { cause ->
             val erreur = UiState.Erreur(cause)
             val fiche: UiState<Recette> = erreur
             val liste: UiState<List<Boisson>> = erreur
