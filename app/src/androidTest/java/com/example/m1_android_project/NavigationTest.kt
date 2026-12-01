@@ -4,25 +4,31 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.espresso.Espresso
-import com.example.m1_android_project.core.designsystem.theme.TableTheme
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
 // Noms en camelCase : Android avant la 11 refuse les espaces dans les noms de méthode
+@HiltAndroidTest
 class NavigationTest {
 
-    @get:Rule
-    val regle = createComposeRule()
+    @get:Rule(order = 0)
+    val hilt = HiltAndroidRule(this)
+
+    // L'app telle qu'elle se lance, avec les fiches de FauxDataModule
+    @get:Rule(order = 1)
+    val regle = createAndroidComposeRule<MainActivity>()
 
     @Before
     fun lancer() {
-        regle.setContent { TableTheme { TableApp() } }
+        hilt.inject()
     }
 
     @Test
