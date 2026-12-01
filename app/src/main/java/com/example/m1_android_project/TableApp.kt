@@ -28,7 +28,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.example.m1_android_project.accords.AccordsEcran
 import com.example.m1_android_project.carte.CarteEcran
 import com.example.m1_android_project.core.designsystem.composant.BarreNavigation
@@ -50,7 +49,7 @@ import com.example.m1_android_project.courses.CoursesEcran
 import com.example.m1_android_project.explorer.ExplorerEcran
 import com.example.m1_android_project.favoris.FavorisEcran
 import com.example.m1_android_project.premierlancement.premierLancement
-import com.example.m1_android_project.recette.FicheRecetteEcran
+import com.example.m1_android_project.recette.FicheRecetteRoute
 import kotlinx.coroutines.flow.MutableSharedFlow
 
 /** Les cinq onglets et ce qui s'ouvre par-dessus. La barre n'existe que sur un onglet */
@@ -112,8 +111,8 @@ fun TableApp(modifier: Modifier = Modifier, navController: NavHostController = r
                         entree = { fadeIn(tween(260, delayMillis = 120)) },
                         // Suivie au doigt pendant le retour prédictif
                         sortieRetour = { fadeOut(tween(260)) + scaleOut(targetScale = .9f) },
-                    ) { entree ->
-                        FicheRecetteEcran(id = entree.toRoute<Routes.Fiche>().id, onRetour = { navController.popBackStack() })
+                    ) {
+                        FicheRecetteRoute(onRetour = { navController.popBackStack() })
                     }
                 }
             }

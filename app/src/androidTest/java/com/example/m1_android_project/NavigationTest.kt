@@ -5,6 +5,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -45,7 +46,7 @@ class NavigationTest {
     @Test
     fun leRetourSystemeFermeLaFiche() {
         regle.onNodeWithText("Ouvrir une fiche d'exemple").performClick()
-        regle.onNodeWithText("Fiche mealdb:52777").assertIsDisplayed()
+        regle.onNodeWithText("Salade de pâtes").assertIsDisplayed()
         onglet("Explorer").assertDoesNotExist()
 
         Espresso.pressBack()
@@ -57,7 +58,7 @@ class NavigationTest {
     @Test
     fun leBoutonRetourFermeLaFiche() {
         regle.onNodeWithText("Ouvrir une fiche d'exemple").performClick()
-        regle.onNodeWithText("Retour").performClick()
+        regle.onNodeWithContentDescription("Retour").performClick()
 
         regle.onNodeWithText("Ouvrir une fiche d'exemple").assertIsDisplayed()
     }
