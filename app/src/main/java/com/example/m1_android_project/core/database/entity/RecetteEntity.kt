@@ -15,7 +15,7 @@ data class RecetteEntity(
     val portionsBase: Int,
     @ColumnInfo(name = "ingredients") val ingredientsJson: String,
     @ColumnInfo(name = "etapes") val etapesJson: String,
-    val materielJson: String?,
+    @ColumnInfo(name = "materiel") val materielJson: String?,
     val dureeMinutes: Int?,
-    @ColumnInfo(name = "dateMiseEnCacheEpochMillis") val dateMiseEnCacheEpochMillis: Long,
+    val dateMiseEnCacheEpochMillis: Long,
 )

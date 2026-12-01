@@ -1,0 +1,26 @@
+package com.example.m1_android_project.core.di
+
+import com.example.m1_android_project.core.data.BoissonRepository
+import com.example.m1_android_project.core.data.BoissonRepositoryRoom
+import com.example.m1_android_project.core.data.ProfilRepository
+import com.example.m1_android_project.core.data.ProfilRepositoryDataStore
+import com.example.m1_android_project.core.data.RecetteRepository
+import com.example.m1_android_project.core.data.RecetteRepositoryRoom
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class DataModule {
+
+    @Binds
+    abstract fun profilRepository(impl: ProfilRepositoryDataStore): ProfilRepository
+
+    @Binds
+    abstract fun recetteRepository(impl: RecetteRepositoryRoom): RecetteRepository
+
+    @Binds
+    abstract fun boissonRepository(impl: BoissonRepositoryRoom): BoissonRepository
+}

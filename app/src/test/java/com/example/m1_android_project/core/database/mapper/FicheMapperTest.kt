@@ -9,12 +9,13 @@ import com.example.m1_android_project.core.model.Recette
 import com.example.m1_android_project.core.model.Vin
 import com.example.m1_android_project.core.model.mettreAEchelle
 import com.example.m1_android_project.core.model.lireQuantite
+import com.example.m1_android_project.core.testing.Fixtures
 import java.math.BigDecimal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-class FicheEntityMapperTest {
+class FicheMapperTest {
     @Test
     fun recette_conserveLesChampsRetenusEtLOrdreDesListes() {
         val recette = Recette(
@@ -167,6 +168,21 @@ class FicheEntityMapperTest {
         ).toEntity(0L).toDomain().ingredients.single().quantite
 
         assertEquals(lireQuantite("375 g"), quantite.mettreAEchelle(2, 3))
+    }
+
+    @Test
+    fun ligneIllisible_compteCommeAbsente() {
+        val recette = recetteTest(listOf(Ingredient("Tomate"))).toEntity(0L)
+        val cocktail = Fixtures.cocktailSansAlcool.toEntity(0L)
+        val vin = Fixtures.vins.first().toEntity(0L)
+
+        assertNull(recette.copy(ingredientsJson = "pas du json").toDomainOuNull())
+        assertNull(recette.copy(materielJson = "[\"Barbecue\"]").toDomainOuNull())
+        assertNull(recette.copy(portionsBase = 0).toDomainOuNull())
+        assertNull(cocktail.copy(type = "BIERE").toDomainOuNull())
+        assertNull(cocktail.copy(etapesJson = null).toDomainOuNull())
+        assertNull(vin.copy(couleur = "Orange").toDomainOuNull())
+        assertEquals(Fixtures.vins.first(), vin.toDomainOuNull())
     }
 
     private fun recetteTest(
