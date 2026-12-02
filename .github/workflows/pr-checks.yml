@@ -51,7 +51,7 @@ jobs:
           SUMMARY
           exit 1
 
-  # main ne reçoit que dev ou une branche de release. Ignoré sur les PR vers dev.
+  # main ne reçoit que dev ou release/vX.Y.Z, dont release.yml lit la version. Ignoré sur les PR vers dev.
   pr-source:
     name: pr-source
     if: github.base_ref == 'main'
@@ -62,10 +62,10 @@ jobs:
         env:
           SOURCE: ${{ github.head_ref }}
         run: |
-          if [[ "$SOURCE" == dev || "$SOURCE" == release/?* ]]; then
+          if [[ "$SOURCE" == dev || "$SOURCE" =~ ^release/v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Branche source valide."
             exit 0
           fi
 
-          echo "::error title=Branche source invalide::Seules dev et release/* peuvent être mergées dans main"
+          echo "::error title=Branche source invalide::Seules dev et release/vX.Y.Z peuvent être mergées dans main"
           exit 1

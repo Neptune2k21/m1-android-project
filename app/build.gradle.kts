@@ -12,6 +12,18 @@ room {
     schemaDirectory("$projectDir/schemas")
 }
 
+// La release passe sa version (-PversionApp=0.1.0) ; en local l'app reste en « dev »
+val versionApp: String? = providers.gradleProperty("versionApp").orNull
+
+// 0.1.0 -> 100, 1.13.4 -> 11304 : chaque version publiée a un code plus grand que la précédente
+fun codeDeVersion(version: String): Int {
+    val (majeure, mineure, correctif) = version.split(".").map(String::toInt)
+    return majeure * 10_000 + mineure * 100 + correctif
+}
+
+// Le keystore n'existe que dans la CI de release, décodé depuis les secrets
+val keystore: String? = providers.environmentVariable("KEYSTORE_PATH").orNull
+
 android {
     namespace = "com.example.m1_android_project"
     compileSdk {
@@ -22,17 +34,28 @@ android {
         applicationId = "com.example.m1_android_project"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = versionApp?.let(::codeDeVersion) ?: 1
+        versionName = versionApp ?: "dev"
 
         testInstrumentationRunner = "com.example.m1_android_project.HiltTestRunner"
     }
 
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = providers.environmentVariable("KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("KEY_ALIAS").get()
+                keyPassword = providers.environmentVariable("KEY_PASSWORD").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }
