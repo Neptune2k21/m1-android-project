@@ -25,8 +25,9 @@ import com.example.m1_android_project.core.model.PreferenceBoissons
 import com.example.m1_android_project.core.model.Regime
 import com.example.m1_android_project.core.navigation.Routes
 
-/** Destination du premier lancement ->on n'y revient plus une fois la table dressée */
-fun NavGraphBuilder.premierLancement(onTermine: () -> Unit) {
+/** La nappe puis les questions ->on n'y revient plus une fois la table dressée */
+fun NavGraphBuilder.premierLancement(splashTermine: () -> Boolean, onNappeFinie: () -> Unit, onTermine: () -> Unit) {
+    composable<Routes.Nappe> { NappeOuverture(enAttente = !splashTermine(), onFinie = onNappeFinie) }
     composable<Routes.PremierLancement> { PremierLancementRoute(onTermine) }
 }
 

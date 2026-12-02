@@ -1,6 +1,5 @@
 package com.example.m1_android_project.core.designsystem.composant
 
-import android.provider.Settings
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -35,7 +33,6 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -49,6 +46,7 @@ import com.example.m1_android_project.core.designsystem.icone.entre
 import com.example.m1_android_project.core.designsystem.theme.Planche
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
+import com.example.m1_android_project.core.designsystem.theme.animationsCoupees
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -70,11 +68,8 @@ fun ChargementTable(modifier: Modifier = Modifier) {
 
 @Composable
 private fun TableQuiSeDresse(modifier: Modifier) {
-    val contexte = LocalContext.current
     // Animations coupées par le système -> la table reste dressée
-    val immobile = remember {
-        Settings.Global.getFloat(contexte.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-    }
+    val immobile = animationsCoupees()
     val temps by rememberInfiniteTransition(label = "table").animateFloat(
         initialValue = 0f,
         targetValue = Boucle,
