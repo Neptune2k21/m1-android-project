@@ -54,7 +54,12 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 
 /** Les cinq onglets et ce qui s'ouvre par-dessus. La barre n'existe que sur un onglet */
 @Composable
-fun TableApp(modifier: Modifier = Modifier, navController: NavHostController = rememberNavController()) {
+fun TableApp(
+    modifier: Modifier = Modifier,
+    premierLancement: Boolean = false,
+    splashTermine: () -> Boolean = { true },
+    navController: NavHostController = rememberNavController(),
+) {
     val entree by navController.currentBackStackEntryAsState()
     val onglet = entree?.destination.onglet()
     // La barre garde son onglet pendant qu'elle descend
@@ -90,7 +95,7 @@ fun TableApp(modifier: Modifier = Modifier, navController: NavHostController = r
             ) {
                 NavHost(
                     navController = navController,
-                    startDestination = Routes.Carte,
+                    startDestination = if (premierLancement) Routes.Nappe else Routes.Carte,
                     enterTransition = { Fondu.entree },
                     exitTransition = { Fondu.sortie },
                     popEnterTransition = { Fondu.entree },
@@ -102,6 +107,10 @@ fun TableApp(modifier: Modifier = Modifier, navController: NavHostController = r
                     ecran<Routes.Courses> { CoursesEcran() }
                     ecran<Routes.Favoris> { FavorisEcran() }
                     premierLancement(
+                        splashTermine = splashTermine,
+                        onNappeFinie = {
+                            navController.navigate(Routes.PremierLancement) { popUpTo<Routes.Nappe> { inclusive = true } }
+                        },
                         onTermine = {
                             navController.navigate(Routes.Carte) { popUpTo<Routes.PremierLancement> { inclusive = true } }
                         },

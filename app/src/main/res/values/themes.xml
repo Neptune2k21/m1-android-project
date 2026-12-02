@@ -4,4 +4,11 @@
     <style name="Theme.M1androidproject" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/fond</item>
     </style>
+
+    <!-- La feuille sur le fond de l'app, le temps de lire le profil -->
+    <style name="Theme.M1androidproject.Ouverture" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/fond</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ouverture_feuille</item>
+        <item name="postSplashScreenTheme">@style/Theme.M1androidproject</item>
+    </style>
 </resources>

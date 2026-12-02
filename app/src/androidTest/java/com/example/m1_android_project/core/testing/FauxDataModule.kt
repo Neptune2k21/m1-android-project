@@ -3,10 +3,10 @@ package com.example.m1_android_project.core.testing
 import com.example.m1_android_project.core.data.BoissonRepository
 import com.example.m1_android_project.core.data.BoissonRepositoryRoom
 import com.example.m1_android_project.core.data.ProfilRepository
-import com.example.m1_android_project.core.data.ProfilRepositoryDataStore
 import com.example.m1_android_project.core.data.RecetteRepository
 import com.example.m1_android_project.core.di.DataModule
 import com.example.m1_android_project.core.model.Ingredient
+import com.example.m1_android_project.core.model.Profil
 import com.example.m1_android_project.core.model.Recette
 import com.example.m1_android_project.core.model.lireQuantite
 import com.example.m1_android_project.core.network.ResultatApi
@@ -16,22 +16,40 @@ import dagger.Module
 import dagger.hilt.components.SingletonComponent
 import dagger.hilt.testing.TestInstallIn
 import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 
-/** Les fiches viennent d'une recette fixe ->les tests de l'app ne dépendent pas du réseau */
+/** Profil et fiches en mémoire ->les tests de l'app ne dépendent ni du réseau ni d'un lancement précédent */
 @Module
 @TestInstallIn(components = [SingletonComponent::class], replaces = [DataModule::class])
 abstract class FauxDataModule {
 
     @Binds
-    abstract fun profilRepository(impl: ProfilRepositoryDataStore): ProfilRepository
+    abstract fun profilRepository(impl: FauxProfilRepository): ProfilRepository
 
     @Binds
     abstract fun recetteRepository(impl: FauxRecetteRepository): RecetteRepository
 
     @Binds
     abstract fun boissonRepository(impl: BoissonRepositoryRoom): BoissonRepository
+}
+
+/** Table déjà dressée par défaut ->un test de premier lancement met termine à false */
+@Singleton
+class FauxProfilRepository @Inject constructor() : ProfilRepository {
+    val termine = MutableStateFlow(true)
+    private val enregistre = MutableStateFlow(Profil())
+
+    override val profil: Flow<Profil> = enregistre
+
+    override val premierLancementTermine: Flow<Boolean> = termine
+
+    override suspend fun terminerPremierLancement(profil: Profil) {
+        enregistre.value = profil
+        termine.value = true
+    }
 }
 
 class FauxRecetteRepository @Inject constructor() : RecetteRepository {

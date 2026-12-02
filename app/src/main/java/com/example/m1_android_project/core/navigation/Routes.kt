@@ -14,6 +14,9 @@ object Routes {
 
     @Serializable data object Favoris
 
+    /** Le tour de la nappe ->seulement au tout premier lancement */
+    @Serializable data object Nappe
+
     /** Âge puis préférences ->une seule fois avant les onglets */
     @Serializable data object PremierLancement
 

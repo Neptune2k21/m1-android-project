@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La feuille en Herbe de nuit, lisible sur Nuit -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <group
+        android:translateX="144"
+        android:translateY="137.95"
+        android:scaleX="2.2"
+        android:scaleY="2.2">
+        <path
+            android:pathData="M0,19.5 H0 A0.9,0.9 0 0 1 0.9,20.4 V25.6 A0.9,0.9 0 0 1 0,26.5 H0 A0.9,0.9 0 0 1 -0.9,25.6 V20.4 A0.9,0.9 0 0 1 0,19.5 Z"
+            android:fillColor="#3A9C69" />
+        <path
+            android:pathData="M0,-21 C14.04,-13.33 14.04,13.33 0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z"
+            android:fillColor="#4FBF84" />
+        <path
+            android:pathData="M0,-21 L0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z"
+            android:fillColor="#3A9C69" />
+        <path
+            android:pathData="M-0.7,-16 H0.7 V16 H-0.7 Z"
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.3" />
+        <group
+            android:translateX="-3"
+            android:translateY="-9"
+            android:rotation="-45.84">
+            <path
+                android:pathData="M-0.5,-4 H0.5 V4 H-0.5 Z"
+                android:fillColor="#FFFFFF"
+                android:fillAlpha="0.3" />
+        </group>
+        <group
+            android:translateX="3"
+            android:translateY="-9"
+            android:rotation="45.84">
+            <path
+                android:pathData="M-0.5,-4 H0.5 V4 H-0.5 Z"
+                android:fillColor="#FFFFFF"
+                android:fillAlpha="0.3" />
+        </group>
+        <group
+            android:translateX="-3.5"
+            android:translateY="-1"
+            android:rotation="-45.84">
+            <path
+                android:pathData="M-0.5,-4.5 H0.5 V4.5 H-0.5 Z"
+                android:fillColor="#FFFFFF"
+                android:fillAlpha="0.3" />
+        </group>
+        <group
+            android:translateX="3.5"
+            android:translateY="-1"
+            android:rotation="45.84">
+            <path
+                android:pathData="M-0.5,-4.5 H0.5 V4.5 H-0.5 Z"
+                android:fillColor="#FFFFFF"
+                android:fillAlpha="0.3" />
+        </group>
+        <group
+            android:translateX="-3"
+            android:translateY="7"
+            android:rotation="-45.84">
+            <path
+                android:pathData="M-0.5,-3.5 H0.5 V3.5 H-0.5 Z"
+                android:fillColor="#FFFFFF"
+                android:fillAlpha="0.3" />
+        </group>
+        <group
+            android:translateX="3"
+            android:translateY="7"
+            android:rotation="45.84">
+            <path
+                android:pathData="M-0.5,-3.5 H0.5 V3.5 H-0.5 Z"
+                android:fillColor="#FFFFFF"
+                android:fillAlpha="0.3" />
+        </group>
+    </group>
+</vector>
