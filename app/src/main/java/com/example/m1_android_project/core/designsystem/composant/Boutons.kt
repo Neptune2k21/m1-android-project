@@ -186,7 +186,7 @@ fun BoutonFavori(
                 // Une tuile claire pour rester lisible sur la photo
                 .then(
                     if (surPhoto) {
-                        Modifier.size(TuileFavori).background(TableTheme.couleurs.fond, TableTheme.formes.puce)
+                        Modifier.size(TuileSurPhoto).background(TableTheme.couleurs.fond, TableTheme.formes.puce)
                     } else {
                         Modifier
                     },
@@ -194,6 +194,36 @@ fun BoutonFavori(
             contentAlignment = Alignment.Center,
         ) {
             IconeFavoris(favori)
+        }
+    }
+}
+
+/** Chevron posé sur une tuile claire pour rester lisible sur la photo d'une fiche */
+@Composable
+fun BoutonRetour(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val interactions = remember { MutableInteractionSource() }
+    val presse by interactions.collectIsPressedAsState()
+    val echelle by animateFloatAsState(if (presse) 0.88f else 1f, label = "echelle")
+    val description = stringResource(R.string.retour)
+
+    Box(
+        modifier = modifier
+            .size(TableTheme.espacements.cibleTactile)
+            .clickable(interactionSource = interactions, indication = null, role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .graphicsLayer {
+                    scaleX = echelle
+                    scaleY = echelle
+                }
+                .size(TuileSurPhoto)
+                .background(TableTheme.couleurs.fond, TableTheme.formes.puce),
+            contentAlignment = Alignment.Center,
+        ) {
+            Pictogramme(Picto.Retour, couleur = TableTheme.couleurs.texte)
         }
     }
 }
@@ -344,7 +374,7 @@ private val Hauteur = 56.dp
 private val MargeBouton = 20.dp
 private val TailleCompteur = 28.dp
 private val AvanceeFleche = 3.dp
-private val TuileFavori = 36.dp
+private val TuileSurPhoto = 36.dp
 private const val OpaciteInactif = 0.4f
 
 @ThemePreviews
