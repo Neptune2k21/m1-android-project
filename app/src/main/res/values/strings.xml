@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="app_name">m1-android-project</string>
     <string name="langue" translatable="false">fr</string>
-    <string name="mention_sanitaire">Un verre, ça va. Trois verres, c\'est l\'onglet Accords.</string>
+    <string name="mention_sanitaire">L’abus d’alcool est dangereux pour la santé. À consommer avec modération.</string>
 
     <string name="onglet_carte">Carte</string>
     <string name="onglet_explorer">Explorer</string>
@@ -155,4 +155,11 @@
         <item quantity="many">%d d\'appareils\u00A0: les recettes qui en demandent d\'autres seront adaptées ou signalées.</item>
         <item quantity="other">%d appareils\u00A0: les recettes qui en demandent d\'autres seront adaptées ou signalées.</item>
     </plurals>
+    <string name="cocktail_rubrique">Cocktail</string>
+    <string name="cocktail_avec_alcool">Avec alcool</string>
+    <string name="cocktail_sans_alcool">Sans alcool</string>
+    <string name="cocktail_verre">Verre recommandé</string>
+    <string name="cocktail_ingredients">Ingrédients et doses</string>
+    <string name="cocktail_masque">Cette boisson ne correspond pas à votre profil.</string>
+    <string name="cocktail_exemple">Ouvrir le cocktail d’exemple</string>
 </resources>
