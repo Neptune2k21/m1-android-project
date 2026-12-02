@@ -73,5 +73,15 @@ class NavigationTest {
         regle.onNodeWithText("Élément 1").assertIsDisplayed()
     }
 
+    @Test
+    fun accordsOuvreLeCocktailEtRetourRetrouveLOnglet() {
+        onglet("Accords").performClick()
+        regle.onNodeWithText("Ouvrir le cocktail d’exemple").performClick()
+        regle.onNodeWithText("Cette boisson ne correspond pas à votre profil.").assertIsDisplayed()
+        onglet("Explorer").assertDoesNotExist()
+        regle.onNodeWithContentDescription("Retour").performClick()
+        regle.onNodeWithText("Ouvrir le cocktail d’exemple").assertIsDisplayed()
+    }
+
     private fun onglet(nom: String) = regle.onNode(hasText(nom) and hasClickAction())
 }
