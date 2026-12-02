@@ -20,7 +20,8 @@ class FicheRecetteViewModelTest {
 
     private val recettes = FauxRecetteRepository()
     private val recette = Fixtures.recette
-    private val viewModel = FicheRecetteViewModel(SavedStateHandle(mapOf("id" to recette.id)), recettes)
+    // Créé après la règle ->viewModelScope tourne sur le dispatcher de test
+    private val viewModel by lazy { FicheRecetteViewModel(SavedStateHandle(mapOf("id" to recette.id)), recettes) }
 
     @Test
     fun `charge la fiche de la route`() = runTest {
