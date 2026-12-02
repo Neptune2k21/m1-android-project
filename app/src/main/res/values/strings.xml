@@ -13,7 +13,11 @@
     <string name="ecran_a_venir">Écran à venir</string>
     <string name="element_provisoire">Élément %1$d</string>
     <string name="fiche_exemple">Ouvrir une fiche d\'exemple</string>
-    <string name="fiche_titre">Fiche %1$s</string>
+    <string name="fiche_numero">Fiche n° %1$s</string>
+    <string name="fiche_etagere">Sur l\'étagère</string>
+    <string name="fiche_ingredients">Ingrédients</string>
+    <string name="fiche_preparation">Préparation</string>
+    <string name="fiche_etape">Étape %1$d</string>
     <string name="unite_cuillere_cafe">c. à c.</string>
     <string name="unite_cuillere_soupe">c. à s.</string>
 
@@ -125,6 +129,11 @@
     <string name="boissons_vins_et_cocktails_texte">Accords vin, cocktails, et une alternative sans alcool à chaque fois.</string>
     <string name="boissons_sans_alcool">Uniquement sans alcool</string>
     <string name="boissons_sans_alcool_texte">Mocktails, thés glacés, citronnades. Aucun alcool affiché nulle part.</string>
+    <plurals name="fiche_nombre_ingredients">
+        <item quantity="one">%d ingrédient</item>
+        <item quantity="many">%d d\'ingrédients</item>
+        <item quantity="other">%d ingrédients</item>
+    </plurals>
     <plurals name="unite_tasse">
         <item quantity="one">tasse</item>
         <item quantity="many">tasses</item>
