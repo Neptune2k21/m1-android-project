@@ -30,7 +30,7 @@ fun CarteEcran(onOuvrirFiche: (id: String) -> Unit, modifier: Modifier = Modifie
                 .background(TableTheme.couleurs.teinteAction)
                 .clickable(role = Role.Button) { onOuvrirFiche(FICHE_EXEMPLE) },
         ) {
-            // Tient la place de la photo du plat jusqu'à la #11
+            // Tient la place de la photo du plat jusqu'à la vraie carte
             Box(
                 Modifier
                     .photoPartagee(FICHE_EXEMPLE)
