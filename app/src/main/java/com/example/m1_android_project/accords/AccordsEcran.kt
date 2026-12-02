@@ -19,6 +19,6 @@ fun AccordsEcran(modifier: Modifier = Modifier, onOuvrirCocktail: (String) -> Un
         Text(stringResource(R.string.onglet_accords),
             style = TableTheme.typo.titre, color = TableTheme.couleurs.texte)
         BoutonPrincipal(stringResource(R.string.cocktail_exemple),
-            onClick = { onOuvrirCocktail("cocktaildb:11000") })
+            onClick = { onOuvrirCocktail("cocktaildb:11007") })
     }
 }

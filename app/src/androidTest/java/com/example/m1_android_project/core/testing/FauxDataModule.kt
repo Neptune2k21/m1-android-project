@@ -54,7 +54,7 @@ class FauxProfilRepository @Inject constructor() : ProfilRepository {
 
 class FauxBoissonRepository @Inject constructor() : BoissonRepository {
     override fun observerCocktail(id: String): Flow<UiState<Cocktail>> =
-        flowOf(UiState.Contenu(Cocktail(id, "Mojito", true, emptyList(), listOf("Mix."))))
+        flowOf(UiState.Contenu(Cocktail(id, "Margarita", true, emptyList(), listOf("Shake."))))
     override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> =
         ResultatApi.Succes(emptyList())
 }
