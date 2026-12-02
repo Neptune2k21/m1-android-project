@@ -67,4 +67,14 @@ class UiStateTest {
         }
         assertEquals(Fixtures.recette.nom, nom)
     }
+
+    @Test
+    fun `map transforme le contenu et garde l'etat et son erreur`() {
+        val contenu: UiState<Int> = UiState.Contenu(2, AppError.HorsLigne)
+        val erreur: UiState<Int> = UiState.Erreur(AppError.Serveur)
+
+        assertEquals(UiState.Contenu("2", AppError.HorsLigne), contenu.map { it.toString() })
+        assertSame(erreur, erreur.map { it.toString() })
+        assertSame(UiState.Chargement, UiState.Chargement.map { it.toString() })
+    }
 }

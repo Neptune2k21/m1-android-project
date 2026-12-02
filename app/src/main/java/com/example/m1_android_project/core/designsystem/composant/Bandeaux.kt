@@ -136,7 +136,7 @@ internal fun Rubrique(
 
 /** La langue des textes de l'app et non celle du téléphone */
 @Composable
-private fun langueDesTextes(): Locale = Locale.forLanguageTag(stringResource(R.string.langue))
+internal fun langueDesTextes(): Locale = Locale.forLanguageTag(stringResource(R.string.langue))
 
 private val TaillePastille = 8.dp
 

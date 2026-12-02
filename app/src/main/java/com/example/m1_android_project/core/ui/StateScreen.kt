@@ -60,7 +60,7 @@ fun <T : Any> StateScreen(
         label = "etat",
     ) { courant ->
         when (courant) {
-            UiState.Chargement -> Chargement()
+            UiState.Chargement -> ChargementDiffere(Modifier.fillMaxSize())
             is UiState.Erreur -> Erreur(courant.cause, onReessayer)
             is UiState.Contenu -> Contenu(courant.donnees, courant.erreur, onReessayer, contenu)
         }
@@ -69,7 +69,7 @@ fun <T : Any> StateScreen(
 
 /** Rien pendant les premières 400 ms ->le cache répond souvent avant */
 @Composable
-private fun Chargement() {
+fun ChargementDiffere(modifier: Modifier = Modifier) {
     var visible by remember { mutableStateOf(false) }
     if (!LocalInspectionMode.current) {
         LaunchedEffect(Unit) {
@@ -77,22 +77,54 @@ private fun Chargement() {
             visible = true
         }
     }
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    Box(modifier, contentAlignment = Alignment.Center) {
         AnimatedVisibility(visible || LocalInspectionMode.current, enter = fadeIn(tween(220))) {
             ChargementTable()
         }
     }
 }
 
+/** L'ardoise effacée et Réessayer ->rien à montrer depuis le cache */
 @Composable
-private fun Erreur(cause: AppError, onReessayer: () -> Unit) {
+fun ArdoiseErreur(cause: AppError, onReessayer: () -> Unit, modifier: Modifier = Modifier) {
     val textes = when (cause) {
         AppError.HorsLigne -> Triple(R.string.erreur_hors_ligne, R.string.erreur_hors_ligne_titre, R.string.erreur_hors_ligne_texte)
         AppError.DelaiDepasse -> Triple(R.string.erreur_delai, R.string.erreur_delai_titre, R.string.erreur_delai_texte)
         AppError.Serveur -> Triple(R.string.erreur_serveur, R.string.erreur_serveur_titre, R.string.erreur_serveur_texte)
         AppError.Introuvable -> Triple(R.string.erreur_introuvable, R.string.erreur_introuvable_titre, R.string.erreur_introuvable_texte)
     }
-    // Centrée s'il y a la place, défilante sinon
+    EtatVide(
+        rubrique = stringResource(textes.first),
+        titre = stringResource(textes.second),
+        texte = stringResource(textes.third),
+        modifier = modifier,
+        action = stringResource(R.string.reessayer),
+        onAction = onReessayer,
+        illustration = painterResource(R.drawable.illustration_etat_ardoise_effacee),
+    )
+}
+
+/** Le rafraîchissement a raté mais le contenu en cache reste lisible */
+@Composable
+fun BandeauErreur(erreur: AppError, onReessayer: () -> Unit, modifier: Modifier = Modifier) {
+    val (titre, message) = when (erreur) {
+        AppError.HorsLigne -> R.string.bandeau_hors_ligne to R.string.bandeau_hors_ligne_message
+        AppError.DelaiDepasse -> R.string.bandeau_rafraichir to R.string.bandeau_delai_message
+        // Introuvable n'accompagne jamais un contenu, voir cachedResource
+        AppError.Serveur, AppError.Introuvable -> R.string.bandeau_rafraichir to R.string.bandeau_serveur_message
+    }
+    Bandeau(
+        titre = stringResource(titre),
+        message = stringResource(message),
+        modifier = modifier,
+        action = stringResource(R.string.reessayer),
+        onAction = onReessayer,
+    )
+}
+
+// Centrée s'il y a la place, défilante sinon
+@Composable
+private fun Erreur(cause: AppError, onReessayer: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
@@ -101,14 +133,7 @@ private fun Erreur(cause: AppError, onReessayer: () -> Unit) {
                 .padding(TableTheme.espacements.marge),
             contentAlignment = Alignment.Center,
         ) {
-            EtatVide(
-                rubrique = stringResource(textes.first),
-                titre = stringResource(textes.second),
-                texte = stringResource(textes.third),
-                action = stringResource(R.string.reessayer),
-                onAction = onReessayer,
-                illustration = painterResource(R.drawable.illustration_etat_ardoise_effacee),
-            )
+            ArdoiseErreur(cause, onReessayer)
         }
     }
 }
@@ -131,27 +156,16 @@ private fun <T : Any> Contenu(
             enter = expandVertically() + fadeIn(),
             exit = shrinkVertically() + fadeOut(),
         ) {
-            derniere?.let { BandeauErreur(it, onReessayer) }
+            derniere?.let {
+                BandeauErreur(
+                    it,
+                    onReessayer,
+                    Modifier.padding(horizontal = TableTheme.espacements.marge, vertical = TableTheme.espacements.s),
+                )
+            }
         }
         Box(Modifier.fillMaxWidth().weight(1f)) { contenu(donnees) }
     }
-}
-
-@Composable
-private fun BandeauErreur(erreur: AppError, onReessayer: () -> Unit) {
-    val (titre, message) = when (erreur) {
-        AppError.HorsLigne -> R.string.bandeau_hors_ligne to R.string.bandeau_hors_ligne_message
-        AppError.DelaiDepasse -> R.string.bandeau_rafraichir to R.string.bandeau_delai_message
-        // Introuvable n'accompagne jamais un contenu, voir cachedResource
-        AppError.Serveur, AppError.Introuvable -> R.string.bandeau_rafraichir to R.string.bandeau_serveur_message
-    }
-    Bandeau(
-        titre = stringResource(titre),
-        message = stringResource(message),
-        modifier = Modifier.padding(horizontal = TableTheme.espacements.marge, vertical = TableTheme.espacements.s),
-        action = stringResource(R.string.reessayer),
-        onAction = onReessayer,
-    )
 }
 
 private const val DelaiChargement = 400L
