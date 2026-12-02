@@ -22,4 +22,7 @@ object Routes {
 
     /** id au format mealdb:52777 */
     @Serializable data class Fiche(val id: String)
+
+    /** id au format cocktaildb:11000 */
+    @Serializable data class Cocktail(val id: String)
 }

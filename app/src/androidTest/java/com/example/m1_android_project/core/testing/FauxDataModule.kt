@@ -1,7 +1,7 @@
 package com.example.m1_android_project.core.testing
 
 import com.example.m1_android_project.core.data.BoissonRepository
-import com.example.m1_android_project.core.data.BoissonRepositoryRoom
+import com.example.m1_android_project.core.model.Cocktail
 import com.example.m1_android_project.core.data.ProfilRepository
 import com.example.m1_android_project.core.data.RecetteRepository
 import com.example.m1_android_project.core.di.DataModule
@@ -33,7 +33,7 @@ abstract class FauxDataModule {
     abstract fun recetteRepository(impl: FauxRecetteRepository): RecetteRepository
 
     @Binds
-    abstract fun boissonRepository(impl: BoissonRepositoryRoom): BoissonRepository
+    abstract fun boissonRepository(impl: FauxBoissonRepository): BoissonRepository
 }
 
 /** Table déjà dressée par défaut ->un test de premier lancement met termine à false */
@@ -50,6 +50,13 @@ class FauxProfilRepository @Inject constructor() : ProfilRepository {
         enregistre.value = profil
         termine.value = true
     }
+}
+
+class FauxBoissonRepository @Inject constructor() : BoissonRepository {
+    override fun observerCocktail(id: String): Flow<UiState<Cocktail>> =
+        flowOf(UiState.Contenu(Cocktail(id, "Mojito", true, emptyList(), listOf("Mix."))))
+    override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> =
+        ResultatApi.Succes(emptyList())
 }
 
 class FauxRecetteRepository @Inject constructor() : RecetteRepository {
