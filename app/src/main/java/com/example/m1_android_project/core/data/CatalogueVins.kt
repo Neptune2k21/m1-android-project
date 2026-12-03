@@ -19,15 +19,27 @@ private data class VinAsset(
 
 /** Décodage strict : un asset incomplet ne doit pas produire un catalogue partiel. */
 internal fun decoderCatalogueVins(texte: String): List<Vin> {
-    val vins = Json.decodeFromString<List<VinAsset>>(texte).map {
-        require(it.id.matches(Regex("vin:[a-z0-9]+(?:-[a-z0-9]+)*")))
-        require(it.profilGustatif.isNotBlank())
-        require(it.accords.isNotEmpty() && it.accords.all(String::isNotBlank))
-        require(it.temperatureServiceCelsius in 1..25)
-        Vin(it.id, it.nom, it.cepage, CouleurVin.valueOf(it.couleur),
-            it.profilGustatif, it.accords, it.photoUrl, it.temperatureServiceCelsius)
-    }
-    require(vins.isNotEmpty())
-    require(vins.map { it.id }.distinct().size == vins.size)
+    val vins = Json.decodeFromString<List<VinAsset>>(texte).map(VinAsset::toDomain)
+    require(vins.isNotEmpty()) { "Le catalogue des vins est vide." }
+    require(vins.map { it.id }.distinct().size == vins.size) { "Identifiants de vins dupliqués." }
     return vins
+}
+
+private val IdentifiantVin = Regex("vin:[a-z0-9]+(?:-[a-z0-9]+)*")
+
+private fun VinAsset.toDomain(): Vin {
+    require(id.matches(IdentifiantVin)) { "Identifiant de vin invalide : $id" }
+    require(profilGustatif.isNotBlank()) { "Profil gustatif absent : $id" }
+    require(accords.isNotEmpty() && accords.all(String::isNotBlank)) { "Accords absents : $id" }
+    require(temperatureServiceCelsius in 1..25) { "Température de service invalide : $id" }
+    return Vin(
+        id = id,
+        nom = nom,
+        cepage = cepage,
+        couleur = CouleurVin.valueOf(couleur),
+        profilGustatif = profilGustatif,
+        accords = accords,
+        photoUrl = photoUrl,
+        temperatureServiceCelsius = temperatureServiceCelsius,
+    )
 }

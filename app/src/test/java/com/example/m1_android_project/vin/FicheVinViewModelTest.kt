@@ -8,7 +8,6 @@ import com.example.m1_android_project.core.state.*
 import com.example.m1_android_project.core.testing.FauxProfilRepository
 import com.example.m1_android_project.core.testing.MainDispatcherRule
 import java.io.IOException
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Rule
