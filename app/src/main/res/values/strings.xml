@@ -162,4 +162,18 @@
     <string name="cocktail_ingredients">Ingrédients et doses</string>
     <string name="cocktail_masque">Cette boisson ne correspond pas à votre profil.</string>
     <string name="cocktail_exemple">Ouvrir le cocktail d’exemple</string>
+    <string name="vin_rubrique">Vin</string>
+    <string name="vin_couleur">Couleur</string>
+    <string name="vin_cepage">Cépage</string>
+    <string name="vin_profil">Profil gustatif</string>
+    <string name="vin_temperature">Température de service</string>
+    <string name="vin_degres">%1$d °C</string>
+    <string name="vin_accords">À accorder avec</string>
+    <string name="vin_rouge">Rouge</string>
+    <string name="vin_blanc">Blanc</string>
+    <string name="vin_rose">Rosé</string>
+    <string name="vin_effervescent">Effervescent</string>
+    <string name="vin_erreur_titre">Catalogue indisponible</string>
+    <string name="vin_erreur_texte">Le catalogue des vins ne peut pas être lu. Réessayez.</string>
+    <string name="vin_exemple">Ouvrir une autre fiche de boisson</string>
 </resources>

@@ -103,7 +103,12 @@ fun TableApp(
                 ) {
                     ecran<Routes.Carte> { CarteEcran(onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) }) }
                     ecran<Routes.Explorer> { ExplorerEcran() }
-                    ecran<Routes.Accords> { AccordsEcran(onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) }) }
+                    ecran<Routes.Accords> {
+                        AccordsEcran(
+                            onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
+                            onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
+                        )
+                    }
                     ecran<Routes.Courses> { CoursesEcran() }
                     ecran<Routes.Favoris> { FavorisEcran() }
                     premierLancement(
@@ -122,6 +127,14 @@ fun TableApp(
                         sortieRetour = { fadeOut(tween(260)) + scaleOut(targetScale = .9f) },
                     ) {
                         FicheRecetteRoute(onRetour = { navController.popBackStack() })
+                    }
+                    ecran<Routes.Vin>(
+                        entree = { fadeIn(tween(260, delayMillis = 120)) },
+                        sortieRetour = { fadeOut(tween(260)) + scaleOut(targetScale = .9f) },
+                    ) {
+                        com.example.m1_android_project.vin.FicheVinRoute(
+                            onRetour = { navController.popBackStack() },
+                        )
                     }
                     ecran<Routes.Cocktail>(
                         entree = { fadeIn(tween(260, delayMillis = 120)) },
