@@ -1,0 +1,110 @@
+{
+  "regimes": {
+    "Pescetarien": {
+      "inclut": ["SansPorc"],
+      "categories": ["Beef", "Chicken", "Lamb", "Goat"],
+      "mots": [
+        "beef", "veal", "steak", "brisket", "sirloin", "chuck roast", "hind shank", "oxtail", "suet",
+        "chicken", "turkey", "duck", "goose", "lamb", "mutton", "goat meat", "meat",
+        "sausage", "liver", "kidney", "frogs legs", "rabbit", "venison"
+      ],
+      "exceptions": ["beef tomato", "duck sauce", "kidney bean"]
+    },
+    "Vegetarien": {
+      "inclut": ["Pescetarien", "SansPoisson", "SansFruitsDeMer"],
+      "categories": ["Seafood"],
+      "mots": ["gelatine", "gelatin", "marshmallow"]
+    },
+    "Vegetalien": {
+      "inclut": ["Vegetarien", "SansOeufs", "SansLactose"],
+      "mots": ["honey"]
+    },
+    "SansGluten": {
+      "mots": [
+        "flour", "farine", "wheat", "bulgur", "freekeh", "semolina", "couscous", "khus khus", "barley", "rye", "spelt", "malt",
+        "oats", "oatmeal", "bread", "breadcrumbs", "baguette", "ciabatta", "bun", "naan", "pita", "toast", "muffin",
+        "tortilla", "pastry", "filo", "phyllo", "wonton", "egg roll", "biscuit", "cookie", "cracker", "pretzel",
+        "pasta", "spaghetti", "penne", "farfalle", "fettuccine", "linguine", "macaroni", "rigatoni", "paccheri",
+        "lasagne", "vermicelli", "sevaiiya", "noodle", "knafeh", "grape nut", "christmas pudding", "soy sauce", "beer", "stout"
+      ],
+      "exceptions": [
+        "rice flour", "corn flour", "almond flour", "buckwheat flour", "chickpea flour", "cassava flour", "coconut flour",
+        "rice noodle", "rice stick noodle", "rice vermicelli", "corn tortilla", "gluten free"
+      ]
+    },
+    "SansLactose": {
+      "mots": [
+        "milk", "buttermilk", "butter", "cream", "creme fraiche", "cheese", "cheddar", "mozzarella", "parmesan",
+        "parmigiano reggiano", "pecorino", "ricotta", "mascarpone", "feta", "brie", "gouda", "gruyere", "emmentaler",
+        "manchego", "paneer", "halloumi", "queso", "fromage", "quark", "curd", "yogurt", "yoghurt", "ghee",
+        "custard", "malai", "dulce de leche", "white chocolate"
+      ],
+      "exceptions": [
+        "coconut milk", "coconut cream", "almond milk", "soya milk", "soy milk", "oat milk", "rice milk",
+        "peanut butter", "vegan butter", "cocoa butter", "butter bean", "cream of tartar", "oreo cream", "bean curd", "custard powder"
+      ]
+    },
+    "SansPorc": {
+      "categories": ["Pork"],
+      "mots": [
+        "pork", "pig", "bacon", "ham", "lard", "lardon", "pancetta", "prosciutto", "jamon", "chorizo", "salami",
+        "pepperoni", "sausage", "kabanos", "kielbasa", "morcilla", "black pudding"
+      ],
+      "exceptions": ["turkey ham"]
+    },
+    "SansOeufs": {
+      "mots": ["egg", "yolk", "mayonnaise", "aioli", "meringue", "custard"],
+      "exceptions": ["egg plant", "flax egg", "custard powder"]
+    },
+    "SansPoisson": {
+      "mots": [
+        "fish", "codfish", "cod", "salmon", "tuna", "haddock", "hake", "herring", "mackerel", "sardine", "pilchard",
+        "trout", "barramundi", "monkfish", "snapper", "sea bass", "anchovy", "anchovies", "seafood", "prahok",
+        "worcestershire"
+      ]
+    },
+    "SansFruitsDeMer": {
+      "mots": [
+        "shrimp", "prawn", "crab", "lobster", "mussel", "clam", "oyster", "squid", "calamari", "octopus", "scallop",
+        "conch", "crayfish", "langoustine", "shellfish", "seafood"
+      ],
+      "exceptions": ["oyster mushroom"]
+    },
+    "SansFruitsACoque": {
+      "mots": [
+        "nut", "almond", "cashew", "walnut", "pecan", "hazelnut", "hazlenut", "pistachio", "macadamia", "brazil nut",
+        "marzipan", "nougat", "nougatine", "praline", "frangipane"
+      ],
+      "exceptions": ["pine nut", "ground nut", "grape nut"]
+    },
+    "SansArachides": {
+      "mots": ["peanut", "groundnut", "ground nut", "monkey nut"]
+    }
+  },
+  "substitutions": [
+    {
+      "regime": "SansGluten",
+      "remplacement": "PatesSansGluten",
+      "mots": [
+        "pasta", "spaghetti", "penne", "farfalle", "fettuccine", "linguine", "macaroni", "rigatoni", "paccheri",
+        "lasagne", "vermicelli", "noodle"
+      ]
+    },
+    {
+      "regime": "SansGluten",
+      "remplacement": "FarineSansGluten",
+      "mots": ["flour", "farine"]
+    },
+    {
+      "regime": "SansLactose",
+      "remplacement": "LaitVegetal",
+      "mots": ["milk"],
+      "exceptions": ["condensed milk", "evaporated milk", "milk chocolate"]
+    },
+    {
+      "regime": "SansLactose",
+      "remplacement": "BeurreVegetal",
+      "mots": ["butter"]
+    }
+  ]
+}
