@@ -93,7 +93,7 @@ fun BoissonEntity.toDomain(): Boisson =
             profilGustatif = requireNotNull(profilGustatif),
             accords = decoderAccords(requireNotNull(accordsJson)),
             photoUrl = photoUrl,
-            temperatureServiceCelsius = temperatureServiceCelsius,
+            temperatureServiceCelsius = requireNotNull(temperatureServiceCelsius),
         )
         else -> error("Type de boisson de stockage inconnu: $type")
     }

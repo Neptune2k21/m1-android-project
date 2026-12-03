@@ -11,7 +11,8 @@ import com.example.m1_android_project.core.designsystem.theme.TableTheme
 
 /** Point d'entrée temporaire avant la table dressée. La fiche applique le profil. */
 @Composable
-fun AccordsEcran(modifier: Modifier = Modifier, onOuvrirCocktail: (String) -> Unit = {}) {
+fun AccordsEcran(modifier: Modifier = Modifier, onOuvrirCocktail: (String) -> Unit = {},
+    onOuvrirVin: (String) -> Unit = {}) {
     Column(
         modifier.fillMaxSize().padding(TableTheme.espacements.marge),
         verticalArrangement = Arrangement.spacedBy(TableTheme.espacements.xl),
@@ -20,5 +21,7 @@ fun AccordsEcran(modifier: Modifier = Modifier, onOuvrirCocktail: (String) -> Un
             style = TableTheme.typo.titre, color = TableTheme.couleurs.texte)
         BoutonPrincipal(stringResource(R.string.cocktail_exemple),
             onClick = { onOuvrirCocktail("cocktaildb:11007") })
+        BoutonPrincipal(stringResource(R.string.vin_exemple),
+            onClick = { onOuvrirVin("vin:merlot") })
     }
 }
