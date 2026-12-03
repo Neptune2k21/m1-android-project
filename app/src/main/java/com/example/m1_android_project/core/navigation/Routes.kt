@@ -25,4 +25,7 @@ object Routes {
 
     /** id au format cocktaildb:11000 */
     @Serializable data class Cocktail(val id: String)
+
+    /** id au format vin:merlot */
+    @Serializable data class Vin(val id: String)
 }

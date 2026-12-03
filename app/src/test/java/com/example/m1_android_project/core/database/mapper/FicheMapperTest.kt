@@ -145,7 +145,7 @@ class FicheMapperTest {
     }
 
     @Test
-    fun vin_preserveAccordsEtTemperatureAbsents() {
+    fun vin_refuseUneLigneSansTemperature() {
         val vin = Vin(
             id = "vin:fixture-minimal",
             nom = "Vin du catalogue",
@@ -153,12 +153,10 @@ class FicheMapperTest {
             couleur = CouleurVin.Blanc,
             profilGustatif = "Sec",
             accords = emptyList(),
+            temperatureServiceCelsius = 10,
         )
 
-        val restored = vin.toEntity(1L).toDomain() as Vin
-
-        assertEquals(emptyList<String>(), restored.accords)
-        assertNull(restored.temperatureServiceCelsius)
+        assertNull(vin.toEntity(1L).copy(temperatureServiceCelsius = null).toDomainOuNull())
     }
 
     @Test

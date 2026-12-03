@@ -51,6 +51,7 @@ fun <T : Any> CadreFiche(
     onRetour: () -> Unit,
     onReessayer: () -> Unit,
     modifier: Modifier = Modifier,
+    hauteurPhoto: androidx.compose.ui.unit.Dp = HauteurPhoto,
     contenu: @Composable (T, AppError?) -> Unit,
 ) {
     // Fond plein : pendant le retour prédictif la fiche rétrécit au-dessus de la carte
@@ -61,21 +62,21 @@ fun <T : Any> CadreFiche(
             Modifier
                 .photoPartagee(id)
                 .fillMaxWidth()
-                .height(HauteurPhoto)
+                .height(hauteurPhoto)
                 .background(TableTheme.couleurs.teinteAccent),
         ) {
             AsyncImage(model = photo, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         }
         val defilement = rememberScrollState()
-        val debutFeuille = with(LocalDensity.current) { (HauteurPhoto - Chevauchement).roundToPx() }
+        val debutFeuille = with(LocalDensity.current) { (hauteurPhoto - Chevauchement).roundToPx() }
         val feuilleEnHaut by remember(debutFeuille) { derivedStateOf { defilement.value >= debutFeuille } }
 
         Column(Modifier.fillMaxSize().verticalScroll(defilement)) {
-            Spacer(Modifier.height(HauteurPhoto - Chevauchement))
+            Spacer(Modifier.height(hauteurPhoto - Chevauchement))
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .heightIn(min = hauteurEcran - HauteurPhoto + Chevauchement)
+                    .heightIn(min = hauteurEcran - hauteurPhoto + Chevauchement)
                     .background(TableTheme.couleurs.fond, TableTheme.formes.feuille),
             ) {
                 AnimatedContent(
