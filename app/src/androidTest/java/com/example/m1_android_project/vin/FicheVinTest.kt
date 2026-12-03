@@ -12,7 +12,7 @@ class FicheVinTest {
     @get:Rule val compose = createComposeRule()
     private val vin = Vin("vin:merlot", "Merlot souple", "Merlot", CouleurVin.Rouge,
         "Fruits rouges et tanins souples", listOf("Volaille rôtie"),
-        temperatureServiceCelsius = 16)
+        photoUrl = "file:///android_asset/vins/rouge.jpg", temperatureServiceCelsius = 16)
 
     @Test fun ficheClaireAfficheDetailsEtMention() = verifier(false)
     @Test fun ficheSombreAfficheDetailsEtMention() = verifier(true)
