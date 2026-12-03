@@ -135,16 +135,10 @@
         <item quantity="many">%d d\'ingrédients</item>
         <item quantity="other">%d ingrédients</item>
     </plurals>
-    <plurals name="unite_tasse">
-        <item quantity="one">tasse</item>
-        <item quantity="many">tasses</item>
-        <item quantity="other">tasses</item>
-    </plurals>
-    <plurals name="unite_piece">
-        <item quantity="one">pièce</item>
-        <item quantity="many">pièces</item>
-        <item quantity="other">pièces</item>
-    </plurals>
+    <string name="unite_tasse_singulier">%1$s&#160;tasse</string>
+    <string name="unite_tasse_pluriel">%1$s&#160;tasses</string>
+    <string name="unite_piece_singulier">%1$s&#160;pièce</string>
+    <string name="unite_piece_pluriel">%1$s&#160;pièces</string>
     <plurals name="portions">
         <item quantity="one">%d personne</item>
         <item quantity="many">%d de personnes</item>

@@ -1,7 +1,6 @@
 package com.example.m1_android_project.core.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.example.m1_android_project.R
 import com.example.m1_android_project.core.designsystem.composant.langueDesTextes
@@ -15,10 +14,21 @@ import java.util.Locale
 @Composable
 fun texteQuantite(quantite: Quantite): String =
     when (quantite) {
-        is Quantite.Numerique -> listOfNotNull(
-            nombreLisible(quantite.valeur, quantite.unite, langueDesTextes()),
-            quantite.unite?.let { libelleUnite(it, quantite.valeur) },
-        ).joinToString("\u00A0")
+        is Quantite.Numerique -> {
+            val nombre = nombreLisible(quantite.valeur, quantite.unite, langueDesTextes())
+            when (quantite.unite) {
+                "cup" -> stringResource(
+                    if (quantite.valeur.estUn()) R.string.unite_tasse_singulier else R.string.unite_tasse_pluriel,
+                    nombre,
+                )
+                "piece" -> stringResource(
+                    if (quantite.valeur.estUn()) R.string.unite_piece_singulier else R.string.unite_piece_pluriel,
+                    nombre,
+                )
+                null -> nombre
+                else -> listOf(nombre, libelleUnite(quantite.unite)).joinToString("\u00A0")
+            }
+        }
         is Quantite.Libre -> quantite.texte
         Quantite.NonRenseignee -> ""
     }
@@ -41,14 +51,14 @@ internal fun nombreLisible(valeur: BigDecimal, unite: String?, langue: Locale): 
 
 // Seules les unités inventées par le modèle se traduisent, bunch ou clove viennent de l'API
 @Composable
-private fun libelleUnite(unite: String, valeur: BigDecimal): String =
+private fun libelleUnite(unite: String): String =
     when (unite) {
         "tsp" -> stringResource(R.string.unite_cuillere_cafe)
         "tbsp" -> stringResource(R.string.unite_cuillere_soupe)
-        "cup" -> pluralStringResource(R.plurals.unite_tasse, valeur.toInt())
-        "piece" -> pluralStringResource(R.plurals.unite_piece, valeur.toInt())
         else -> unite
     }
+
+private fun BigDecimal.estUn(): Boolean = compareTo(BigDecimal.ONE) == 0
 
 private val Metriques = setOf("g", "kg", "mg", "ml", "cl", "dl", "l")
 private val Dix = BigDecimal.TEN

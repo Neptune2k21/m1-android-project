@@ -25,4 +25,4 @@ jobs:
           java-version: 25
           cache: gradle
 
-      - run: ./gradlew assembleDebug test
+      - run: ./gradlew assembleDebug test lintDebug
