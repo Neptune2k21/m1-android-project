@@ -22,7 +22,8 @@ class PremierLancementViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val profils = FauxProfilRepository()
-    private val viewModel = PremierLancementViewModel(profils)
+    // Créé à la première utilisation du test, après l'installation du dispatcher Main.
+    private val viewModel by lazy { PremierLancementViewModel(profils) }
 
     @Test
     fun `un majeur part des accords avec vin et cocktails`() {
