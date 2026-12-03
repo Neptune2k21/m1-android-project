@@ -17,6 +17,20 @@ class CatalogueVinsTest {
         assertEquals("Merlot", vins.first { it.id == "vin:merlot" }.cepage)
     }
 
+    @Test fun chaqueVinPossedeUnePhotoLocaleDecodable() {
+        val photos = decoderCatalogueVins(asset()).map { requireNotNull(it.photoUrl) }.toSet()
+        assertEquals(4, photos.size)
+        photos.forEach { uri ->
+            assertTrue(uri.startsWith("file:///android_asset/"))
+            val fichier = File("src/main/assets", uri.removePrefix("file:///android_asset/"))
+            assertTrue("Photo absente : $uri", fichier.isFile)
+            val image = javax.imageio.ImageIO.read(fichier)
+            assertNotNull("Photo illisible : $uri", image)
+            assertTrue(image.width >= 600 && image.height >= 600)
+            assertTrue("Photo trop volumineuse : $uri", fichier.length() < 500_000)
+        }
+    }
+
     @Test fun refuseDoublonsEtCatalogueVide() {
         val entree = asset().substringAfter("[").substringBeforeLast("]").trim()
         val premiere = entree.substringBefore("},") + "}"
