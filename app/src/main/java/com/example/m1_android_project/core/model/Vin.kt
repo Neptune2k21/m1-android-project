@@ -10,7 +10,7 @@ data class Vin(
     val profilGustatif: String,
     val accords: List<String>,
     override val photoUrl: String? = null,
-    val temperatureServiceCelsius: Int? = null,
+    val temperatureServiceCelsius: Int,
 ) : Boisson {
     override val contientAlcool: Boolean = true
 

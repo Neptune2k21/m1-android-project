@@ -1,0 +1,262 @@
+[
+  {
+    "id": "vin:merlot",
+    "nom": "Merlot souple",
+    "cepage": "Merlot",
+    "couleur": "Rouge",
+    "profilGustatif": "Fruits rouges mûrs, tanins souples, bouche ronde",
+    "temperatureServiceCelsius": 16,
+    "accords": [
+      "Volaille rôtie",
+      "pâtes à la tomate"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:cabernet-sauvignon",
+    "nom": "Cabernet Sauvignon structuré",
+    "cepage": "Cabernet Sauvignon",
+    "couleur": "Rouge",
+    "profilGustatif": "Cassis, structure tannique, finale persistante",
+    "temperatureServiceCelsius": 17,
+    "accords": [
+      "Bœuf grillé",
+      "agneau"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:pinot-noir",
+    "nom": "Pinot Noir léger",
+    "cepage": "Pinot Noir",
+    "couleur": "Rouge",
+    "profilGustatif": "Cerise, fraîcheur, tanins fins",
+    "temperatureServiceCelsius": 14,
+    "accords": [
+      "Volaille",
+      "champignons"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:syrah",
+    "nom": "Syrah épicée",
+    "cepage": "Syrah",
+    "couleur": "Rouge",
+    "profilGustatif": "Fruits noirs, poivre, bouche généreuse",
+    "temperatureServiceCelsius": 16,
+    "accords": [
+      "Viandes grillées",
+      "plats épicés doux"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:gamay",
+    "nom": "Gamay fruité",
+    "cepage": "Gamay",
+    "couleur": "Rouge",
+    "profilGustatif": "Fruits rouges croquants, peu de tanins",
+    "temperatureServiceCelsius": 13,
+    "accords": [
+      "Charcuterie",
+      "quiche"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:chardonnay",
+    "nom": "Chardonnay rond",
+    "cepage": "Chardonnay",
+    "couleur": "Blanc",
+    "profilGustatif": "Pomme, agrumes, bouche ample",
+    "temperatureServiceCelsius": 11,
+    "accords": [
+      "Volaille à la crème",
+      "poisson en sauce"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:sauvignon-blanc",
+    "nom": "Sauvignon Blanc vif",
+    "cepage": "Sauvignon Blanc",
+    "couleur": "Blanc",
+    "profilGustatif": "Citron, herbes fraîches, acidité marquée",
+    "temperatureServiceCelsius": 9,
+    "accords": [
+      "Fromage de chèvre",
+      "poisson blanc"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:riesling",
+    "nom": "Riesling sec",
+    "cepage": "Riesling",
+    "couleur": "Blanc",
+    "profilGustatif": "Agrumes, fleurs blanches, grande fraîcheur",
+    "temperatureServiceCelsius": 9,
+    "accords": [
+      "Fruits de mer",
+      "cuisine épicée"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:chenin-blanc",
+    "nom": "Chenin Blanc frais",
+    "cepage": "Chenin Blanc",
+    "couleur": "Blanc",
+    "profilGustatif": "Pomme, coing, acidité vive",
+    "temperatureServiceCelsius": 10,
+    "accords": [
+      "Poisson",
+      "fromage de chèvre"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:viognier",
+    "nom": "Viognier aromatique",
+    "cepage": "Viognier",
+    "couleur": "Blanc",
+    "profilGustatif": "Abricot, pêche, texture souple",
+    "temperatureServiceCelsius": 11,
+    "accords": [
+      "Volaille",
+      "curry doux"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:cinsault-rose",
+    "nom": "Cinsault rosé léger",
+    "cepage": "Cinsault",
+    "couleur": "Rose",
+    "profilGustatif": "Fruits rouges frais, bouche légère",
+    "temperatureServiceCelsius": 9,
+    "accords": [
+      "Salade composée",
+      "légumes grillés"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:grenache-rose",
+    "nom": "Grenache rosé fruité",
+    "cepage": "Grenache",
+    "couleur": "Rose",
+    "profilGustatif": "Fraise, pêche, bouche ronde",
+    "temperatureServiceCelsius": 10,
+    "accords": [
+      "Cuisine méditerranéenne",
+      "pizza"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:mourvedre-rose",
+    "nom": "Mourvèdre rosé structuré",
+    "cepage": "Mourvèdre",
+    "couleur": "Rose",
+    "profilGustatif": "Fruits rouges, herbes, bouche ample",
+    "temperatureServiceCelsius": 11,
+    "accords": [
+      "Poisson grillé",
+      "ratatouille"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:syrah-rose",
+    "nom": "Syrah rosé épicé",
+    "cepage": "Syrah",
+    "couleur": "Rose",
+    "profilGustatif": "Framboise, note poivrée, fraîcheur",
+    "temperatureServiceCelsius": 10,
+    "accords": [
+      "Grillades",
+      "légumes épicés"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:tibouren-rose",
+    "nom": "Tibouren rosé délicat",
+    "cepage": "Tibouren",
+    "couleur": "Rose",
+    "profilGustatif": "Fruits rouges discrets, notes herbacées",
+    "temperatureServiceCelsius": 10,
+    "accords": [
+      "Poisson",
+      "cuisine provençale"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:glera-effervescent",
+    "nom": "Glera effervescent fruité",
+    "cepage": "Glera",
+    "couleur": "Effervescent",
+    "profilGustatif": "Pomme, poire, bulles légères",
+    "temperatureServiceCelsius": 8,
+    "accords": [
+      "Apéritif salé",
+      "antipasti"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:chardonnay-effervescent",
+    "nom": "Chardonnay effervescent vif",
+    "cepage": "Chardonnay",
+    "couleur": "Effervescent",
+    "profilGustatif": "Agrumes, pomme, bulles fines",
+    "temperatureServiceCelsius": 9,
+    "accords": [
+      "Huîtres",
+      "poisson cru"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:pinot-noir-effervescent",
+    "nom": "Pinot Noir effervescent",
+    "cepage": "Pinot Noir",
+    "couleur": "Effervescent",
+    "profilGustatif": "Fruits rouges, structure, bulles fines",
+    "temperatureServiceCelsius": 9,
+    "accords": [
+      "Volaille",
+      "saumon"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:chenin-effervescent",
+    "nom": "Chenin effervescent frais",
+    "cepage": "Chenin Blanc",
+    "couleur": "Effervescent",
+    "profilGustatif": "Pomme, coing, acidité vive",
+    "temperatureServiceCelsius": 8,
+    "accords": [
+      "Fromage de chèvre",
+      "bouchées apéritives"
+    ],
+    "photoUrl": null
+  },
+  {
+    "id": "vin:mauzac-effervescent",
+    "nom": "Mauzac effervescent fruité",
+    "cepage": "Mauzac",
+    "couleur": "Effervescent",
+    "profilGustatif": "Pomme verte, fleurs, bulles souples",
+    "temperatureServiceCelsius": 8,
+    "accords": [
+      "Tarte aux pommes",
+      "fromage doux"
+    ],
+    "photoUrl": null
+  }
+]
