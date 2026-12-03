@@ -48,6 +48,7 @@ class PremierLancementTest {
     private val fichier = File(InstrumentationRegistry.getInstrumentation().targetContext.cacheDir, "test_${UUID.randomUUID()}.preferences_pb")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val profils = ProfilRepositoryDataStore(StockagePreferences(PreferenceDataStoreFactory.create(scope = scope) { fichier }))
+    private lateinit var viewModel: PremierLancementViewModel
     private var termine = false
 
     @After
@@ -58,9 +59,10 @@ class PremierLancementTest {
 
     @Before
     fun lancer() {
+        viewModel = PremierLancementViewModel(profils)
         regle.setContent {
             TableTheme {
-                PremierLancementRoute(onTermine = { termine = true }, viewModel = PremierLancementViewModel(profils))
+                PremierLancementRoute(onTermine = { termine = true }, viewModel = viewModel)
             }
         }
     }
