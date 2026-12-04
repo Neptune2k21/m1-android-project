@@ -46,6 +46,32 @@ class AccordsRepositoryTest {
         assertEquals(PrioriteAccord.Mixte, repository.accords(recette("Pasta", "Unknown"), adulte).priorite)
     }
 
+    @Test fun exceptionsPaysConserventPrioriteEtOrdreDesAlternativesDansLesDeuxModes() = runTest {
+        val repository = AccordsRepositoryAsset(::json, StandardTestDispatcher(testScheduler))
+        val attentes = listOf(
+            Triple("Pasta", "Italian", "178325"),
+            Triple("Pasta", "French", "17213"),
+            Triple("Beef", "Argentine", "13020"),
+            Triple("Beef", "American", "11001"),
+            Triple("Seafood", "Japanese", "11006"),
+            Triple("Seafood", "Thai", "11007"),
+            Triple("Lamb", "Moroccan", "11009"),
+            Triple("Dessert", "French", "17212"),
+            Triple("Chicken", "Indian", "11000"),
+            Triple("Pork", "German", "17206"),
+        )
+        for ((categorie, origine, principal) in attentes) {
+            val plat = recette(categorie, origine)
+            val accord = repository.accords(plat, adulte)
+            assertEquals("$categorie/$origine", "cocktaildb:$principal", accord.cocktails.first())
+            assertTrue(accord.cocktails.size > 1)
+            assertEquals(accord, repository.accords(plat, adulte))
+            val sans = repository.accords(plat, Profil())
+            assertEquals(accord.mocktails, sans.mocktails)
+            assertTrue(sans.vins.isEmpty() && sans.cocktails.isEmpty())
+        }
+    }
+
     @Test fun categorieInconnueOuAbsenteUtiliseLeDefautDeterministe() = runTest {
         val repository = AccordsRepositoryAsset(::json, StandardTestDispatcher(testScheduler))
         val attendu = repository.accords(recette(null), adulte)

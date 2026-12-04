@@ -30,8 +30,23 @@ private data class AccordAsset(
     val cocktails: List<String>,
     val mocktails: List<String>,
 ) {
-    fun domaine() = Accords(priorite, vins.toList(), cocktails.map { "cocktaildb:$it" }, mocktails.map { "cocktaildb:$it" })
+    fun domaine(statuts: Map<String, String>): Accords {
+        require(priorite != PrioriteAccord.SansAlcool) { "La règle doit décrire les deux modes." }
+        require(vins.all { it.matches(identifiantVin) }) { "Identifiant de vin invalide." }
+        require(cocktails.all { statuts[it] == "Alcoholic" }) { "Cocktail absent ou non alcoolisé." }
+        require(mocktails.all { statuts[it] == "Non alcoholic" }) { "Mocktail absent ou statut incertain." }
+        return Accords(
+            priorite,
+            vins.toList(),
+            cocktails.map { "cocktaildb:$it" },
+            mocktails.map { "cocktaildb:$it" },
+        )
+    }
 }
+
+private val identifiantVin = Regex("vin:[a-z0-9]+(?:-[a-z0-9]+)*")
+private val identifiantCocktail = Regex("[0-9]+")
+private val statutsReconnus = setOf("Alcoholic", "Non alcoholic", "Optional alcohol")
 
 /** Index des règles validées, indépendant d'Android et du réseau. */
 internal class CatalogueAccords(
@@ -53,11 +68,10 @@ internal class CatalogueAccords(
 /** Refuse un fichier partiel ou ambigu plutôt que masquer les erreurs éditoriales. */
 internal fun decoderCatalogueAccords(texte: String): CatalogueAccords {
     val asset = Json.decodeFromString<CatalogueAsset>(texte)
-    require(asset.boissons.isNotEmpty() && asset.regles.isNotEmpty())
+    require(asset.boissons.isNotEmpty() && asset.regles.isNotEmpty()) { "Catalogue d’accords vide." }
     require(asset.boissons.map { it.id }.distinct().size == asset.boissons.size) { "IDs de boissons dupliqués." }
     require(asset.boissons.all {
-        it.id.matches(Regex("[0-9]+")) && it.nom.isNotBlank() &&
-            it.statut in setOf("Alcoholic", "Non alcoholic", "Optional alcohol")
+        it.id.matches(identifiantCocktail) && it.nom.isNotBlank() && it.statut in statutsReconnus
     }) { "Métadonnées de boissons invalides." }
     val statuts = asset.boissons.associate { it.id to it.statut }
     val cles = asset.regles.map { it.categorie to it.origineCulinaire }
@@ -66,16 +80,9 @@ internal fun decoderCatalogueAccords(texte: String): CatalogueAccords {
     require(cles.all { (categorie, origine) -> origine == null || (categorie to null) in cles }) {
         "Une exception pays doit avoir une règle de catégorie."
     }
-    fun convertir(accord: AccordAsset): Accords {
-        require(accord.priorite != PrioriteAccord.SansAlcool)
-        require(accord.vins.all { it.matches(Regex("vin:[a-z0-9]+(?:-[a-z0-9]+)*")) })
-        require(accord.cocktails.all { statuts[it] == "Alcoholic" }) { "Cocktail absent ou non alcoolisé." }
-        require(accord.mocktails.all { statuts[it] == "Non alcoholic" }) { "Mocktail absent ou statut incertain." }
-        return accord.domaine()
-    }
     return CatalogueAccords(
-        convertir(asset.defaut),
-        asset.regles.associate { (it.categorie to it.origineCulinaire) to convertir(it.accord) },
+        asset.defaut.domaine(statuts),
+        asset.regles.associate { (it.categorie to it.origineCulinaire) to it.accord.domaine(statuts) },
         statuts.mapKeys { (id, _) -> "cocktaildb:$id" },
     )
 }
