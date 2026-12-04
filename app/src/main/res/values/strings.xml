@@ -19,6 +19,24 @@
     <string name="fiche_ingredients">Ingrédients</string>
     <string name="fiche_preparation">Préparation</string>
     <string name="fiche_etape">Étape %1$d</string>
+    <string name="fiche_temps_preparation">Préparation</string>
+    <string name="fiche_temps_repos">Repos</string>
+    <string name="fiche_temps_nuit">1\u00A0nuit</string>
+    <string name="fiche_materiel">Matériel</string>
+    <string name="fiche_materiel_manquant">Il vous manque\u00A0: %1$s.</string>
+    <string name="duree_minutes">%1$d\u00A0min</string>
+    <string name="duree_heures">%1$d\u00A0h</string>
+    <string name="duree_heures_minutes">%1$d\u00A0h\u00A0%2$02d</string>
+    <string name="profil_adapte">Adapté pour vous</string>
+    <string name="profil_substitution">Remplacez %1$s par %2$s.</string>
+    <string name="profil_convient">Convient à votre profil</string>
+    <string name="profil_signale">Ne convient pas à votre profil</string>
+    <string name="profil_raison">%1$s\u00A0: %2$s</string>
+    <string name="profil_raison_categorie">plat de type %1$s</string>
+    <string name="remplacement_pates_sans_gluten">des pâtes sans gluten</string>
+    <string name="remplacement_farine_sans_gluten">de la farine sans gluten</string>
+    <string name="remplacement_lait_vegetal">un lait végétal</string>
+    <string name="remplacement_beurre_vegetal">un beurre végétal</string>
     <string name="unite_cuillere_cafe">c. à c.</string>
     <string name="unite_cuillere_soupe">c. à s.</string>
 
@@ -143,6 +161,11 @@
         <item quantity="one">%d personne</item>
         <item quantity="many">%d de personnes</item>
         <item quantity="other">%d personnes</item>
+    </plurals>
+    <plurals name="duree_jours">
+        <item quantity="one">%1$d\u00A0jour</item>
+        <item quantity="many">%1$d\u00A0jours</item>
+        <item quantity="other">%1$d\u00A0jours</item>
     </plurals>
     <plurals name="materiel_note">
         <item quantity="one">%d appareil\u00A0: les recettes qui en demandent d\'autres seront adaptées ou signalées.</item>
