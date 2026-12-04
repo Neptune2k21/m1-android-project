@@ -12,7 +12,7 @@ import org.junit.Test
 class AccordsRepositoryTest {
     private val adulte = Profil(Majorite.Majeur, PreferenceBoissons.VinsEtCocktails)
     private fun recette(categorie: String?, origine: String? = null) =
-        Recette("test", "Plat", emptyList(), emptyList(), categorie = categorie, origineCulinaire = origine)
+        Recette("mealdb:test", "Plat", emptyList(), emptyList(), categorie = categorie, origineCulinaire = origine)
 
     private fun json() = File("src/main/assets/accords.json").readText()
 
@@ -42,7 +42,7 @@ class AccordsRepositoryTest {
         val accords = repository.accords(plat, adulte)
         assertEquals(PrioriteAccord.Vin, accords.priorite)
         assertEquals("vin:glera-effervescent", accords.vins.first())
-        assertEquals("178325", accords.cocktails.first())
+        assertEquals("cocktaildb:178325", accords.cocktails.first())
         assertEquals(PrioriteAccord.Mixte, repository.accords(recette("Pasta", "Unknown"), adulte).priorite)
     }
 
@@ -51,7 +51,7 @@ class AccordsRepositoryTest {
         val attendu = repository.accords(recette(null), adulte)
         assertEquals(attendu, repository.accords(recette("Inconnue", "Italian"), adulte))
         assertEquals(attendu, repository.accords(recette(null), adulte))
-        assertEquals("13036", attendu.mocktails.first())
+        assertEquals("cocktaildb:13036", attendu.mocktails.first())
     }
 
     @Test fun alcoolExigeMajoriteExpliciteEtPreferenceCompatible() = runTest {
