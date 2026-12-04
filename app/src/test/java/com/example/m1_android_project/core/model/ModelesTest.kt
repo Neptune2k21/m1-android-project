@@ -40,9 +40,6 @@ class ModelesTest {
         assertNull(recette.pays)
         assertNull(recette.origineCulinaire)
         assertNull(recette.categorie)
-        assertNull(recette.materiel)
-        assertNull(recette.dureeMinutes)
-        assertEquals(emptySet<Equipement>(), recette.copy(materiel = emptySet()).materiel)
         assertNull(Fixtures.cocktailSansAlcool.verre)
     }
 
@@ -105,12 +102,10 @@ class ModelesTest {
     }
 
     @Test
-    fun `refuse les portions et durees invalides`() {
+    fun `refuse les portions invalides`() {
         listOf(0, -1).forEach { portions ->
             assertThrows(IllegalArgumentException::class.java) { Fixtures.recette.copy(portionsBase = portions) }
         }
-        assertThrows(IllegalArgumentException::class.java) { Fixtures.recette.copy(dureeMinutes = -1) }
-        assertEquals(0, Fixtures.recette.copy(dureeMinutes = 0).dureeMinutes)
     }
 
     @Test

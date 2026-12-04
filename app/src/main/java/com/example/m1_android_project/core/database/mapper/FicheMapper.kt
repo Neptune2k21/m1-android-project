@@ -18,8 +18,6 @@ fun Recette.toEntity(dateMiseEnCacheEpochMillis: Long): RecetteEntity =
         portionsBase = portionsBase,
         ingredientsJson = encoderIngredients(ingredients),
         etapesJson = encoderTextes(etapes),
-        materielJson = encoderEquipements(materiel),
-        dureeMinutes = dureeMinutes,
         dateMiseEnCacheEpochMillis = dateMiseEnCacheEpochMillis,
     )
 
@@ -34,8 +32,6 @@ fun RecetteEntity.toDomain(): Recette =
         origineCulinaire = origineCulinaire,
         categorie = categorie,
         portionsBase = portionsBase,
-        materiel = decoderEquipements(materielJson),
-        dureeMinutes = dureeMinutes,
     )
 
 fun Cocktail.toEntity(dateMiseEnCacheEpochMillis: Long): BoissonEntity =

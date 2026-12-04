@@ -2,7 +2,6 @@ package com.example.m1_android_project.core.database.mapper
 
 import com.example.m1_android_project.core.model.Cocktail
 import com.example.m1_android_project.core.model.CouleurVin
-import com.example.m1_android_project.core.model.Equipement
 import com.example.m1_android_project.core.model.Ingredient
 import com.example.m1_android_project.core.model.Quantite as QuantiteMetier
 import com.example.m1_android_project.core.model.Recette
@@ -67,22 +66,6 @@ class FicheMapperTest {
         assertNull(restored.pays)
         assertNull(restored.origineCulinaire)
         assertNull(restored.categorie)
-    }
-
-    @Test
-    fun recette_preserveMaterielInconnuEtEnsembleVide() {
-        val inconnue = recetteTest(emptyList(), materiel = null)
-        val aucun = recetteTest(emptyList(), materiel = emptySet())
-
-        assertNull(inconnue.toEntity(1L).toDomain().materiel)
-        assertEquals(emptySet<Equipement>(), aucun.toEntity(1L).toDomain().materiel)
-    }
-
-    @Test
-    fun recette_preserveMaterielRenseigne() {
-        val recette = recetteTest(emptyList(), materiel = setOf(Equipement.Four, Equipement.Plaques))
-
-        assertEquals(recette, recette.toEntity(1L).toDomain())
     }
 
     @Test
@@ -175,7 +158,6 @@ class FicheMapperTest {
         val vin = Fixtures.vins.first().toEntity(0L)
 
         assertNull(recette.copy(ingredientsJson = "pas du json").toDomainOuNull())
-        assertNull(recette.copy(materielJson = "[\"Barbecue\"]").toDomainOuNull())
         assertNull(recette.copy(portionsBase = 0).toDomainOuNull())
         assertNull(cocktail.copy(type = "BIERE").toDomainOuNull())
         assertNull(cocktail.copy(etapesJson = null).toDomainOuNull())
@@ -183,14 +165,10 @@ class FicheMapperTest {
         assertEquals(Fixtures.vins.first(), vin.toDomainOuNull())
     }
 
-    private fun recetteTest(
-        ingredients: List<Ingredient>,
-        materiel: Set<Equipement>? = null,
-    ) = Recette(
+    private fun recetteTest(ingredients: List<Ingredient>) = Recette(
         id = "mealdb:test",
         nom = "Recette de test",
         ingredients = ingredients,
         etapes = listOf("Mélanger."),
-        materiel = materiel,
     )
 }
