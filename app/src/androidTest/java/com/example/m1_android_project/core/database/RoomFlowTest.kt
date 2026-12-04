@@ -96,8 +96,6 @@ class RoomFlowTest {
         portionsBase = 4,
         ingredientsJson = "[]",
         etapesJson = "[\"Mélanger.\"]",
-        materielJson = null,
-        dureeMinutes = null,
         dateMiseEnCacheEpochMillis = timestamp,
     )
 
