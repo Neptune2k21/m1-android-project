@@ -1,0 +1,548 @@
+{
+  "boissons": [
+    {
+      "id": "11000",
+      "nom": "Mojito",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "11001",
+      "nom": "Old Fashioned",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "11006",
+      "nom": "Daiquiri",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "11007",
+      "nom": "Margarita",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "11009",
+      "nom": "Moscow Mule",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "11113",
+      "nom": "Bloody Mary",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "13020",
+      "nom": "Sangria",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "17206",
+      "nom": "Mint Julep",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "17212",
+      "nom": "Espresso Martini",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "17213",
+      "nom": "French Martini",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "178325",
+      "nom": "Aperol Spritz",
+      "statut": "Alcoholic"
+    },
+    {
+      "id": "12692",
+      "nom": "Lassi Khara",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12696",
+      "nom": "Lassi - Sweet",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12698",
+      "nom": "Lassi - Mango",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12718",
+      "nom": "Pineapple Gingerale Smoothie",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12862",
+      "nom": "Aloha Fruit punch",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "13036",
+      "nom": "Strawberry Lemonade",
+      "statut": "Non alcoholic"
+    }
+  ],
+  "defaut": {
+    "priorite": "Mixte",
+    "vins": [
+      "vin:sauvignon-blanc",
+      "vin:gamay"
+    ],
+    "cocktails": [
+      "11000",
+      "11009"
+    ],
+    "mocktails": [
+      "13036",
+      "12862"
+    ]
+  },
+  "regles": [
+    {
+      "categorie": "Beef",
+      "accord": {
+        "priorite": "Vin",
+        "vins": [
+          "vin:cabernet-sauvignon",
+          "vin:syrah"
+        ],
+        "cocktails": [
+          "11001",
+          "11009"
+        ],
+        "mocktails": [
+          "12862",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Chicken",
+      "accord": {
+        "priorite": "Mixte",
+        "vins": [
+          "vin:chardonnay",
+          "vin:pinot-noir"
+        ],
+        "cocktails": [
+          "11000",
+          "11006"
+        ],
+        "mocktails": [
+          "13036",
+          "12718"
+        ]
+      }
+    },
+    {
+      "categorie": "Dessert",
+      "accord": {
+        "priorite": "Cocktail",
+        "vins": [
+          "vin:glera-effervescent",
+          "vin:chenin-effervescent"
+        ],
+        "cocktails": [
+          "17212",
+          "17213"
+        ],
+        "mocktails": [
+          "12696",
+          "12698"
+        ]
+      }
+    },
+    {
+      "categorie": "Lamb",
+      "accord": {
+        "priorite": "Vin",
+        "vins": [
+          "vin:cabernet-sauvignon",
+          "vin:syrah"
+        ],
+        "cocktails": [
+          "17206",
+          "11009"
+        ],
+        "mocktails": [
+          "12862",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Miscellaneous",
+      "accord": {
+        "priorite": "Cocktail",
+        "vins": [
+          "vin:gamay",
+          "vin:cinsault-rose"
+        ],
+        "cocktails": [
+          "11009",
+          "11000"
+        ],
+        "mocktails": [
+          "12718",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Pasta",
+      "accord": {
+        "priorite": "Mixte",
+        "vins": [
+          "vin:merlot",
+          "vin:glera-effervescent"
+        ],
+        "cocktails": [
+          "11006",
+          "178325"
+        ],
+        "mocktails": [
+          "13036",
+          "12862"
+        ]
+      }
+    },
+    {
+      "categorie": "Pork",
+      "accord": {
+        "priorite": "Mixte",
+        "vins": [
+          "vin:gamay",
+          "vin:chardonnay"
+        ],
+        "cocktails": [
+          "11113",
+          "11009"
+        ],
+        "mocktails": [
+          "12862",
+          "12718"
+        ]
+      }
+    },
+    {
+      "categorie": "Seafood",
+      "accord": {
+        "priorite": "Vin",
+        "vins": [
+          "vin:sauvignon-blanc",
+          "vin:riesling",
+          "vin:chardonnay-effervescent"
+        ],
+        "cocktails": [
+          "11007",
+          "11006"
+        ],
+        "mocktails": [
+          "13036",
+          "12718"
+        ]
+      }
+    },
+    {
+      "categorie": "Side",
+      "accord": {
+        "priorite": "Cocktail",
+        "vins": [
+          "vin:cinsault-rose",
+          "vin:chenin-blanc"
+        ],
+        "cocktails": [
+          "11000",
+          "11009"
+        ],
+        "mocktails": [
+          "12718",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Starter",
+      "accord": {
+        "priorite": "Cocktail",
+        "vins": [
+          "vin:glera-effervescent",
+          "vin:chenin-effervescent"
+        ],
+        "cocktails": [
+          "178325",
+          "11006"
+        ],
+        "mocktails": [
+          "13036",
+          "12862"
+        ]
+      }
+    },
+    {
+      "categorie": "Vegan",
+      "accord": {
+        "priorite": "Mixte",
+        "vins": [
+          "vin:cinsault-rose",
+          "vin:sauvignon-blanc"
+        ],
+        "cocktails": [
+          "11009",
+          "11000"
+        ],
+        "mocktails": [
+          "12718",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Vegetarian",
+      "accord": {
+        "priorite": "Mixte",
+        "vins": [
+          "vin:chardonnay",
+          "vin:gamay"
+        ],
+        "cocktails": [
+          "11000",
+          "11006"
+        ],
+        "mocktails": [
+          "12696",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Breakfast",
+      "accord": {
+        "priorite": "Cocktail",
+        "vins": [
+          "vin:glera-effervescent",
+          "vin:mauzac-effervescent"
+        ],
+        "cocktails": [
+          "17212",
+          "17213"
+        ],
+        "mocktails": [
+          "12698",
+          "12862"
+        ]
+      }
+    },
+    {
+      "categorie": "Goat",
+      "accord": {
+        "priorite": "Vin",
+        "vins": [
+          "vin:syrah",
+          "vin:grenache-rose"
+        ],
+        "cocktails": [
+          "17206",
+          "11009"
+        ],
+        "mocktails": [
+          "12696",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Pasta",
+      "origineCulinaire": "Italian",
+      "accord": {
+        "priorite": "Vin",
+        "vins": [
+          "vin:glera-effervescent",
+          "vin:merlot"
+        ],
+        "cocktails": [
+          "178325",
+          "11006"
+        ],
+        "mocktails": [
+          "13036",
+          "12862"
+        ]
+      }
+    },
+    {
+      "categorie": "Pasta",
+      "origineCulinaire": "French",
+      "accord": {
+        "priorite": "Vin",
+        "vins": [
+          "vin:gamay",
+          "vin:chardonnay"
+        ],
+        "cocktails": [
+          "17213",
+          "11006"
+        ],
+        "mocktails": [
+          "12696",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Beef",
+      "origineCulinaire": "Argentine",
+      "accord": {
+        "priorite": "Vin",
+        "vins": [
+          "vin:cabernet-sauvignon",
+          "vin:syrah"
+        ],
+        "cocktails": [
+          "13020",
+          "11001"
+        ],
+        "mocktails": [
+          "12862",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Beef",
+      "origineCulinaire": "American",
+      "accord": {
+        "priorite": "Cocktail",
+        "vins": [
+          "vin:cabernet-sauvignon"
+        ],
+        "cocktails": [
+          "11001",
+          "11009"
+        ],
+        "mocktails": [
+          "12862",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Seafood",
+      "origineCulinaire": "Japanese",
+      "accord": {
+        "priorite": "Vin",
+        "vins": [
+          "vin:riesling",
+          "vin:chardonnay-effervescent"
+        ],
+        "cocktails": [
+          "11006",
+          "11007"
+        ],
+        "mocktails": [
+          "13036",
+          "12718"
+        ]
+      }
+    },
+    {
+      "categorie": "Seafood",
+      "origineCulinaire": "Thai",
+      "accord": {
+        "priorite": "Cocktail",
+        "vins": [
+          "vin:riesling",
+          "vin:viognier"
+        ],
+        "cocktails": [
+          "11007",
+          "11000"
+        ],
+        "mocktails": [
+          "12718",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Lamb",
+      "origineCulinaire": "Moroccan",
+      "accord": {
+        "priorite": "Mixte",
+        "vins": [
+          "vin:syrah",
+          "vin:grenache-rose"
+        ],
+        "cocktails": [
+          "11009",
+          "17206"
+        ],
+        "mocktails": [
+          "12862",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Dessert",
+      "origineCulinaire": "French",
+      "accord": {
+        "priorite": "Vin",
+        "vins": [
+          "vin:chenin-effervescent",
+          "vin:mauzac-effervescent"
+        ],
+        "cocktails": [
+          "17212",
+          "17213"
+        ],
+        "mocktails": [
+          "12696",
+          "12698"
+        ]
+      }
+    },
+    {
+      "categorie": "Chicken",
+      "origineCulinaire": "Indian",
+      "accord": {
+        "priorite": "Cocktail",
+        "vins": [
+          "vin:riesling",
+          "vin:viognier"
+        ],
+        "cocktails": [
+          "11000",
+          "11009"
+        ],
+        "mocktails": [
+          "12698",
+          "13036"
+        ]
+      }
+    },
+    {
+      "categorie": "Pork",
+      "origineCulinaire": "German",
+      "accord": {
+        "priorite": "Vin",
+        "vins": [
+          "vin:riesling",
+          "vin:gamay"
+        ],
+        "cocktails": [
+          "17206",
+          "11009"
+        ],
+        "mocktails": [
+          "12692",
+          "13036"
+        ]
+      }
+    }
+  ]
+}
