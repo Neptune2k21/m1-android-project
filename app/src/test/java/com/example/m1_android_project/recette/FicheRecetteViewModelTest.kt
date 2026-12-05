@@ -2,14 +2,21 @@ package com.example.m1_android_project.recette
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
+import com.example.m1_android_project.core.model.Compatibilite
+import com.example.m1_android_project.core.model.Equipement
+import com.example.m1_android_project.core.model.Profil
+import com.example.m1_android_project.core.model.Regime
+import com.example.m1_android_project.core.model.ReglesRegimesTest
 import com.example.m1_android_project.core.model.lireQuantite
 import com.example.m1_android_project.core.state.AppError
 import com.example.m1_android_project.core.state.UiState
+import com.example.m1_android_project.core.testing.FauxProfilRepository
 import com.example.m1_android_project.core.testing.FauxRecetteRepository
 import com.example.m1_android_project.core.testing.Fixtures
 import com.example.m1_android_project.core.testing.MainDispatcherRule
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 
@@ -19,9 +26,12 @@ class FicheRecetteViewModelTest {
     val main = MainDispatcherRule()
 
     private val recettes = FauxRecetteRepository()
+    private val profils = FauxProfilRepository()
     private val recette = Fixtures.recette
     // Créé après la règle ->viewModelScope tourne sur le dispatcher de test
-    private val viewModel by lazy { FicheRecetteViewModel(SavedStateHandle(mapOf("id" to recette.id)), recettes) }
+    private val viewModel by lazy {
+        FicheRecetteViewModel(SavedStateHandle(mapOf("id" to recette.id)), recettes, profils, ReglesRegimesTest.chargerRegles())
+    }
 
     @Test
     fun `charge la fiche de la route`() = runTest {
@@ -106,5 +116,49 @@ class FicheRecetteViewModelTest {
             assertEquals(UiState.Contenu(FicheRecette(recette)), awaitItem())
             assertEquals(2, recettes.observations.size)
         }
+    }
+
+    @Test
+    fun `sans regime la fiche ne juge pas la recette`() = runTest {
+        recettes.etat.value = UiState.Contenu(recette)
+
+        viewModel.etat.test {
+            skipItems(1)
+            assertNull((awaitItem() as UiState.Contenu).donnees.compatibilite)
+        }
+    }
+
+    @Test
+    fun `le regime du profil marque la recette`() = runTest {
+        profils.terminerPremierLancement(Profil(regimes = setOf(Regime.Vegetarien)))
+        recettes.etat.value = UiState.Contenu(recette)
+
+        viewModel.etat.test {
+            skipItems(1)
+            assertEquals(Compatibilite.Compatible, (awaitItem() as UiState.Contenu).donnees.compatibilite)
+        }
+    }
+
+    @Test
+    fun `le materiel absent du profil est signale`() = runTest {
+        profils.terminerPremierLancement(Profil(equipements = setOf(Equipement.Plaques, Equipement.Four)))
+        recettes.etat.value = UiState.Contenu(
+            recette.copy(etapes = listOf("Preheat the oven to 200C.", "Blitz the soup in a blender until smooth.")),
+        )
+
+        viewModel.etat.test {
+            skipItems(1)
+            val fiche = (awaitItem() as UiState.Contenu).donnees
+            assertEquals(setOf(Equipement.Four, Equipement.Mixeur), fiche.materiel)
+            assertEquals(setOf(Equipement.Mixeur), fiche.manquant)
+        }
+    }
+
+    @Test
+    fun `rien de coche au premier lancement rien ne manque`() {
+        val fiche = FicheRecette(recette.copy(etapes = listOf("Blitz in a food processor.")))
+
+        assertEquals(setOf(Equipement.Mixeur), fiche.materiel)
+        assertEquals(emptySet<Equipement>(), fiche.manquant)
     }
 }

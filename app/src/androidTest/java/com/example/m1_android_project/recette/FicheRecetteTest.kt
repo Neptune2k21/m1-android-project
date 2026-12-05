@@ -11,8 +11,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
+import com.example.m1_android_project.core.model.Compatibilite
+import com.example.m1_android_project.core.model.Equipement
 import com.example.m1_android_project.core.model.Ingredient
+import com.example.m1_android_project.core.model.Profil
 import com.example.m1_android_project.core.model.Recette
+import com.example.m1_android_project.core.model.Regime
+import com.example.m1_android_project.core.model.Remplacement
+import com.example.m1_android_project.core.model.Substitution
 import com.example.m1_android_project.core.model.lireQuantite
 import com.example.m1_android_project.core.state.AppError
 import com.example.m1_android_project.core.state.UiState
@@ -76,6 +82,38 @@ class FicheRecetteTest {
         regle.onNodeWithText("Réessayer").performClick()
 
         assertEquals(1, essais)
+    }
+
+    @Test
+    fun lEnTeteDitLesTempsLeMaterielEtLeProfil() {
+        val etapes = listOf(
+            "Cook the pasta in a saucepan for 10 minutes.",
+            "Blitz the basil in a blender until smooth.",
+            "Let it rest for 30 minutes.",
+        )
+        afficher(
+            UiState.Contenu(
+                FicheRecette(
+                    recette.copy(etapes = etapes),
+                    profil = Profil(regimes = setOf(Regime.SansGluten), equipements = setOf(Equipement.Plaques)),
+                    compatibilite = Compatibilite.Adaptable(listOf(Substitution("farfalle", Remplacement.PatesSansGluten))),
+                ),
+            ),
+        )
+
+        regle.onNodeWithText("10\u00A0min").assertIsDisplayed()
+        regle.onNodeWithText("30\u00A0min").assertIsDisplayed()
+        regle.onNodeWithText("Il vous manque\u00A0: mixeur.").performScrollTo().assertIsDisplayed()
+        regle.onNodeWithText("Remplacez farfalle par des pâtes sans gluten.").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun sansDureeNiMaterielEcritsLEnTeteNInventeRien() {
+        afficher(UiState.Contenu(FicheRecette(recette)))
+
+        regle.onNodeWithText("PRÉPARATION").assertDoesNotExist()
+        regle.onNodeWithText("MATÉRIEL").assertDoesNotExist()
+        regle.onNodeWithText("FICHE N° 52777").assertDoesNotExist()
     }
 
     @Test

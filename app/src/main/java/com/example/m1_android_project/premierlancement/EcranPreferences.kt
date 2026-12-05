@@ -53,6 +53,8 @@ import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.model.Equipement
 import com.example.m1_android_project.core.model.PreferenceBoissons
 import com.example.m1_android_project.core.model.Regime
+import com.example.m1_android_project.core.ui.illustration
+import com.example.m1_android_project.core.ui.libelle
 import kotlinx.coroutines.delay
 
 /** Écrans 8 à 10 ->le fil des étapes reste en place, seul le contenu glisse */
@@ -326,25 +328,28 @@ private fun Regime.exclu(): Int? = when (this) {
 }
 
 private fun Regime.choix() = when (this) {
-    Regime.DeTout -> Choix(R.drawable.illustration_regime_de_tout, R.string.regime_de_tout, R.string.regime_de_tout_precision)
-    Regime.Vegetarien -> Choix(R.drawable.illustration_regime_vegetarien, R.string.regime_vegetarien, R.string.regime_vegetarien_precision)
-    Regime.Vegetalien -> Choix(R.drawable.illustration_regime_vegetalien, R.string.regime_vegetalien, R.string.regime_vegetalien_precision)
-    Regime.Pescetarien -> Choix(R.drawable.illustration_regime_pescetarien, R.string.regime_pescetarien, R.string.regime_pescetarien_precision)
-    Regime.SansGluten -> Choix(R.drawable.illustration_regime_sans_gluten, R.string.regime_sans_gluten, R.string.regime_sans_gluten_precision)
-    Regime.SansLactose -> Choix(R.drawable.illustration_regime_sans_lactose, R.string.regime_sans_lactose, R.string.regime_sans_lactose_precision)
-    Regime.SansPorc -> Choix(R.drawable.illustration_regime_sans_porc, R.string.regime_sans_porc, R.string.regime_sans_porc_precision)
-    Regime.SansOeufs -> Choix(R.drawable.illustration_regime_sans_oeufs, R.string.regime_sans_oeufs, R.string.regime_sans_oeufs_precision)
-    Regime.SansPoisson -> Choix(R.drawable.illustration_regime_sans_poisson, R.string.regime_sans_poisson, R.string.regime_sans_poisson_precision)
-    Regime.SansFruitsDeMer -> Choix(R.drawable.illustration_regime_sans_fruits_de_mer, R.string.regime_sans_fruits_de_mer, R.string.regime_sans_fruits_de_mer_precision)
-    Regime.SansFruitsACoque -> Choix(R.drawable.illustration_regime_sans_fruits_a_coque, R.string.regime_sans_fruits_a_coque, R.string.regime_sans_fruits_a_coque_precision)
-    Regime.SansArachides -> Choix(R.drawable.illustration_regime_sans_arachides, R.string.regime_sans_arachides, R.string.regime_sans_arachides_precision)
+    Regime.DeTout -> Choix(R.drawable.illustration_regime_de_tout, libelle(), R.string.regime_de_tout_precision)
+    Regime.Vegetarien -> Choix(R.drawable.illustration_regime_vegetarien, libelle(), R.string.regime_vegetarien_precision)
+    Regime.Vegetalien -> Choix(R.drawable.illustration_regime_vegetalien, libelle(), R.string.regime_vegetalien_precision)
+    Regime.Pescetarien -> Choix(R.drawable.illustration_regime_pescetarien, libelle(), R.string.regime_pescetarien_precision)
+    Regime.SansGluten -> Choix(R.drawable.illustration_regime_sans_gluten, libelle(), R.string.regime_sans_gluten_precision)
+    Regime.SansLactose -> Choix(R.drawable.illustration_regime_sans_lactose, libelle(), R.string.regime_sans_lactose_precision)
+    Regime.SansPorc -> Choix(R.drawable.illustration_regime_sans_porc, libelle(), R.string.regime_sans_porc_precision)
+    Regime.SansOeufs -> Choix(R.drawable.illustration_regime_sans_oeufs, libelle(), R.string.regime_sans_oeufs_precision)
+    Regime.SansPoisson -> Choix(R.drawable.illustration_regime_sans_poisson, libelle(), R.string.regime_sans_poisson_precision)
+    Regime.SansFruitsDeMer -> Choix(R.drawable.illustration_regime_sans_fruits_de_mer, libelle(), R.string.regime_sans_fruits_de_mer_precision)
+    Regime.SansFruitsACoque -> Choix(R.drawable.illustration_regime_sans_fruits_a_coque, libelle(), R.string.regime_sans_fruits_a_coque_precision)
+    Regime.SansArachides -> Choix(R.drawable.illustration_regime_sans_arachides, libelle(), R.string.regime_sans_arachides_precision)
 }
 
-private fun Equipement.choix() = when (this) {
-    Equipement.Plaques -> Choix(R.drawable.illustration_materiel_plaques, R.string.materiel_plaques, R.string.materiel_plaques_precision)
-    Equipement.Four -> Choix(R.drawable.illustration_materiel_four, R.string.materiel_four, R.string.materiel_four_precision)
-    Equipement.MicroOndes -> Choix(R.drawable.illustration_materiel_micro_ondes, R.string.materiel_micro_ondes, R.string.materiel_micro_ondes_precision)
-    Equipement.AirFryer -> Choix(R.drawable.illustration_materiel_air_fryer, R.string.materiel_air_fryer, R.string.materiel_air_fryer_precision)
-    Equipement.Mixeur -> Choix(R.drawable.illustration_materiel_mixeur, R.string.materiel_mixeur, R.string.materiel_mixeur_precision)
-    Equipement.Grill -> Choix(R.drawable.illustration_materiel_grill, R.string.materiel_grill, R.string.materiel_grill_precision)
+private fun Equipement.choix() = Choix(illustration(), libelle(), precision())
+
+@StringRes
+private fun Equipement.precision(): Int = when (this) {
+    Equipement.Plaques -> R.string.materiel_plaques_precision
+    Equipement.Four -> R.string.materiel_four_precision
+    Equipement.MicroOndes -> R.string.materiel_micro_ondes_precision
+    Equipement.AirFryer -> R.string.materiel_air_fryer_precision
+    Equipement.Mixeur -> R.string.materiel_mixeur_precision
+    Equipement.Grill -> R.string.materiel_grill_precision
 }
