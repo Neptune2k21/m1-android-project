@@ -11,14 +11,10 @@ data class Recette(
     val origineCulinaire: String? = null,
     val categorie: String? = null,
     val portionsBase: Int = 4,
-    /** null signifie inconnu, un ensemble vide signifie aucun matériel identifié. */
-    val materiel: Set<Equipement>? = null,
-    val dureeMinutes: Int? = null,
 ) : ElementCarte {
     init {
         verifierIdentite(id, nom)
         require(portionsBase > 0) { "Le nombre de portions de base doit être positif." }
-        require(dureeMinutes == null || dureeMinutes >= 0) { "La durée doit être positive ou nulle." }
         require(etapes.all { it.isNotBlank() }) { "Les étapes doivent contenir du texte." }
     }
 }
