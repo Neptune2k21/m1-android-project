@@ -29,6 +29,10 @@ class MealDbDataSource @Inject constructor(private val api: MealApi) {
     suspend fun parPays(origineCulinaire: String): ResultatApi<List<Apercu>> =
         safeApiCall { api.parPays(origineCulinaire).apercus() }
 
+    /** Par code ISO : le filtre accepte aussi le nom anglais du pays */
+    suspend fun parCodePays(code: String): ResultatApi<List<Apercu>> =
+        safeApiCall { api.parPays(CodesPays.nom(code)).apercus() }
+
     suspend fun parIngredient(ingredient: String): ResultatApi<List<Apercu>> =
         safeApiCall { api.parIngredient(ingredient).apercus() }
 

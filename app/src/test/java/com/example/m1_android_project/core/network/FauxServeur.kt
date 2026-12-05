@@ -1,6 +1,7 @@
 package com.example.m1_android_project.core.network
 
 import java.io.IOException
+import java.util.concurrent.CopyOnWriteArrayList
 import okhttp3.HttpUrl
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -15,8 +16,12 @@ class FauxServeur : Interceptor {
     private var corps = ""
     private var code = 200
     private var panne: IOException? = null
+    private var routeur: ((HttpUrl) -> String)? = null
     var derniereUrl: HttpUrl? = null
         private set
+
+    /** Toutes les URL demandées, appels parallèles compris */
+    val demandes: MutableList<HttpUrl> = CopyOnWriteArrayList()
 
     val client: OkHttpClient = OkHttpClient.Builder().addInterceptor(this).build()
 
@@ -27,6 +32,13 @@ class FauxServeur : Interceptor {
         corps = json
         this.code = code
         panne = null
+        routeur = null
+    }
+
+    /** Une réponse par URL, pour un scénario qui enchaîne plusieurs appels */
+    fun repondreSelon(routeur: (HttpUrl) -> String) {
+        repondreTexte("")
+        this.routeur = routeur
     }
 
     fun couper(erreur: IOException) {
@@ -35,13 +47,14 @@ class FauxServeur : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
         derniereUrl = chain.request().url
+        demandes += chain.request().url
         panne?.let { throw it }
         return Response.Builder()
             .request(chain.request())
             .protocol(Protocol.HTTP_1_1)
             .code(code)
             .message("enregistré")
-            .body(corps.toResponseBody("application/json".toMediaType()))
+            .body((routeur?.invoke(chain.request().url) ?: corps).toResponseBody("application/json".toMediaType()))
             .build()
     }
 

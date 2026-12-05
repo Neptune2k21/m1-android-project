@@ -1,6 +1,8 @@
 package com.example.m1_android_project.core.testing
 
 import com.example.m1_android_project.core.data.BoissonRepository
+import com.example.m1_android_project.core.data.DessertRepository
+import com.example.m1_android_project.core.data.FauxDessertRepository
 import com.example.m1_android_project.core.model.Cocktail
 import com.example.m1_android_project.core.data.ProfilRepository
 import com.example.m1_android_project.core.data.RecetteRepository
@@ -13,6 +15,7 @@ import com.example.m1_android_project.core.network.ResultatApi
 import com.example.m1_android_project.core.state.UiState
 import dagger.Binds
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.components.SingletonComponent
 import dagger.hilt.testing.TestInstallIn
 import javax.inject.Inject
@@ -34,6 +37,11 @@ abstract class FauxDataModule {
 
     @Binds
     abstract fun boissonRepository(impl: FauxBoissonRepository): BoissonRepository
+
+    companion object {
+        @Provides
+        fun dessertRepository(): DessertRepository = FauxDessertRepository()
+    }
 }
 
 /** Table déjà dressée par défaut ->un test de premier lancement met termine à false */
