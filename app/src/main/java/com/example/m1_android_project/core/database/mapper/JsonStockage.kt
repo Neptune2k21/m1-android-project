@@ -1,7 +1,6 @@
 package com.example.m1_android_project.core.database.mapper
 
 import com.example.m1_android_project.core.model.CouleurVin
-import com.example.m1_android_project.core.model.Equipement
 import com.example.m1_android_project.core.model.Ingredient
 import com.example.m1_android_project.core.model.Quantite as QuantiteMetier
 import java.math.BigDecimal
@@ -67,16 +66,6 @@ internal fun encoderTextes(valeurs: List<String>): String =
 
 internal fun decoderTextes(json: String): List<String> =
     stockageJson.decodeFromString(ListSerializer(String.serializer()), json)
-
-internal fun encoderEquipements(equipements: Set<Equipement>?): String? =
-    equipements?.let { valeurs ->
-        encoderTextes(valeurs.map(Equipement::name).sorted())
-    }
-
-internal fun decoderEquipements(json: String?): Set<Equipement>? =
-    json?.let { source ->
-        decoderTextes(source).map(Equipement::valueOf).toSet()
-    }
 
 internal fun encoderAccords(accords: List<String>): String = encoderTextes(accords)
 
