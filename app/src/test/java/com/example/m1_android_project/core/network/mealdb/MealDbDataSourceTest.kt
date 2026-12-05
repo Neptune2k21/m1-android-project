@@ -127,6 +127,17 @@ class MealDbDataSourceTest {
     }
 
     @Test
+    fun `filtre par code pays avec le nom de TheMealDB`() = runTest {
+        serveur.repondre("mealdb/filter-italian.json")
+        source.parCodePays("GB")
+        assertEquals(Sources.URL_MEALDB + "filter.php?a=United%20Kingdom", serveur.derniereUrl.toString())
+
+        val texte = checkNotNull(javaClass.getResource("/api/mealdb/list-areas.json")).readText()
+        val noms = NetworkModule.provideJson().decodeFromString<ReponsePays>(texte).meals.orEmpty().mapNotNull { it.strCountry }
+        noms.forEach { assertEquals(it, CodesPays.nom(checkNotNull(CodesPays.code(it)))) }
+    }
+
+    @Test
     fun `liste les categories`() = runTest {
         serveur.repondre("mealdb/categories.json")
 

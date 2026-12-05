@@ -15,6 +15,8 @@ class FauxRecetteDao : RecetteDao {
 
     override fun observerParId(id: String): Flow<RecetteEntity?> = lignes.map { it[id] }
 
+    override suspend fun parCategorie(categorie: String) = lignes.value.values.filter { it.categorie == categorie }
+
     override suspend fun enregistrer(recette: RecetteEntity) = lignes.update { it + (recette.id to recette) }
 }
 

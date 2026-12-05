@@ -106,5 +106,16 @@
       "remplacement": "BeurreVegetal",
       "mots": ["butter"]
     }
-  ]
+  ],
+  "alcool": {
+    "mots": [
+      "alcohol", "rum", "brandy", "cognac", "armagnac", "calvados", "whisky", "whiskey", "bourbon", "vodka", "gin",
+      "tequila", "mezcal", "wine", "sherry", "port", "marsala", "madeira", "vermouth", "champagne", "prosecco", "cava",
+      "beer", "lager", "ale", "stout", "cider", "sake", "mirin", "shaoxing", "liqueur", "kirsch", "amaretto",
+      "grand marnier", "cointreau", "triple sec", "curacao", "baileys", "irish cream", "kahlua", "limoncello",
+      "schnapps", "ouzo", "pastis", "raki", "arak", "sambuca", "advocaat", "frangelico", "creme de cassis",
+      "creme de menthe", "eau de vie", "grappa", "soju", "pisco", "cachaca"
+    ],
+    "exceptions": ["vinegar", "extract", "essence", "ginger ale", "root beer", "alcohol free", "non alcoholic"]
+  }
 }

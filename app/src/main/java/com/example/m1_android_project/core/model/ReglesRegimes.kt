@@ -10,6 +10,7 @@ import kotlinx.serialization.json.Json
 data class ReglesRegimes(
     val regimes: Map<Regime, RegleRegime>,
     val substitutions: List<RegleSubstitution> = emptyList(),
+    val alcool: RegleAlcool = RegleAlcool(),
 )
 
 /** La catégorie MealDB d'abord, puis les mots-clés d'ingrédients */
@@ -26,6 +27,13 @@ data class RegleSubstitution(
     val regime: Regime,
     val remplacement: Remplacement,
     override val mots: List<String>,
+    override val exceptions: List<String> = emptyList(),
+) : Motif
+
+/** Ingrédients alcoolisés : un vinaigre de vin ou un extrait n'en est pas */
+@Serializable
+data class RegleAlcool(
+    override val mots: List<String> = emptyList(),
     override val exceptions: List<String> = emptyList(),
 ) : Motif
 
@@ -57,6 +65,8 @@ fun ReglesRegimes.evaluer(recette: Recette, profil: Profil): Compatibilite {
         else -> Compatibilite.Compatible
     }
 }
+
+fun ReglesRegimes.contientAlcool(recette: Recette): Boolean = recette.ingredients.any { alcool.reconnait(motsDe(it.nom)) }
 
 /** Le régime et tout ce qu'il inclut, De tout n'a pas de règle */
 internal fun ReglesRegimes.deplier(regime: Regime, vus: MutableSet<Regime> = linkedSetOf()): Set<Regime> {
