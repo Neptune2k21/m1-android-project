@@ -1,4 +1,4 @@
-package com.example.m1_android_project.premierlancement
+package com.example.m1_android_project.core.designsystem.composant
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable

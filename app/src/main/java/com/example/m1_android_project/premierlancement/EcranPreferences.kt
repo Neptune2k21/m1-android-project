@@ -47,6 +47,7 @@ import com.example.m1_android_project.core.designsystem.composant.BoutonTexte
 import com.example.m1_android_project.core.designsystem.composant.EtapesNumerotees
 import com.example.m1_android_project.core.designsystem.composant.MentionSanitaire
 import com.example.m1_android_project.core.designsystem.composant.OptionIllustree
+import com.example.m1_android_project.core.designsystem.composant.TitreAccentue
 import com.example.m1_android_project.core.designsystem.composant.TuileChoix
 import com.example.m1_android_project.core.designsystem.icone.Picto
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
