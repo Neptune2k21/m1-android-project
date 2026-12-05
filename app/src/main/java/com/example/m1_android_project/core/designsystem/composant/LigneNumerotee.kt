@@ -28,15 +28,16 @@ fun LigneNumerotee(
         libelle = libelle,
         modifier = if (onClick != null) modifier.clickable(onClick = onClick) else modifier,
         detail = detail,
-        debut = numero?.let { { Pastille(it) } },
+        debut = numero?.let { { PastilleNumero(it) } },
         fin = { Text(valeur, color = TableTheme.couleurs.texte, style = TableTheme.typo.valeur) },
     )
 }
 
+/** Numéro de service, repris sur la table dressée */
 @Composable
-private fun Pastille(numero: Int) {
+internal fun PastilleNumero(numero: Int, modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .sizeIn(minWidth = TaillePastille, minHeight = TaillePastille)
             .background(TableTheme.couleurs.action, TableTheme.formes.badge),
         contentAlignment = Alignment.Center,
