@@ -21,7 +21,7 @@ class ReglesRegimesTest {
 
     @Test
     fun `les mots sont ecrits comme on les compare`() {
-        val motifs = regles.regimes.values + regles.substitutions
+        val motifs = regles.regimes.values + regles.substitutions + regles.alcool
         motifs.flatMap { it.mots + it.exceptions }.forEach { mot ->
             assertEquals(mot, motsDe(mot).trim())
         }
@@ -65,6 +65,18 @@ class ReglesRegimesTest {
         assertTrue(coque.reconnait(motsDe("Cashew Nuts")))
         listOf("Nutmeg", "Butternut Squash", "Coconut", "Pine Nuts", "Peanuts", "Ground Nut Oil", "Chestnuts").forEach {
             assertFalse(it, coque.reconnait(motsDe(it)))
+        }
+    }
+
+    @Test
+    fun `l'alcool sans les vinaigres ni les extraits`() {
+        fun alcool(nom: String) = regles.contientAlcool(Recette("mealdb:1", "Test", listOf(Ingredient(nom)), emptyList()))
+
+        listOf("Brandy", "Dark Rum", "dry white wine", "Grand Marnier", "Shaoxing wine", "Mirin", "Stout").forEach {
+            assertTrue(it, alcool(it))
+        }
+        listOf("red wine vinegar", "apple cider vinegar", "Rum extract", "Scotch Bonnet", "Ginger Ale", "Ginger").forEach {
+            assertFalse(it, alcool(it))
         }
     }
 

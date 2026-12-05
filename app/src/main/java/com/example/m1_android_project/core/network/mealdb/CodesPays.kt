@@ -29,6 +29,12 @@ internal object CodesPays {
         }
     }
 
+    private val parCode: Map<String, String> by lazy { exceptions.entries.associate { (nom, code) -> code to nom } }
+
+    /** TR → Turkey, le nom qu'attend filter.php?a= */
+    fun nom(code: String): String =
+        parCode[code] ?: Locale.Builder().setRegion(code).build().getDisplayCountry(Locale.ENGLISH)
+
     fun code(pays: String?): String? {
         val nom = pays?.trim()?.ifEmpty { null } ?: return null
         return exceptions[nom] ?: parNomAnglais[nom.lowercase(Locale.ROOT)]
