@@ -28,7 +28,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.m1_android_project.accords.AccordsEcran
+import com.example.m1_android_project.accords.AccordsRoute
 import com.example.m1_android_project.carte.CarteEcran
 import com.example.m1_android_project.core.designsystem.composant.BarreNavigation
 import com.example.m1_android_project.core.designsystem.composant.ElementBarre
@@ -104,7 +104,8 @@ fun TableApp(
                     ecran<Routes.Carte> { CarteEcran(onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) }) }
                     ecran<Routes.Explorer> { ExplorerEcran() }
                     ecran<Routes.Accords> {
-                        AccordsEcran(
+                        AccordsRoute(
+                            onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
                             onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
                         )
