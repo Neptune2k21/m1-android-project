@@ -61,13 +61,13 @@ fun PucePays(
 
 /** Uni tant que l'image n'est pas chargée */
 @Composable
-private fun Drapeau(url: String?) {
+internal fun Drapeau(url: String?, modifier: Modifier = Modifier) {
     val forme = TableTheme.formes.case
 
     AsyncImage(
         model = url,
         contentDescription = null,
-        modifier = Modifier
+        modifier = modifier
             .size(TailleDrapeau)
             .clip(forme)
             .background(TableTheme.couleurs.surface)

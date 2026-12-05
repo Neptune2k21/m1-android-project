@@ -10,13 +10,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -29,6 +30,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.m1_android_project.R
 import com.example.m1_android_project.core.designsystem.composant.CompteurPortions
+import com.example.m1_android_project.core.designsystem.composant.Drapeau
 import com.example.m1_android_project.core.designsystem.composant.EtagereIngredients
 import com.example.m1_android_project.core.designsystem.composant.IngredientEtagere
 import com.example.m1_android_project.core.designsystem.composant.LigneIngredient
@@ -36,8 +38,15 @@ import com.example.m1_android_project.core.designsystem.composant.Rubrique
 import com.example.m1_android_project.core.designsystem.composant.langueDesTextes
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
+import com.example.m1_android_project.core.model.Compatibilite
+import com.example.m1_android_project.core.model.Equipement
 import com.example.m1_android_project.core.model.Ingredient
+import com.example.m1_android_project.core.model.Profil
+import com.example.m1_android_project.core.model.Raison
 import com.example.m1_android_project.core.model.Recette
+import com.example.m1_android_project.core.model.Regime
+import com.example.m1_android_project.core.model.Remplacement
+import com.example.m1_android_project.core.model.Substitution
 import com.example.m1_android_project.core.model.lireQuantite
 import com.example.m1_android_project.core.model.nomPays
 import com.example.m1_android_project.core.network.Sources
@@ -93,6 +102,9 @@ private fun Feuille(
     Column(Modifier.fillMaxWidth().padding(top = espacements.xl, bottom = espacements.xxl)) {
         BandeauRafraichissement(erreur, onReessayer)
         EnTete(fiche.recette, marge)
+        TempsRecette(fiche.temps, marge.padding(top = espacements.xl))
+        MaterielRecette(fiche.materiel, fiche.manquant, marge.padding(top = espacements.l))
+        EncartProfil(fiche.compatibilite, fiche.profil.regimes, fiche.recette.categorie, marge.padding(top = espacements.l))
         Section(
             titre = stringResource(R.string.fiche_etagere),
             modifier = marge.padding(top = espacements.xxl),
@@ -164,14 +176,18 @@ private fun BandeauRafraichissement(erreur: AppError?, onReessayer: () -> Unit) 
 
 @Composable
 private fun EnTete(recette: Recette, modifier: Modifier) {
-    val numero = stringResource(R.string.fiche_numero, recette.id.substringAfter(':'))
     // Le pays vient de son code ISO, la catégorie reste celle de l'API
     val origine = listOfNotNull(recette.pays?.let(::nomPays) ?: recette.origineCulinaire, recette.categorie)
         .joinToString(" · ")
         .ifEmpty { null }
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(TableTheme.espacements.l)) {
-        Rubrique(texte = origine ?: numero, droite = numero.takeIf { origine != null })
+        if (origine != null) {
+            Rubrique(
+                texte = origine,
+                fin = recette.pays?.let { code -> { Drapeau(Sources.drapeau(code), Modifier.size(TailleDrapeau)) } },
+            )
+        }
         Text(
             recette.nom,
             modifier = Modifier.semantics { heading() },
@@ -217,6 +233,7 @@ private fun String.capitalise(): String {
 }
 
 private val LargeurNumero = 32.dp
+private val TailleDrapeau = 22.dp
 
 private val Exemple = Recette(
     id = "mealdb:52777",
@@ -232,7 +249,8 @@ private val Exemple = Recette(
     etapes = listOf(
         "Bring a large saucepan of salted water to the boil",
         "Add the pasta, stir once and cook for about 10 minutes or as directed on the packet.",
-        "Meanwhile, wash the tomatoes and cut into quarters. Slice the olives. Wash the basil.",
+        "Meanwhile, wash the tomatoes and cut into quarters. Blitz the basil and oil in a blender until smooth.",
+        "Toss everything together and chill for 30 minutes before serving.",
     ),
     pays = "IT",
     categorie = "Seafood",
@@ -240,7 +258,30 @@ private val Exemple = Recette(
 
 @ThemePreviews
 @Composable
-private fun ApercuFiche() = Apercu(UiState.Contenu(FicheRecette(Exemple, coches = setOf(5))))
+private fun ApercuFiche() = Apercu(
+    UiState.Contenu(
+        FicheRecette(
+            Exemple,
+            coches = setOf(5),
+            profil = Profil(regimes = setOf(Regime.SansGluten), equipements = setOf(Equipement.Plaques, Equipement.Four)),
+            compatibilite = Compatibilite.Adaptable(listOf(Substitution("farfalle", Remplacement.PatesSansGluten))),
+        ),
+    ),
+)
+
+@ThemePreviews
+@Composable
+private fun ApercuFicheSignalee() = Apercu(
+    UiState.Contenu(
+        FicheRecette(
+            Exemple,
+            profil = Profil(regimes = setOf(Regime.Vegetalien)),
+            compatibilite = Compatibilite.Signalee(
+                listOf(Raison(Regime.Vegetalien, "mozzarella balls"), Raison(Regime.Vegetalien, null)),
+            ),
+        ),
+    ),
+)
 
 @ThemePreviews
 @Composable
