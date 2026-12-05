@@ -12,4 +12,11 @@ Ces associations sont rédigées par l’équipe : aucune API ne fournit d’acc
 - Les règles et métadonnées sont locales ; les fiches et photos restent chargées par les repositories existants. Un ID d’accord ne garantit donc pas que sa fiche soit déjà en cache.
 - Les catégories Vegan/Vegetarian ne constituent pas une vérification des ingrédients de boissons ni des procédés de fabrication des vins.
 
+## Boissons sans alcool
+
+- Elles viennent toutes de TheCocktailDB, avec leur photo : 35 des 58 boissons « Non alcoholic », relues avec `lookup.php` le 5 décembre 2026. Sont écartés les chocolats chauds hors dessert, les noms trompeurs pour un mineur (« … Daiquiri », « Spiking coffee »), les sodas de marque et les punchs de fête.
+- Chaque règle donne une boisson phare puis quatre ou cinq alternatives, choisies sur leurs ingrédients : agrumes pour les fruits de mer, punchs épicés pour les viandes rouges, pêche et pomme pour le porc, cafés glacés pour les desserts.
+- `regions` ajoute en tête les boissons typiques d'une région culinaire (`Regions.kt`) : lassis et chai pour l'Asie du Sud, thé glacé thaï pour l'Extrême-Orient, punchs tropicaux pour les Caraïbes, limeade pour l'Amérique latine. Elle part du pays du plat, toujours connu, et non de `strArea`.
+- La table dressée sert la première boisson qui convient au régime du profil (un lassi n'est jamais proposé à un végétalien), puis une autre de la liste, fixe pour un plat mais différente d'un plat à l'autre.
+
 Les tests JVM lisent l’asset sans réseau, contrôlent les références de vins, la couverture des catégories, les exceptions, le repli et les restrictions d’alcool. Lors d’un changement éditorial, vérifier les nouvelles fiches CocktailDB et maintenir les métadonnées avant de modifier les listes.

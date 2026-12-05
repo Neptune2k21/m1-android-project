@@ -56,8 +56,58 @@
       "statut": "Alcoholic"
     },
     {
+      "id": "12560",
+      "nom": "Afterglow",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12564",
+      "nom": "Apple Karate",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12572",
+      "nom": "Bora Bora",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12618",
+      "nom": "Orangeade",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12630",
+      "nom": "Rail Splitter",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12656",
+      "nom": "Banana Strawberry Shake",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12670",
+      "nom": "Fruit Cooler",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12674",
+      "nom": "Fruit Shake",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12690",
+      "nom": "Lassi - A South Indian Drink",
+      "statut": "Non alcoholic"
+    },
+    {
       "id": "12692",
       "nom": "Lassi Khara",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12694",
+      "nom": "Lassi Raita",
       "statut": "Non alcoholic"
     },
     {
@@ -71,8 +121,83 @@
       "statut": "Non alcoholic"
     },
     {
+      "id": "12702",
+      "nom": "Lemouroudji",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12704",
+      "nom": "Limeade",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12710",
+      "nom": "Apple Berry Smoothie",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12714",
+      "nom": "Kiwi Papaya Smoothie",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12716",
+      "nom": "Mango Orange Smoothie",
+      "statut": "Non alcoholic"
+    },
+    {
       "id": "12718",
       "nom": "Pineapple Gingerale Smoothie",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12722",
+      "nom": "Strawberry Shivers",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12726",
+      "nom": "Tomato Tang",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12748",
+      "nom": "Orange Scented Hot Chocolate",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12750",
+      "nom": "Spanish chocolate",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12768",
+      "nom": "Frappé",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12770",
+      "nom": "Iced Coffee",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12774",
+      "nom": "Masala Chai",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12776",
+      "nom": "Melya",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12784",
+      "nom": "Thai Iced Coffee",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "12786",
+      "nom": "Thai Iced Tea",
       "statut": "Non alcoholic"
     },
     {
@@ -81,8 +206,28 @@
       "statut": "Non alcoholic"
     },
     {
+      "id": "12890",
+      "nom": "Cranberry Punch",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "13032",
+      "nom": "Spiced Peach Punch",
+      "statut": "Non alcoholic"
+    },
+    {
       "id": "13036",
       "nom": "Strawberry Lemonade",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "15106",
+      "nom": "Apello",
+      "statut": "Non alcoholic"
+    },
+    {
+      "id": "17176",
+      "nom": "Ipamena",
       "statut": "Non alcoholic"
     }
   ],
@@ -98,7 +243,9 @@
     ],
     "mocktails": [
       "13036",
-      "12862"
+      "12670",
+      "12618",
+      "12704"
     ]
   },
   "regles": [
@@ -115,8 +262,11 @@
           "11009"
         ],
         "mocktails": [
+          "12890",
+          "13032",
           "12862",
-          "13036"
+          "12630",
+          "12722"
         ]
       }
     },
@@ -133,8 +283,12 @@
           "11006"
         ],
         "mocktails": [
-          "13036",
-          "12718"
+          "12618",
+          "12670",
+          "12718",
+          "12630",
+          "15106",
+          "13036"
         ]
       }
     },
@@ -151,8 +305,12 @@
           "17213"
         ],
         "mocktails": [
-          "12696",
-          "12698"
+          "12770",
+          "12776",
+          "12768",
+          "12748",
+          "12722",
+          "12750"
         ]
       }
     },
@@ -169,8 +327,11 @@
           "11009"
         ],
         "mocktails": [
-          "12862",
-          "13036"
+          "13032",
+          "12702",
+          "12890",
+          "15106",
+          "12630"
         ]
       }
     },
@@ -187,8 +348,11 @@
           "11000"
         ],
         "mocktails": [
-          "12718",
-          "13036"
+          "12670",
+          "13036",
+          "12618",
+          "12862",
+          "12560"
         ]
       }
     },
@@ -206,7 +370,10 @@
         ],
         "mocktails": [
           "13036",
-          "12862"
+          "12618",
+          "15106",
+          "12670",
+          "12704"
         ]
       }
     },
@@ -223,8 +390,11 @@
           "11009"
         ],
         "mocktails": [
-          "12862",
-          "12718"
+          "13032",
+          "15106",
+          "12718",
+          "12890",
+          "12630"
         ]
       }
     },
@@ -242,8 +412,12 @@
           "11006"
         ],
         "mocktails": [
-          "13036",
-          "12718"
+          "12704",
+          "12630",
+          "17176",
+          "12618",
+          "15106",
+          "13036"
         ]
       }
     },
@@ -260,8 +434,11 @@
           "11009"
         ],
         "mocktails": [
-          "12718",
-          "13036"
+          "12670",
+          "12704",
+          "15106",
+          "12618",
+          "12714"
         ]
       }
     },
@@ -278,8 +455,11 @@
           "11006"
         ],
         "mocktails": [
-          "13036",
-          "12862"
+          "12726",
+          "15106",
+          "12704",
+          "12630",
+          "12618"
         ]
       }
     },
@@ -296,8 +476,12 @@
           "11000"
         ],
         "mocktails": [
+          "12670",
+          "12714",
+          "12704",
           "12718",
-          "13036"
+          "12710",
+          "12702"
         ]
       }
     },
@@ -314,8 +498,12 @@
           "11006"
         ],
         "mocktails": [
-          "12696",
-          "13036"
+          "12670",
+          "12714",
+          "13036",
+          "12564",
+          "12618",
+          "12696"
         ]
       }
     },
@@ -332,8 +520,12 @@
           "17213"
         ],
         "mocktails": [
-          "12698",
-          "12862"
+          "12716",
+          "12770",
+          "12656",
+          "12726",
+          "12674",
+          "12564"
         ]
       }
     },
@@ -350,8 +542,11 @@
           "11009"
         ],
         "mocktails": [
-          "12696",
-          "13036"
+          "12692",
+          "13032",
+          "12862",
+          "12702",
+          "12890"
         ]
       }
     },
@@ -369,8 +564,11 @@
           "11006"
         ],
         "mocktails": [
+          "12618",
           "13036",
-          "12862"
+          "15106",
+          "12670",
+          "12704"
         ]
       }
     },
@@ -388,8 +586,11 @@
           "11006"
         ],
         "mocktails": [
-          "12696",
-          "13036"
+          "15106",
+          "13036",
+          "12618",
+          "12670",
+          "12704"
         ]
       }
     },
@@ -407,8 +608,12 @@
           "11001"
         ],
         "mocktails": [
+          "17176",
+          "12890",
+          "13032",
           "12862",
-          "13036"
+          "12630",
+          "12722"
         ]
       }
     },
@@ -425,8 +630,11 @@
           "11009"
         ],
         "mocktails": [
+          "12890",
+          "13032",
           "12862",
-          "13036"
+          "12630",
+          "12722"
         ]
       }
     },
@@ -444,8 +652,12 @@
           "11007"
         ],
         "mocktails": [
-          "13036",
-          "12718"
+          "12704",
+          "12630",
+          "17176",
+          "12618",
+          "15106",
+          "13036"
         ]
       }
     },
@@ -463,7 +675,11 @@
           "11000"
         ],
         "mocktails": [
-          "12718",
+          "12704",
+          "12630",
+          "17176",
+          "12618",
+          "15106",
           "13036"
         ]
       }
@@ -482,8 +698,11 @@
           "17206"
         ],
         "mocktails": [
-          "12862",
-          "13036"
+          "12702",
+          "13032",
+          "12890",
+          "15106",
+          "12630"
         ]
       }
     },
@@ -501,8 +720,12 @@
           "17213"
         ],
         "mocktails": [
-          "12696",
-          "12698"
+          "12748",
+          "12770",
+          "12776",
+          "12768",
+          "12722",
+          "12750"
         ]
       }
     },
@@ -521,6 +744,11 @@
         ],
         "mocktails": [
           "12698",
+          "12618",
+          "12670",
+          "12718",
+          "12630",
+          "15106",
           "13036"
         ]
       }
@@ -539,10 +767,46 @@
           "11009"
         ],
         "mocktails": [
-          "12692",
-          "13036"
+          "15106",
+          "13032",
+          "12718",
+          "12890",
+          "12630"
         ]
       }
+    }
+  ],
+  "regions": [
+    {
+      "region": "AsieDuSud",
+      "mocktails": [
+        "12698",
+        "12690",
+        "12774",
+        "12692",
+        "12694"
+      ]
+    },
+    {
+      "region": "ExtremeOrient",
+      "mocktails": [
+        "12786",
+        "12784"
+      ]
+    },
+    {
+      "region": "Caraibes",
+      "mocktails": [
+        "12862",
+        "12572"
+      ]
+    },
+    {
+      "region": "AmeriqueLatine",
+      "mocktails": [
+        "17176",
+        "12704"
+      ]
     }
   ]
 }
