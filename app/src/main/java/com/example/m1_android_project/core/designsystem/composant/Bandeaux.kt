@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -39,6 +40,8 @@ fun Bandeau(
     modifier: Modifier = Modifier,
     action: String? = null,
     onAction: () -> Unit = {},
+    fond: Color = TableTheme.couleurs.teinteAccent,
+    pastille: Color = TableTheme.couleurs.accent,
 ) {
     val couleurs = TableTheme.couleurs
     val espacements = TableTheme.espacements
@@ -46,7 +49,7 @@ fun Bandeau(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(couleurs.teinteAccent, TableTheme.formes.carte)
+            .background(fond, TableTheme.formes.carte)
             .heightIn(min = espacements.cibleTactile)
             .padding(start = espacements.m, end = if (action != null) espacements.xs else espacements.m),
         horizontalArrangement = Arrangement.spacedBy(espacements.m),
@@ -57,7 +60,7 @@ fun Bandeau(
                 horizontalArrangement = Arrangement.spacedBy(espacements.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.size(TaillePastille).background(couleurs.accent, CircleShape))
+                Box(Modifier.size(TaillePastille).background(pastille, CircleShape))
                 Text(titre, style = TableTheme.typo.libelle, color = couleurs.texte)
             }
             Text(
@@ -99,6 +102,7 @@ internal fun Rubrique(
     texte: String,
     modifier: Modifier = Modifier,
     droite: String? = null,
+    fin: (@Composable () -> Unit)? = null,
 ) {
     val couleurs = TableTheme.couleurs
     val espacements = TableTheme.espacements
@@ -129,6 +133,7 @@ internal fun Rubrique(
                     color = couleurs.texte,
                 )
             }
+            fin?.invoke()
         }
         HorizontalDivider(thickness = espacements.filet, color = couleurs.filet)
     }
