@@ -87,5 +87,19 @@ class NavigationTest {
         onglet("Explorer").assertIsDisplayed()
     }
 
+    @Test
+    fun laFicheDresseLaTableEtLePlatRameneASaFiche() {
+        regle.onNodeWithText("Ouvrir une fiche d'exemple").performClick()
+        regle.onNodeWithText("Dresser la table").performScrollTo().performClick()
+        regle.onNodeWithText("La table est dressée").assertIsDisplayed()
+
+        regle.onNodeWithText("Salade de pâtes").performScrollTo().performClick()
+        regle.onNodeWithText("Dresser la table").assertExists()
+        Espresso.pressBack()
+
+        // Une seule fiche dans la pile : le retour ramène à la carte
+        regle.onNodeWithText("Ouvrir une fiche d'exemple").assertIsDisplayed()
+    }
+
     private fun onglet(nom: String) = regle.onNode(hasText(nom) and hasClickAction())
 }

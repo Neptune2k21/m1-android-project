@@ -49,6 +49,7 @@ import com.example.m1_android_project.core.model.Remplacement
 import com.example.m1_android_project.core.model.Substitution
 import com.example.m1_android_project.core.model.lireQuantite
 import com.example.m1_android_project.core.model.nomPays
+import com.example.m1_android_project.core.model.peutVoirAlcool
 import com.example.m1_android_project.core.network.Sources
 import com.example.m1_android_project.core.state.AppError
 import com.example.m1_android_project.core.state.UiState
@@ -56,7 +57,11 @@ import com.example.m1_android_project.core.ui.BandeauErreur
 import com.example.m1_android_project.core.ui.texteQuantite
 
 @Composable
-fun FicheRecetteRoute(onRetour: () -> Unit, viewModel: FicheRecetteViewModel = hiltViewModel()) {
+fun FicheRecetteRoute(
+    onRetour: () -> Unit,
+    onDresserTable: (String) -> Unit = {},
+    viewModel: FicheRecetteViewModel = hiltViewModel(),
+) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
 
     FicheRecetteEcran(
@@ -66,6 +71,7 @@ fun FicheRecetteRoute(onRetour: () -> Unit, viewModel: FicheRecetteViewModel = h
         onReessayer = viewModel::reessayer,
         onPortionsChange = viewModel::changerPortions,
         onCocheChange = viewModel::cocherIngredient,
+        onDresserTable = { onDresserTable(viewModel.id) },
     )
 }
 
@@ -79,12 +85,13 @@ fun FicheRecetteEcran(
     onPortionsChange: (Int) -> Unit,
     onCocheChange: (index: Int, coche: Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    onDresserTable: () -> Unit = {},
 ) {
     val recette = (etat as? UiState.Contenu)?.donnees?.recette
     com.example.m1_android_project.core.ui.CadreFiche(
         id, etat, recette?.photoUrl, recette?.nom, onRetour, onReessayer, modifier,
     ) { fiche, erreur ->
-        Feuille(fiche, erreur, onReessayer, onPortionsChange, onCocheChange)
+        Feuille(fiche, erreur, onReessayer, onPortionsChange, onCocheChange, onDresserTable)
     }
 }
 
@@ -95,6 +102,7 @@ private fun Feuille(
     onReessayer: () -> Unit,
     onPortionsChange: (Int) -> Unit,
     onCocheChange: (index: Int, coche: Boolean) -> Unit,
+    onDresserTable: () -> Unit,
 ) {
     val espacements = TableTheme.espacements
     val marge = Modifier.padding(horizontal = espacements.marge)
@@ -105,6 +113,7 @@ private fun Feuille(
         TempsRecette(fiche.temps, marge.padding(top = espacements.xl))
         MaterielRecette(fiche.materiel, fiche.manquant, marge.padding(top = espacements.l))
         EncartProfil(fiche.compatibilite, fiche.profil.regimes, fiche.recette.categorie, marge.padding(top = espacements.l))
+        InvitationTable(fiche.profil.peutVoirAlcool(), onDresserTable, marge.padding(top = espacements.l))
         Section(
             titre = stringResource(R.string.fiche_etagere),
             modifier = marge.padding(top = espacements.xxl),
