@@ -2,6 +2,8 @@ package com.example.m1_android_project.core.di
 
 import com.example.m1_android_project.core.data.BoissonRepository
 import com.example.m1_android_project.core.data.BoissonRepositoryRoom
+import com.example.m1_android_project.core.data.DessertRepository
+import com.example.m1_android_project.core.data.DessertRepositoryMealDb
 import com.example.m1_android_project.core.data.ProfilRepository
 import com.example.m1_android_project.core.data.ProfilRepositoryDataStore
 import com.example.m1_android_project.core.data.RecetteRepository
@@ -23,4 +25,7 @@ abstract class DataModule {
 
     @Binds
     abstract fun boissonRepository(impl: BoissonRepositoryRoom): BoissonRepository
+
+    @Binds
+    abstract fun dessertRepository(impl: DessertRepositoryMealDb): DessertRepository
 }
