@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 
@@ -26,6 +27,7 @@ internal fun LignePointillee(
     libelle: String,
     modifier: Modifier = Modifier,
     couleurLibelle: Color = TableTheme.couleurs.texteSecondaire,
+    styleLibelle: TextStyle = TableTheme.typo.libelle,
     detail: String? = null,
     debut: @Composable (() -> Unit)? = null,
     fin: @Composable () -> Unit,
@@ -48,7 +50,7 @@ internal fun LignePointillee(
                         text = libelle,
                         modifier = Modifier.alignByBaseline(),
                         color = couleurLibelle,
-                        style = TableTheme.typo.libelle,
+                        style = styleLibelle,
                     )
                     // Le bas des points se pose sur la ligne de base du libellé
                     Pointilles(Modifier.weight(1f).alignBy { it.measuredHeight })

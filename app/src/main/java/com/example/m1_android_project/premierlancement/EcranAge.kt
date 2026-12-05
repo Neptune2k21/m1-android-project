@@ -21,6 +21,7 @@ import com.example.m1_android_project.core.designsystem.composant.BoutonPrincipa
 import com.example.m1_android_project.core.designsystem.composant.BoutonSecondaire
 import com.example.m1_android_project.core.designsystem.composant.MentionSanitaire
 import com.example.m1_android_project.core.designsystem.composant.Rubrique
+import com.example.m1_android_project.core.designsystem.composant.TitreAccentue
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 
 /** Écran 7 ->les deux terrasses, avec ou sans alcool, et la réponse en deux boutons */
