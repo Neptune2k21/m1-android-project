@@ -80,6 +80,20 @@ class AccordsRepositoryTest {
         assertEquals("cocktaildb:13036", attendu.mocktails.first())
     }
 
+    @Test fun lesBoissonsDeLaRegionDuPlatPassentEnTeteSansDoublon() = runTest {
+        val repository = AccordsRepositoryAsset(::json, StandardTestDispatcher(testScheduler))
+        val indien = repository.accords(recette("Chicken").copy(pays = "IN"), Profil())
+        assertEquals("cocktaildb:12698", indien.mocktails.first())
+        assertEquals(indien.mocktails.distinct(), indien.mocktails)
+        assertEquals("cocktaildb:12786", repository.accords(recette("Seafood").copy(pays = "TH"), Profil()).mocktails.first())
+        // Sans boisson régionale, la règle de la catégorie reste telle quelle
+        assertEquals(repository.accords(recette("Seafood"), adulte), repository.accords(recette("Seafood").copy(pays = "FR"), adulte))
+    }
+
+    @Test fun chaqueRegleProposeAuMoinsQuatreBoissonsSansAlcool() {
+        assertTrue(decoderCatalogueAccords(json()).tousLesAccords.all { it.mocktails.size >= 4 })
+    }
+
     @Test fun alcoolExigeMajoriteExpliciteEtPreferenceCompatible() = runTest {
         val repository = AccordsRepositoryAsset(::json, StandardTestDispatcher(testScheduler))
         for (majorite in Majorite.entries) for (preference in PreferenceBoissons.entries) {
@@ -133,6 +147,8 @@ class AccordsRepositoryTest {
             original.replace("\"categorie\": \"Chicken\"", "\"categorie\": \"Beef\""),
             original.replace("\"id\": \"13036\"", "\"id\": \"12862\""),
             original.replace("\"13036\"", "\"999999\"").replace("\"id\": \"999999\"", "\"id\": \"13036\""),
+            original.replace("\"region\": \"Caraibes\"", "\"region\": \"AsieDuSud\""),
+            original.replace("\"region\": \"Caraibes\"", "\"region\": \"Atlantide\""),
         )
         for (invalide in invalides) {
             try { decoderCatalogueAccords(invalide); fail("Catalogue invalide accepté") }
