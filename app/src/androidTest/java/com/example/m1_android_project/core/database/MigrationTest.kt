@@ -50,6 +50,23 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun la_v4_ajoute_la_liste_de_courses_sans_toucher_a_la_carte() {
+        helper.createDatabase(BASE, 3).use { v3 ->
+            v3.execSQL("INSERT INTO carte_du_jour (date, platId, verreId, dessertId) VALUES ('2026-12-06', 'mealdb:1', NULL, NULL)")
+        }
+
+        helper.runMigrationsAndValidate(BASE, 4, true).use { v4 ->
+            v4.execSQL("INSERT INTO plat_courses (recetteId, nom, photoUrl, portionsBase, portions, ajouteLe) VALUES ('mealdb:1', 'Soupe', NULL, 4, 6, 0)")
+            v4.execSQL("INSERT INTO article_courses (recetteId, nom, valeur, unite, texte, coche) VALUES ('mealdb:1', 'Butter', '75', 'g', NULL, 0)")
+            v4.query("SELECT a.nom, c.platId FROM article_courses a JOIN plat_courses p ON p.recetteId = a.recetteId, carte_du_jour c").use { ligne ->
+                ligne.moveToFirst()
+                assertEquals("Butter", ligne.getString(0))
+                assertEquals("mealdb:1", ligne.getString(1))
+            }
+        }
+    }
+
     private companion object {
         const val BASE = "migration-test"
     }
