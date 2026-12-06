@@ -7,8 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -65,17 +64,18 @@ fun FicheCocktailEcran(
                         TitreSection(stringResource(R.string.cocktail_verre))
                         Text(verre, style = TableTheme.typo.corps, color = TableTheme.couleurs.texte)
                     }
-                    TitreSection(stringResource(R.string.cocktail_ingredients))
-                    val retirer = stringResource(R.string.cuisine_verres_moins)
-                    val ajouter = stringResource(R.string.cuisine_verres_plus)
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        androidx.compose.material3.TextButton({ onVerresChange(fiche.verres - 1) },
-                            enabled = fiche.verres > 1, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                                .semantics { contentDescription = retirer }) { Text("−") }
-                        Text(stringResource(R.string.cuisine_verres, fiche.verres), Modifier.weight(1f), style = TableTheme.typo.action)
-                        androidx.compose.material3.TextButton({ onVerresChange(fiche.verres + 1) },
-                            enabled = fiche.verres < 12, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                                .semantics { contentDescription = ajouter }) { Text("+") }
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = espaces.l),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(espaces.s),
+                    ) {
+                        Text(
+                            stringResource(R.string.cocktail_ingredients),
+                            Modifier.weight(1f).semantics { heading() },
+                            style = TableTheme.typo.section,
+                            color = TableTheme.couleurs.texte,
+                        )
+                        CompteurVerres(fiche.verres, onVerresChange)
                     }
                     fiche.ingredients.forEach { ingredient ->
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(espaces.m)) {

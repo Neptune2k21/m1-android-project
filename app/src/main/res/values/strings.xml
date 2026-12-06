@@ -223,7 +223,13 @@
     <string name="table_dresser_texte_sans_alcool">Deux boissons sans alcool et un dessert choisis pour ce plat</string>
     <string name="cuisine_cuisiner">Cuisiner</string>
     <string name="cuisine_preparer">Préparer</string>
-    <string name="cuisine_verres">Verres : %1$d</string>
+    <plurals name="verres">
+        <item quantity="one">%d verre</item>
+        <item quantity="many">%d de verres</item>
+        <item quantity="other">%d verres</item>
+    </plurals>
+    <string name="verres_unite_singulier">verre</string>
+    <string name="verres_unite_pluriel">verres</string>
     <string name="cuisine_verres_moins">Retirer un verre</string>
     <string name="cuisine_verres_plus">Ajouter un verre</string>
     <string name="cuisine_etape">Étape %1$d sur %2$d</string>

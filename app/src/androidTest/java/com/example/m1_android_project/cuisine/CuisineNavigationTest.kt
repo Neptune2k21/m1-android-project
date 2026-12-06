@@ -67,12 +67,12 @@ class CuisineNavigationTest {
         }
         compose.onNode(cocktailOuvrable).performScrollTo().performClick()
         compose.onNodeWithContentDescription("Ajouter un verre").performScrollTo().performClick()
-        compose.onNodeWithText("Verres : 2").assertExists()
+        compose.onNodeWithContentDescription("2 verres").assertExists()
         compose.onNodeWithText("Préparer").performScrollTo().performClick()
         compose.onNodeWithText("Étape 1 sur 1").assertIsDisplayed()
         compose.onNodeWithText("Shake.").assertIsDisplayed()
         Espresso.pressBack()
-        compose.onNodeWithText("Verres : 2").assertExists()
+        compose.onNodeWithContentDescription("2 verres").assertExists()
     }
 
     private fun gardeEcran(vue: View): Boolean =
