@@ -2,6 +2,8 @@ package com.example.m1_android_project
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -36,12 +38,12 @@ class NavigationTest {
     @Test
     fun unOngletRetrouveSonDefilement() {
         onglet("Explorer").performClick()
-        regle.onNode(hasScrollAction()).performScrollToNode(hasText("Élément 30"))
+        regle.onNode(hasScrollAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).performScrollToNode(hasText("Plat 18"))
 
         onglet("Carte").performClick()
         onglet("Explorer").performClick()
 
-        regle.onNodeWithText("Élément 30").assertIsDisplayed()
+        regle.onNodeWithText("Plat 18").assertIsDisplayed()
     }
 
     @Test
@@ -67,11 +69,11 @@ class NavigationTest {
     @Test
     fun toucherLOngletActifRemonteEnHaut() {
         onglet("Explorer").performClick()
-        regle.onNode(hasScrollAction()).performScrollToNode(hasText("Élément 30"))
+        regle.onNode(hasScrollAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).performScrollToNode(hasText("Plat 18"))
 
         onglet("Explorer").performClick()
 
-        regle.onNodeWithText("Élément 1").assertIsDisplayed()
+        regle.onNodeWithText("Plat 1").assertIsDisplayed()
     }
 
     @Test

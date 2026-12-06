@@ -48,7 +48,7 @@ import com.example.m1_android_project.core.navigation.Routes
 import com.example.m1_android_project.core.navigation.allerA
 import com.example.m1_android_project.core.navigation.onglet
 import com.example.m1_android_project.courses.CoursesEcran
-import com.example.m1_android_project.explorer.ExplorerEcran
+import com.example.m1_android_project.explorer.ExplorerRoute
 import com.example.m1_android_project.favoris.FavorisEcran
 import com.example.m1_android_project.premierlancement.premierLancement
 import com.example.m1_android_project.recette.FicheRecetteRoute
@@ -110,7 +110,7 @@ fun TableApp(
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
                         )
                     }
-                    ecran<Routes.Explorer> { ExplorerEcran() }
+                    ecran<Routes.Explorer> { ExplorerRoute(onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) }) }
                     ecran<Routes.Accords> {
                         AccordsRoute(
                             onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
