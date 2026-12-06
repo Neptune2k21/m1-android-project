@@ -45,15 +45,19 @@ sealed interface Motif {
 
 fun lireReglesRegimes(json: String): ReglesRegimes = Json.decodeFromString(json)
 
-fun ReglesRegimes.evaluer(recette: Recette, profil: Profil): Compatibilite {
-    val ingredients = recette.ingredients.map { it.nom to motsDe(it.nom) }
+fun ReglesRegimes.evaluer(recette: Recette, profil: Profil): Compatibilite =
+    evaluer(recette.ingredients, recette.categorie, profil)
+
+/** Une boisson se juge sur ses seuls ingrédients, sans catégorie de plat */
+fun ReglesRegimes.evaluer(ingredients: List<Ingredient>, categorie: String?, profil: Profil): Compatibilite {
+    val lus = ingredients.map { it.nom to motsDe(it.nom) }
     val raisons = linkedSetOf<Raison>()
     val substitutions = linkedSetOf<Substitution>()
 
     for (choisi in profil.regimes) for (regime in deplier(choisi)) {
         val regle = regimes.getValue(regime)
-        if (recette.categorie in regle.categories) raisons += Raison(choisi, ingredient = null)
-        for ((nom, mots) in ingredients.filter { regle.reconnait(it.second) }) {
+        if (categorie in regle.categories) raisons += Raison(choisi, ingredient = null)
+        for ((nom, mots) in lus.filter { regle.reconnait(it.second) }) {
             val substitution = this.substitutions.firstOrNull { it.regime == regime && it.reconnait(mots) }
             if (substitution == null) raisons += Raison(choisi, nom)
             else substitutions += Substitution(nom, substitution.remplacement)

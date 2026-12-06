@@ -11,6 +11,7 @@ import com.example.m1_android_project.core.model.Recette
 import com.example.m1_android_project.core.model.ReglesRegimes
 import com.example.m1_android_project.core.model.contientAlcool
 import com.example.m1_android_project.core.model.evaluer
+import com.example.m1_android_project.core.model.noteFixe
 import com.example.m1_android_project.core.model.peutVoirAlcool
 import com.example.m1_android_project.core.model.regionDe
 import com.example.m1_android_project.core.network.ResultatApi
@@ -47,7 +48,7 @@ class DessertRepositoryMealDb @Inject constructor(
         fun palier(id: String) = minOf(enCache[id]?.let { palier(recette.pays, it.pays) } ?: AILLEURS, voisins[id] ?: AILLEURS)
 
         val candidats = (enCache.keys + (enLigne as? ResultatApi.Succes)?.valeur.orEmpty()) - recette.id
-        val ordre = candidats.sortedWith(compareBy<String> { palier(it) }.thenByDescending { note(recette.id, it) })
+        val ordre = candidats.sortedWith(compareBy<String> { palier(it) }.thenByDescending { noteFixe(recette.id, it) })
 
         for (lot in ordre.chunked(LOT)) {
             val fiches = coroutineScope {
@@ -105,14 +106,6 @@ class DessertRepositoryMealDb @Inject constructor(
             pays == autre -> MEME_PAYS
             regionDe(pays) != null && regionDe(pays) == regionDe(autre) -> MEME_REGION
             else -> AILLEURS
-        }
-
-        /** Note fixe du couple : le mieux noté le reste dans n'importe quel sous-ensemble, le cache hors ligne compris */
-        fun note(plat: String, dessert: String): Int {
-            var h = "$plat|$dessert".hashCode()
-            h = (h xor (h ushr 16)) * 0x85ebca6b.toInt()
-            h = (h xor (h ushr 13)) * 0xc2b2ae35.toInt()
-            return h xor (h ushr 16)
         }
     }
 }
