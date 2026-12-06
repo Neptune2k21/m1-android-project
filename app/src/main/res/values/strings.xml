@@ -273,4 +273,13 @@
     <string name="explorer_signalee">À vérifier selon votre profil</string>
     <string name="explorer_substitution">Remplacez %1$s par %2$s</string>
     <string name="explorer_materiel_inconnu">Matériel non précisé</string>
+    <string name="explorer_terminer_filtres">Terminé</string>
+    <string name="explorer_options_erreur">Certaines options ne sont pas disponibles.</string>
+    <string name="explorer_chercher_pays">Rechercher un pays</string>
+    <string name="explorer_toutes_categories">Toutes les catégories</string>
+    <string name="explorer_tous_pays">Tous les pays</string>
+    <string name="explorer_pays_aide">Quelques pays proposés. Tapez un nom pour en trouver un autre.</string>
+    <string name="explorer_pays_vide">Aucun pays correspondant.</string>
+    <string name="explorer_regimes_aide">Choisissez les régimes à respecter.</string>
+    <string name="explorer_materiel_aide">Choisissez les appareils dont vous disposez.</string>
 </resources>

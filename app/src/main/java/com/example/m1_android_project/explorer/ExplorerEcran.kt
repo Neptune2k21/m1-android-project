@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -124,35 +122,8 @@ fun ExplorerEcran(
             }
         }
     }
-    if (filtres) AlertDialog(
-        onDismissRequest = { filtres = false },
-        title = { Text(stringResource(R.string.explorer_options)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                if (etat.erreurOptions != null) {
-                    BandeauErreur(etat.erreurOptions, onOptions)
-                }
-                Text(stringResource(R.string.explorer_categorie), style = TableTheme.typo.section)
-                etat.categories.forEach { categorie ->
-                    FilterChip(etat.categorie == categorie.nom, { onCategorie(if (etat.categorie == categorie.nom) null else categorie.nom) },
-                        label = { Text(categorie.nom) })
-                }
-                Text(stringResource(R.string.explorer_pays), style = TableTheme.typo.section)
-                etat.paysDisponibles.forEach { pays ->
-                    FilterChip(etat.pays == pays.origineCulinaire, { onPays(if (etat.pays == pays.origineCulinaire) null else pays.origineCulinaire) },
-                        label = { Text(pays.code?.let(::nomPays) ?: pays.nom) })
-                }
-                Text(stringResource(R.string.explorer_regime), style = TableTheme.typo.section)
-                Regime.entries.filter { it != Regime.DeTout }.forEach { regime ->
-                    FilterChip(regime in etat.regimes, { onRegime(regime) }, label = { Text(stringResource(regime.libelle())) })
-                }
-                Text(stringResource(R.string.explorer_materiel), style = TableTheme.typo.section)
-                Equipement.entries.forEach { appareil ->
-                    FilterChip(appareil in etat.materiel.orEmpty(), { onMateriel(appareil) }, label = { Text(stringResource(appareil.libelle())) })
-                }
-            }
-        },
-        confirmButton = { TextButton({ filtres = false }) { Text(stringResource(R.string.cuisine_fermer_liste)) } },
+    if (filtres) FiltresExplorer(
+        etat, { filtres = false }, onCategorie, onPays, onRegime, onMateriel, onOptions,
     )
 }
 

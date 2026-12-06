@@ -3,6 +3,7 @@ package com.example.m1_android_project.core.data
 import com.example.m1_android_project.core.model.*
 import com.example.m1_android_project.core.network.ResultatApi
 import com.example.m1_android_project.core.network.mealdb.MealDbDataSource
+import com.example.m1_android_project.core.network.mealdb.CodesPays
 import java.text.Normalizer
 import java.util.Locale
 import javax.inject.Inject
@@ -26,10 +27,7 @@ class ExplorerRepositoryMealDb @Inject constructor(private val source: MealDbDat
                 is ResultatApi.Succes -> ResultatApi.Succes(RecherchePlats(resultat.valeur.distinctBy { it.id }))
             }
         }
-        val origine = paysConnus.firstOrNull { paysConnu ->
-            listOfNotNull(paysConnu.nom, paysConnu.origineCulinaire, paysConnu.code?.let(::nomPays))
-                .any { normaliser(it) == normaliser(texte) }
-        }?.origineCulinaire ?: texte
+        val origine = origineRecherchee(texte)
         return coroutineScope {
             val nom = async { source.chercher(texte) }
             val ingredient = async { source.parIngredient(texte) }
@@ -46,6 +44,21 @@ class ExplorerRepositoryMealDb @Inject constructor(private val source: MealDbDat
                 ResultatApi.Succes(RecherchePlats(apercus.distinctBy { it.id }, fiches, erreur))
             }
         }
+    }
+
+    private fun origineRecherchee(texte: String): String {
+        val saisie = normaliser(texte)
+        fun Pays.noms() = listOfNotNull(nom, origineCulinaire, code?.let(::nomPays), code?.let(CodesPays::nom)).map(::normaliser)
+        paysConnus.firstOrNull { saisie in it.noms() }?.let { return it.origineCulinaire }
+        if (saisie.length >= 3) {
+            paysConnus.filter { pays -> pays.noms().any { it.startsWith(saisie) } }
+                .singleOrNull()?.let { return it.origineCulinaire }
+        }
+        // La recherche reste utilisable même si la liste des pays n'a pas encore répondu.
+        val code = Locale.getISOCountries().firstOrNull {
+            saisie == normaliser(nomPays(it)) || saisie == normaliser(CodesPays.nom(it))
+        }
+        return code?.let(CodesPays::nom) ?: texte.trim()
     }
 
     private fun normaliser(texte: String) = Normalizer.normalize(texte.trim().lowercase(Locale.ROOT), Normalizer.Form.NFD)

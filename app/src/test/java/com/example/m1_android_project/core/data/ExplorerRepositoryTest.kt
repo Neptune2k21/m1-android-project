@@ -24,6 +24,22 @@ class ExplorerRepositoryTest {
         assertEquals(AppError.HorsLigne, resultat.erreur)
     }
 
+    @Test fun reconnaitUneSaisiePartielleDuPaysEtUnPaysSansMetadonnees() = runTest {
+        coEvery { source.pays() } returns ResultatApi.Succes(listOf(
+            Pays("IT", "Italie", "Italian"), Pays("FR", "France", "French")))
+        depot.pays()
+        coEvery { source.chercher(any()) } returns ResultatApi.Succes(emptyList())
+        coEvery { source.parIngredient(any()) } returns ResultatApi.Succes(emptyList())
+        coEvery { source.parPays(any()) } returns ResultatApi.Succes(emptyList())
+        depot.rechercher("  ital ", null, null)
+        coVerify(exactly = 1) { source.parPays("Italian") }
+        depot.rechercher("fran", null, null)
+        coVerify(exactly = 1) { source.parPays("French") }
+        val sansOptions = ExplorerRepositoryMealDb(source)
+        sansOptions.rechercher("Italie", null, null)
+        coVerify(exactly = 1) { source.parPays("Italy") }
+    }
+
     @Test fun distingueHorsLigneEtAucunResultat() = runTest {
         coEvery { source.chercher(any()) } returns ResultatApi.Echec(AppError.HorsLigne)
         coEvery { source.parIngredient(any()) } returns ResultatApi.Echec(AppError.HorsLigne)

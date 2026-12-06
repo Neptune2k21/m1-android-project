@@ -49,6 +49,25 @@ class ExplorerEcranTest {
         compose.onNodeWithText("Ce catalogue arrive prochainement.").assertIsDisplayed()
     }
 
+    @Test fun lesPaysSeCherchentEtLesRegimesNeFormentPlusUneLongueListe() {
+        var selection: String? = null
+        compose.setContent {
+            TableTheme(sombre = true) {
+                FiltresExplorer(EtatExplorer(paysDisponibles = listOf(
+                    Pays("FR", "France", "French"), Pays("IT", "Italie", "Italian"))),
+                    {}, {}, { selection = it }, {}, {}, {})
+            }
+        }
+        compose.onNodeWithText("Pays").performClick()
+        compose.onNode(hasSetTextAction()).performTextInput("ital")
+        compose.onNodeWithText("Italie").performClick()
+        assertEquals("Italian", selection)
+        compose.onNodeWithText("France").assertDoesNotExist()
+        compose.onNodeWithText("Régime").performScrollTo().performClick()
+        compose.onNodeWithText("Sans gluten").assertExists()
+        compose.onNodeWithText("Sans arachides").assertDoesNotExist()
+    }
+
     private fun afficher(etat: EtatExplorer, sombre: Boolean, reessayer: () -> Unit = {}) {
         compose.setContent {
             TableTheme(sombre = sombre) { ExplorerEcran(etat, {}, {}, {}, reessayer, {}, {}, {}, {}, {}) }
