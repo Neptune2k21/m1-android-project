@@ -52,7 +52,9 @@ import com.example.m1_android_project.core.model.Vin
 import com.example.m1_android_project.core.model.lireTemps
 import com.example.m1_android_project.core.model.nomPays
 import com.example.m1_android_project.core.state.AppError
+import com.example.m1_android_project.core.state.Place
 import com.example.m1_android_project.core.state.UiState
+import com.example.m1_android_project.core.state.servie
 import com.example.m1_android_project.core.ui.StateScreen
 import com.example.m1_android_project.core.ui.texteDuree
 

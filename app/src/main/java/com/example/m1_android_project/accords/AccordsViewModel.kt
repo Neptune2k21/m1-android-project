@@ -12,15 +12,16 @@ import com.example.m1_android_project.core.data.VinRepository
 import com.example.m1_android_project.core.model.Accords
 import com.example.m1_android_project.core.model.Boisson
 import com.example.m1_android_project.core.model.Cocktail
-import com.example.m1_android_project.core.model.Compatibilite
 import com.example.m1_android_project.core.model.PreferenceBoissons
 import com.example.m1_android_project.core.model.Profil
 import com.example.m1_android_project.core.model.Recette
 import com.example.m1_android_project.core.model.ReglesRegimes
-import com.example.m1_android_project.core.model.evaluer
 import com.example.m1_android_project.core.model.noteFixe
+import com.example.m1_android_project.core.model.peutServir
 import com.example.m1_android_project.core.model.peutVoirAlcool
+import com.example.m1_android_project.core.network.enPlace
 import com.example.m1_android_project.core.state.AppError
+import com.example.m1_android_project.core.state.Place
 import com.example.m1_android_project.core.state.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -140,16 +141,13 @@ class AccordsViewModel @Inject constructor(
             if (etats.any { it is UiState.Chargement }) return@combine Place.EnCours to Place.EnCours
             // Une boisson sans alcool mal rangée ne passe jamais
             val servies = etats.mapNotNull { if (it is UiState.Contenu) it.donnees else null }
-                .filter { (alcoolPermis || !it.contientAlcool) && convient(it, profil) }
+                .filter { regles.peutServir(it, profil, alcoolPermis) }
             val cause = etats.firstNotNullOfOrNull { (it as? UiState.Erreur)?.cause }
             val premiere = servies.firstOrNull()
             val seconde = servies.drop(1).maxByOrNull { noteFixe(plat.id, it.id) }
             premiere.enPlace(cause) to seconde.enPlace(cause)
         }
     }
-
-    private fun convient(boisson: Cocktail, profil: Profil): Boolean =
-        regles.evaluer(boisson.ingredients, categorie = null, profil) !is Compatibilite.Signalee
 
     private fun Cocktail?.enPlace(cause: AppError?): Place<Cocktail> = when {
         this != null -> Place.Servie(this)

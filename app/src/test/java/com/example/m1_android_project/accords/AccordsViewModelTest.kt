@@ -21,7 +21,9 @@ import com.example.m1_android_project.core.model.ReglesRegimesTest
 import com.example.m1_android_project.core.model.Vin
 import com.example.m1_android_project.core.network.ResultatApi
 import com.example.m1_android_project.core.state.AppError
+import com.example.m1_android_project.core.state.Place
 import com.example.m1_android_project.core.state.UiState
+import com.example.m1_android_project.core.state.servie
 import com.example.m1_android_project.core.testing.FauxProfilRepository
 import com.example.m1_android_project.core.testing.FauxRecetteRepository
 import com.example.m1_android_project.core.testing.Fixtures

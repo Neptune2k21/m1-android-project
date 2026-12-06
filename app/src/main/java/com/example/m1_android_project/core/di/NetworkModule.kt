@@ -1,5 +1,6 @@
 package com.example.m1_android_project.core.di
 
+import com.example.m1_android_project.core.network.ReessaiApresLimite
 import com.example.m1_android_project.core.network.Sources
 import com.example.m1_android_project.core.network.cocktaildb.CocktailApi
 import com.example.m1_android_project.core.network.mealdb.MealApi
@@ -38,7 +39,7 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideOkHttpClient(): OkHttpClient =
-        OkHttpClient.Builder().callTimeout(DELAI_SECONDES, TimeUnit.SECONDS).build()
+        OkHttpClient.Builder().callTimeout(DELAI_SECONDES, TimeUnit.SECONDS).addInterceptor(ReessaiApresLimite()).build()
 
     @Provides
     @Singleton
