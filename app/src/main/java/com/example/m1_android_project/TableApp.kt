@@ -31,7 +31,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.m1_android_project.accords.AccordsRoute
-import com.example.m1_android_project.carte.CarteEcran
+import com.example.m1_android_project.carte.CarteRoute
 import com.example.m1_android_project.core.designsystem.composant.BarreNavigation
 import com.example.m1_android_project.core.designsystem.composant.ElementBarre
 import com.example.m1_android_project.core.designsystem.icone.IconeAccords
@@ -103,7 +103,13 @@ fun TableApp(
                     popEnterTransition = { Fondu.entree },
                     popExitTransition = { Fondu.sortie },
                 ) {
-                    ecran<Routes.Carte> { CarteEcran(onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) }) }
+                    ecran<Routes.Carte> {
+                        CarteRoute(
+                            onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
+                            onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
+                            onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
+                        )
+                    }
                     ecran<Routes.Explorer> { ExplorerEcran() }
                     ecran<Routes.Accords> {
                         AccordsRoute(

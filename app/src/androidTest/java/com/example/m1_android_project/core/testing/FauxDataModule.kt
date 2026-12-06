@@ -1,6 +1,8 @@
 package com.example.m1_android_project.core.testing
 
 import com.example.m1_android_project.core.data.BoissonRepository
+import com.example.m1_android_project.core.data.CarteDuJour
+import com.example.m1_android_project.core.data.CarteDuJourRepository
 import com.example.m1_android_project.core.data.DessertRepository
 import com.example.m1_android_project.core.data.FauxDessertRepository
 import com.example.m1_android_project.core.model.Cocktail
@@ -12,12 +14,14 @@ import com.example.m1_android_project.core.model.Profil
 import com.example.m1_android_project.core.model.Recette
 import com.example.m1_android_project.core.model.lireQuantite
 import com.example.m1_android_project.core.network.ResultatApi
+import com.example.m1_android_project.core.state.Place
 import com.example.m1_android_project.core.state.UiState
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.components.SingletonComponent
 import dagger.hilt.testing.TestInstallIn
+import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -37,6 +41,9 @@ abstract class FauxDataModule {
 
     @Binds
     abstract fun boissonRepository(impl: FauxBoissonRepository): BoissonRepository
+
+    @Binds
+    abstract fun carteDuJourRepository(impl: FausseCarteDuJour): CarteDuJourRepository
 
     companion object {
         @Provides
@@ -82,4 +89,16 @@ class FauxRecetteRepository @Inject constructor() : RecetteRepository {
             pays = "IT",
         )
     }
+}
+
+/** La salade de pâtes, une boisson sans alcool et l'Eton Mess, chaque jour */
+class FausseCarteDuJour @Inject constructor() : CarteDuJourRepository {
+    override suspend fun carteDuJour(profil: Profil): UiState<CarteDuJour> = UiState.Contenu(
+        CarteDuJour(
+            date = LocalDate.now(),
+            plat = FauxRecetteRepository.recette("mealdb:52777"),
+            verre = Place.Servie(Cocktail("cocktaildb:12862", "Limonade", false, emptyList(), listOf("Mélanger."))),
+            dessert = Place.Servie(FauxDessertRepository.Exemple),
+        ),
+    )
 }
