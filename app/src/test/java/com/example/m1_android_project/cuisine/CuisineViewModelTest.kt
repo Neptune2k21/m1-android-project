@@ -79,6 +79,34 @@ class CuisineViewModelTest {
         assertNull(vm.minuteur.value)
     }
 
+    @Test fun arreterMinuteurGardeLaPreparationEtPermetUnNouveauDepart() = runTest {
+        plat.value = UiState.Contenu(recette)
+        val vm = CuisineViewModel(SavedStateHandle(mapOf("id" to recette.id)), recettes, boissons, profils,
+            HorlogeCuisine { testScheduler.currentTime })
+        runCurrent()
+        vm.demarrer(0)
+        advanceTimeBy(2_000); runCurrent()
+        vm.suivant()
+        vm.demarrer(0)
+        assertNotNull(vm.remplacement.value)
+        vm.arreterMinuteur()
+        assertNull(vm.minuteur.value)
+        assertNull(vm.remplacement.value)
+        assertEquals(1, vm.index.value)
+        assertTrue(vm.etat.value is UiState.Contenu)
+        advanceTimeBy(20_000); runCurrent()
+        assertNull(vm.minuteur.value)
+        vm.demarrer(0)
+        assertEquals(300, vm.minuteur.value!!.restantes)
+        vm.pauseOuReprise()
+        vm.arreterMinuteur()
+        assertNull(vm.minuteur.value)
+        vm.demarrer(0)
+        advanceTimeBy(300_000); runCurrent()
+        vm.arreterMinuteur()
+        assertNull(vm.minuteur.value)
+    }
+
     @Test fun cocktailMasquePuisAutoriseEtRevoqueArreteMinuteur() = runTest {
         cocktail.value = UiState.Contenu(Cocktail("cocktaildb:1", "Drink", true, recette.ingredients, recette.etapes))
         val vm = CuisineViewModel(SavedStateHandle(mapOf("id" to "cocktaildb:1", "portions" to 3)),

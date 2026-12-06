@@ -29,6 +29,24 @@ class CuisineEcranTest {
         compose.onNodeWithContentDescription("Mettre en pause").performScrollTo().assertIsDisplayed()
     }
 
+    @Test fun arreterRetireLeBlocSansChangerLEtape() {
+        compose.setContent {
+            val minuteur = androidx.compose.runtime.remember {
+                androidx.compose.runtime.mutableStateOf<EtatMinuteur?>(EtatMinuteur(0, 10, 7, true))
+            }
+            TableTheme {
+                CuisineEcran(preparation, 1, minuteur.value,
+                    onPrecedent = {}, onSuivant = {}, onFermer = {}, onDemarrer = {}, onPause = {},
+                    onArreter = { minuteur.value = null })
+            }
+        }
+        compose.onNodeWithText("Arrêter le minuteur").performScrollTo().performClick()
+        compose.onNodeWithText("00:07").assertDoesNotExist()
+        compose.onNodeWithText("Soupe · étape 1").assertDoesNotExist()
+        compose.onNodeWithText("Étape 2 sur 2").assertIsDisplayed()
+        compose.onNodeWithText("Serve.").assertExists()
+    }
+
     private fun afficher(sombre: Boolean) {
         compose.setContent {
             TableTheme(sombre = sombre) {

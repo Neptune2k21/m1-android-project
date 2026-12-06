@@ -223,10 +223,11 @@
     <string name="cuisine_ecran_allume">Écran allumé</string>
     <string name="cuisine_fermer">Fermer la préparation</string>
     <string name="cuisine_precedent">Précédent</string>
-    <string name="cuisine_suivant">Suivant</string>
+    <string name="cuisine_suivant">Étape suivante</string>
     <string name="cuisine_terminer">Terminer</string>
     <string name="cuisine_minuteur_origine">%1$s · étape %2$d</string>
     <string name="cuisine_minuteur_demarrer">Minuteur · %1$s</string>
+    <string name="cuisine_arreter">Arrêter le minuteur</string>
     <string name="cuisine_pause">Mettre en pause</string>
     <string name="cuisine_reprendre">Reprendre</string>
     <string name="cuisine_termine">Minuteur terminé</string>

@@ -92,7 +92,10 @@ class CuisineViewModel @Inject constructor(
         suivreMinuteur()
     }
     fun actualiser() { _minuteur.value = moteur.etat() }
-    fun quitter() {
+    fun quitter() = arreterMinuteur()
+
+    /** Annule uniquement le compteur, en conservant l'étape et les quantités. */
+    fun arreterMinuteur() {
         ticker?.cancel()
         ticker = null
         moteur.annuler()

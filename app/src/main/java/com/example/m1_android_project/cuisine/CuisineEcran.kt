@@ -15,6 +15,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.example.m1_android_project.core.designsystem.icone.Picto
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -63,7 +66,8 @@ fun CuisineRoute(onRetour: () -> Unit, viewModel: CuisineViewModel = hiltViewMod
                 onSuivant = { if (preparation.etapes.isEmpty() || index == preparation.etapes.lastIndex) {
                     viewModel.quitter(); onRetour()
                 } else viewModel.suivant() },
-                onFermer = ::sortir, onDemarrer = viewModel::demarrer, onPause = viewModel::pauseOuReprise)
+                onFermer = ::sortir, onDemarrer = viewModel::demarrer, onPause = viewModel::pauseOuReprise,
+                onArreter = viewModel::arreterMinuteur)
         }
     }
     if (confirmerSortie) ConfirmationCuisine(
@@ -106,6 +110,7 @@ fun CuisineEcran(
     onDemarrer: (Int) -> Unit,
     onPause: () -> Unit,
     modifier: Modifier = Modifier,
+    onArreter: () -> Unit = {},
 ) {
     val espaces = TableTheme.espacements
     val couleurs = TableTheme.couleurs
@@ -121,40 +126,47 @@ fun CuisineEcran(
                 Text("×", fontSize = 28.sp)
             }
             Text(stringResource(R.string.cuisine_etape, if (etape == null) 0 else index + 1, preparation.etapes.size),
-                Modifier.weight(1f), style = TableTheme.typo.action)
-            Text(stringResource(R.string.cuisine_ecran_allume), style = TableTheme.typo.action, color = couleurs.action)
+                Modifier.weight(1f), style = TableTheme.typo.action, textAlign = TextAlign.Center)
+            Row(Modifier.background(couleurs.teinteAction, TableTheme.formes.puce)
+                .padding(horizontal = espaces.m, vertical = espaces.s),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(espaces.xs)) {
+                Text("☀", Modifier.clearAndSetSemantics {}, color = couleurs.action)
+                Text(stringResource(R.string.cuisine_ecran_allume), style = TableTheme.typo.badge, color = couleurs.action)
+            }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             preparation.etapes.forEachIndexed { numero, _ ->
-                Box(Modifier.weight(1f).height(4.dp).background(if (numero <= index) couleurs.action else couleurs.filet))
+                Box(Modifier.weight(1f).height(4.dp).background(if (numero <= index) couleurs.action else couleurs.filet, TableTheme.formes.badge))
             }
         }
         BoxWithConstraints(Modifier.weight(1f)) {
-        Column(Modifier.verticalScroll(defilement).heightIn(min = maxHeight),
-            verticalArrangement = Arrangement.spacedBy(espaces.l)) {
-            if (etape == null) Text(stringResource(R.string.cuisine_sans_etapes), Modifier.padding(top = espaces.xl),
-                style = TableTheme.typo.corps)
-            else {
-                Text((index + 1).toString(), Modifier.padding(top = espaces.xl), fontSize = 72.sp, lineHeight = 80.sp,
-                    color = couleurs.action, style = TableTheme.typo.titre)
-                Text(etape.texte, Modifier.semantics { heading() }, style = TableTheme.typo.titre, color = couleurs.texte)
+            Column(Modifier.verticalScroll(defilement).heightIn(min = maxHeight),
+                verticalArrangement = Arrangement.spacedBy(espaces.l)) {
+                if (etape == null) Text(stringResource(R.string.cuisine_sans_etapes), Modifier.padding(top = espaces.xl),
+                    style = TableTheme.typo.corps)
+                else {
+                    Text((index + 1).toString(), Modifier.padding(top = espaces.xl), fontSize = 72.sp, lineHeight = 80.sp,
+                        color = couleurs.action, style = TableTheme.typo.titre)
+                    Text(etape.texte, Modifier.semantics { heading() },
+                        style = TableTheme.typo.corps.copy(fontSize = 24.sp, lineHeight = 34.sp), color = couleurs.texte)
+                }
+                BoutonSecondaire(stringResource(R.string.fiche_ingredients), { ingredientsOuverts = true })
+                etape?.durees?.forEachIndexed { numero, duree ->
+                    if (!duree.nuit && duree.secondes.last > 0) BoutonSecondaire(
+                        stringResource(R.string.cuisine_minuteur_demarrer, etape.texte.substring(duree.debut, duree.fin)),
+                        { onDemarrer(numero) })
+                }
+                if (preparation.contientAlcool) MentionSanitaire()
+                Spacer(Modifier.weight(1f))
+                if (minuteur != null) BlocMinuteur(preparation.nom, minuteur, onPause, onArreter)
+                Spacer(Modifier.height(espaces.s))
             }
-            BoutonSecondaire(stringResource(R.string.fiche_ingredients), { ingredientsOuverts = true })
-            etape?.durees?.forEachIndexed { numero, duree ->
-                if (!duree.nuit && duree.secondes.last > 0) BoutonSecondaire(
-                    stringResource(R.string.cuisine_minuteur_demarrer, etape.texte.substring(duree.debut, duree.fin)),
-                    { onDemarrer(numero) })
-            }
-            if (preparation.contientAlcool) MentionSanitaire()
-            Spacer(Modifier.weight(1f))
-            if (minuteur != null) BlocMinuteur(preparation.nom, minuteur, onPause)
-            Spacer(Modifier.height(espaces.s))
-        }
         }
         Row(Modifier.fillMaxWidth().padding(top = espaces.l), horizontalArrangement = Arrangement.spacedBy(espaces.m)) {
-            BoutonSecondaire(stringResource(R.string.cuisine_precedent), onPrecedent, Modifier.weight(1f), actif = index > 0)
+            BoutonIcone(Picto.Retour, stringResource(R.string.cuisine_precedent), onPrecedent, actif = index > 0)
             BoutonPrincipal(stringResource(if (etape == null || index == preparation.etapes.lastIndex)
-                R.string.cuisine_terminer else R.string.cuisine_suivant), onSuivant, Modifier.weight(1f))
+                R.string.cuisine_terminer else R.string.cuisine_suivant), onSuivant, Modifier.weight(1f),
+                fleche = etape != null && index < preparation.etapes.lastIndex)
         }
     }
     if (ingredientsOuverts) AlertDialog(
@@ -174,26 +186,31 @@ fun CuisineEcran(
 }
 
 @Composable
-private fun BlocMinuteur(nom: String, etat: EtatMinuteur, onPause: () -> Unit) {
+private fun BlocMinuteur(nom: String, etat: EtatMinuteur, onPause: () -> Unit, onArreter: () -> Unit) {
     val couleurs = TableTheme.couleurs
-    Row(Modifier.fillMaxWidth().background(couleurs.texte, TableTheme.formes.carte)
-        .padding(TableTheme.espacements.l), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(TableTheme.espacements.m)) {
-        CircularProgressIndicator(progress = { 1f - etat.restantes.toFloat() / etat.total.coerceAtLeast(1) },
-            modifier = Modifier.size(48.dp), color = couleurs.accent, trackColor = couleurs.fond.copy(alpha = .2f))
-        Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.cuisine_minuteur_origine, nom, etat.etape + 1),
-                style = TableTheme.typo.secondaire, color = couleurs.fond)
-            Text(tempsMinuteur(etat.restantes), style = TableTheme.typo.chiffre, fontSize = 32.sp,
-                lineHeight = 38.sp, color = couleurs.fond)
-            if (etat.restantes == 0) Text(stringResource(R.string.cuisine_termine),
-                style = TableTheme.typo.action, color = couleurs.fond)
+    Column(Modifier.fillMaxWidth().background(couleurs.texte, TableTheme.formes.carte)
+        .padding(TableTheme.espacements.l)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TableTheme.espacements.m)) {
+            CircularProgressIndicator(progress = { 1f - etat.restantes.toFloat() / etat.total.coerceAtLeast(1) },
+                modifier = Modifier.size(48.dp), color = MaterialTheme.colorScheme.inversePrimary, trackColor = couleurs.fond.copy(alpha = .2f))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.cuisine_minuteur_origine, nom, etat.etape + 1),
+                    style = TableTheme.typo.secondaire, color = couleurs.fond)
+                Text(tempsMinuteur(etat.restantes), style = TableTheme.typo.chiffre, fontSize = 32.sp,
+                    lineHeight = 38.sp, color = couleurs.fond)
+                if (etat.restantes == 0) Text(stringResource(R.string.cuisine_termine),
+                    style = TableTheme.typo.action, color = couleurs.fond)
+            }
+            val description = stringResource(if (etat.enCours) R.string.cuisine_pause else R.string.cuisine_reprendre)
+            TextButton(onPause, enabled = etat.restantes > 0, modifier = Modifier.size(48.dp)
+                .background(couleurs.fond.copy(alpha = .15f), TableTheme.formes.puce)
+                .semantics { contentDescription = description }) {
+                Text(if (etat.enCours) "Ⅱ" else "▶", color = couleurs.fond)
+            }
         }
-        val description = stringResource(if (etat.enCours) R.string.cuisine_pause else R.string.cuisine_reprendre)
-        TextButton(onPause, enabled = etat.restantes > 0, modifier = Modifier.size(48.dp)
-            .background(couleurs.fond.copy(alpha = .15f), TableTheme.formes.puce)
-            .semantics { contentDescription = description }) {
-            Text(if (etat.enCours) "Ⅱ" else "▶", color = couleurs.fond)
+        TextButton(onArreter, modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.cuisine_arreter), color = couleurs.fond, style = TableTheme.typo.action)
         }
     }
 }
