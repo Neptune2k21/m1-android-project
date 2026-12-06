@@ -1,0 +1,174 @@
+package com.example.m1_android_project.explorer
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.m1_android_project.core.data.*
+import com.example.m1_android_project.core.model.*
+import com.example.m1_android_project.core.network.ResultatApi
+import com.example.m1_android_project.core.state.*
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
+
+data class PlatExplorer(val recette: Recette, val compatibilite: Compatibilite, val materiel: Set<Equipement>)
+data class EtatExplorer(
+    val texte: String = "",
+    val categorie: String? = null,
+    val pays: String? = null,
+    val regimes: Set<Regime> = emptySet(),
+    val materiel: Set<Equipement>? = null,
+    val categories: List<Categorie> = emptyList(),
+    val paysDisponibles: List<Pays> = emptyList(),
+    val erreurOptions: AppError? = null,
+    val resultats: UiState<List<PlatExplorer>> = UiState.Chargement,
+    val suite: Boolean = false,
+    val chargeSuite: Boolean = false,
+)
+
+@HiltViewModel
+class ExplorerViewModel @Inject constructor(
+    private val navigation: SavedStateHandle,
+    private val depot: ExplorerRepository,
+    profils: ProfilRepository,
+    private val regles: ReglesRegimes,
+) : ViewModel() {
+    private val _etat = MutableStateFlow(EtatExplorer(texte = navigation["recherche"] ?: ""))
+    val etat = _etat.asStateFlow()
+    private var profil = Profil()
+    private var initial = true
+    private var travail: Job? = null
+    private var candidats = emptyList<Apercu>()
+    private var position = 0
+    private var erreurRecherche: AppError? = null
+    private val fiches = mutableMapOf<String, Recette>()
+    private var affiches = emptyList<PlatExplorer>()
+
+    init {
+        viewModelScope.launch {
+            chargerOptions()
+            profils.profil.collect {
+                val changement = profil != it
+                profil = it
+                if (initial || changement) {
+                    _etat.update { e -> e.copy(regimes = it.regimes - Regime.DeTout, materiel = it.equipements.takeIf(Set<Equipement>::isNotEmpty)) }
+                    initial = false
+                    relancer()
+                }
+            }
+        }
+    }
+
+    private suspend fun chargerOptions() = coroutineScope {
+        val categories = async { depot.categories() }
+        val pays = async { depot.pays() }
+        val c = categories.await()
+        val p = pays.await()
+        _etat.update { it.copy(
+            categories = (c as? ResultatApi.Succes)?.valeur.orEmpty(),
+            paysDisponibles = (p as? ResultatApi.Succes)?.valeur.orEmpty(),
+            erreurOptions = (c as? ResultatApi.Echec)?.erreur ?: (p as? ResultatApi.Echec)?.erreur,
+        ) }
+    }
+
+    fun chercher(texte: String) {
+        if (texte == etat.value.texte) return
+        navigation["recherche"] = texte
+        _etat.update { it.copy(texte = texte) }
+        relancer(500)
+    }
+    fun categorie(nom: String?) { _etat.update { it.copy(categorie = nom) }; relancer() }
+    fun pays(nom: String?) { _etat.update { it.copy(pays = nom) }; relancer() }
+    fun regime(regime: Regime) {
+        _etat.update { it.copy(regimes = if (regime in it.regimes) it.regimes - regime else it.regimes + regime) }
+        refiltrer()
+    }
+    fun materiel(equipement: Equipement) {
+        _etat.update { it.copy(materiel = it.materiel.orEmpty().let { set -> if (equipement in set) set - equipement else set + equipement }.ifEmpty { null }) }
+        refiltrer()
+    }
+    fun reessayer() = relancer()
+    fun reessayerOptions() { viewModelScope.launch { chargerOptions() } }
+
+    private fun relancer(attente: Long = 0) {
+        travail?.cancel()
+        _etat.update { it.copy(resultats = UiState.Chargement, suite = false, chargeSuite = false) }
+        travail = viewModelScope.launch {
+            delay(attente)
+            val e = etat.value
+            when (val reponse = depot.rechercher(e.texte.trim(), e.categorie, e.pays)) {
+                is ResultatApi.Echec -> _etat.update { it.copy(resultats = UiState.Erreur(reponse.erreur)) }
+                is ResultatApi.Succes -> {
+                    reponse.valeur.fiches.forEach { fiches[it.id] = it }
+                    candidats = reponse.valeur.candidats
+                    erreurRecherche = reponse.valeur.erreur
+                    position = 0
+                    affiches = emptyList()
+                    lot()
+                }
+            }
+        }
+    }
+
+    private fun refiltrer() {
+        // Une saisie en attente doit garder sa recherche, pas reprendre d'anciens candidats.
+        if (etat.value.resultats == UiState.Chargement) { relancer(500); return }
+        travail?.cancel()
+        travail = viewModelScope.launch {
+            position = 0
+            affiches = emptyList()
+            _etat.update { it.copy(resultats = UiState.Chargement) }
+            lot()
+        }
+    }
+
+    fun voirPlus() {
+        if (!etat.value.suite || etat.value.chargeSuite) return
+        travail = viewModelScope.launch { lot() }
+    }
+
+    private suspend fun lot() {
+        _etat.update { it.copy(chargeSuite = true) }
+        val nouveaux = mutableListOf<PlatExplorer>()
+        var requetes = 0
+        var erreur = erreurRecherche
+        while (position < candidats.size && nouveaux.size < 20) {
+            currentCoroutineContext().ensureActive()
+            val prochain = candidats[position]
+            if (prochain.id in fiches) {
+                position++
+                accepter(fiches.getValue(prochain.id))?.let(nouveaux::add)
+                continue
+            }
+            if (requetes >= 20) break
+            val ids = candidats.drop(position).take(minOf(2, 20 - requetes, 20 - nouveaux.size))
+            val reponses = coroutineScope { ids.map { async { depot.fiche(it.id) } }.awaitAll() }
+            requetes += ids.size
+            position += ids.size
+            reponses.forEach { reponse ->
+                when (reponse) {
+                    is ResultatApi.Succes -> reponse.valeur?.let { fiches[it.id] = it; accepter(it)?.let(nouveaux::add) }
+                    is ResultatApi.Echec -> erreur = reponse.erreur
+                }
+            }
+        }
+        affiches = affiches + nouveaux
+        _etat.update { it.copy(
+            resultats = if (affiches.isEmpty() && erreur != null) UiState.Erreur(requireNotNull(erreur)) else UiState.Contenu(affiches, erreur),
+            suite = position < candidats.size,
+            chargeSuite = false,
+        ) }
+    }
+
+    private fun accepter(recette: Recette): PlatExplorer? {
+        val e = etat.value
+        if (e.categorie != null && recette.categorie != e.categorie) return null
+        if (e.pays != null && recette.origineCulinaire != e.pays &&
+            e.paysDisponibles.firstOrNull { it.origineCulinaire == e.pays }?.code?.let { it == recette.pays } != true) return null
+        if (regles.evaluer(recette, profil.copy(regimes = e.regimes)) is Compatibilite.Signalee) return null
+        val materiel = lireMateriel(recette.etapes)
+        if (e.materiel != null && !e.materiel.containsAll(materiel)) return null
+        return PlatExplorer(recette, regles.evaluer(recette, profil), materiel)
+    }
+}
