@@ -6,7 +6,7 @@ import java.util.Locale
 data class Pays(
     val code: String?,
     val nom: String,
-    /** Valeur attendue par le filtre : Italian */
+    /** Valeur strArea de la fiche (ex. French) ; le filtre API attend le pays (France). */
     val origineCulinaire: String,
 )
 
