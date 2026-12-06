@@ -65,11 +65,49 @@ class ExplorerViewModelTest {
         assertEquals(20, vm.resultats().size)
     }
 
+    @Test fun filtreLeMaterielConnuEtConserveLeMaterielInconnu() = runTest {
+        profils.terminerPremierLancement(Profil(equipements = setOf(Equipement.Plaques)))
+        source.etapes = listOf("Bake in the oven.")
+        val vm = vm()
+        advanceUntilIdle()
+        assertTrue(vm.resultats().isEmpty())
+        assertEquals(20, source.lookups)
+        assertTrue(vm.etat.value.suite)
+        vm.materiel(Equipement.Plaques)
+        advanceUntilIdle()
+        assertEquals(20, vm.resultats().size)
+    }
+
+    @Test fun changerUnFiltreApresUnEchecNeRessuscitePasLaRecherchePrecedente() = runTest {
+        val vm = vm()
+        advanceUntilIdle()
+        source.horsLigne = true
+        vm.chercher("nouvelle")
+        advanceUntilIdle()
+        vm.regime(Regime.SansGluten)
+        advanceUntilIdle()
+        assertEquals(UiState.Erreur(AppError.HorsLigne), vm.etat.value.resultats)
+    }
+
+    @Test fun lesFiltresDuneRechercheNeRelancentPasLesTroisSources() = runTest {
+        val vm = vm()
+        advanceUntilIdle()
+        vm.chercher("pasta")
+        advanceUntilIdle()
+        vm.categorie("Vegetarian")
+        advanceUntilIdle()
+        vm.pays("Italian")
+        advanceUntilIdle()
+        assertEquals(listOf("", "pasta"), source.recherches)
+        assertTrue(vm.resultats().isEmpty())
+    }
+
     private fun ExplorerViewModel.resultats() = (etat.value.resultats as UiState.Contenu).donnees
 
     private class FauxExplorer : ExplorerRepository {
         var horsLigne = false
         var lookups = 0
+        var etapes = emptyList<String>()
         val recherches = mutableListOf<String>()
         override suspend fun categories() = ResultatApi.Succes(listOf(Categorie("Vegetarian")))
         override suspend fun pays() = ResultatApi.Succes(emptyList<Pays>())
@@ -82,7 +120,7 @@ class ExplorerViewModelTest {
             lookups++
             return ResultatApi.Succes(Recette(id, "Plat $id",
                 if (id == "mealdb:1") listOf(Ingredient("flour", lireQuantite("100 g"))) else emptyList(),
-                emptyList(), categorie = "Vegetarian"))
+                etapes, categorie = "Vegetarian"))
         }
     }
 }

@@ -78,8 +78,11 @@ class ExplorerViewModel @Inject constructor(
         _etat.update { it.copy(texte = texte) }
         relancer(500)
     }
-    fun categorie(nom: String?) { _etat.update { it.copy(categorie = nom) }; relancer() }
-    fun pays(nom: String?) { _etat.update { it.copy(pays = nom) }; relancer() }
+    fun categorie(nom: String?) { _etat.update { it.copy(categorie = nom) }; changerSourceOuFiltre() }
+    fun pays(nom: String?) { _etat.update { it.copy(pays = nom) }; changerSourceOuFiltre() }
+    private fun changerSourceOuFiltre() {
+        if (etat.value.texte.isBlank()) relancer() else refiltrer()
+    }
     fun regime(regime: Regime) {
         _etat.update { it.copy(regimes = if (regime in it.regimes) it.regimes - regime else it.regimes + regime) }
         refiltrer()
@@ -113,7 +116,7 @@ class ExplorerViewModel @Inject constructor(
 
     private fun refiltrer() {
         // Une saisie en attente doit garder sa recherche, pas reprendre d'anciens candidats.
-        if (etat.value.resultats == UiState.Chargement) { relancer(500); return }
+        if (etat.value.resultats == UiState.Chargement || etat.value.resultats is UiState.Erreur) { relancer(500); return }
         travail?.cancel()
         travail = viewModelScope.launch {
             position = 0
@@ -169,6 +172,6 @@ class ExplorerViewModel @Inject constructor(
         if (regles.evaluer(recette, profil.copy(regimes = e.regimes)) is Compatibilite.Signalee) return null
         val materiel = lireMateriel(recette.etapes)
         if (e.materiel != null && !e.materiel.containsAll(materiel)) return null
-        return PlatExplorer(recette, regles.evaluer(recette, profil), materiel)
+        return PlatExplorer(recette, regles.evaluer(recette, profil.copy(regimes = profil.regimes + e.regimes)), materiel)
     }
 }
