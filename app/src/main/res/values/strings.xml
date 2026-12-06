@@ -283,4 +283,49 @@
     <string name="explorer_pays_vide">Aucun pays correspondant.</string>
     <string name="explorer_regimes_aide">Choisissez les régimes à respecter.</string>
     <string name="explorer_materiel_aide">Choisissez les appareils dont vous disposez.</string>
+    <string name="courses_titre">La liste de courses</string>
+    <string name="courses_titre_accent">courses</string>
+    <plurals name="courses_a_prendre">
+        <item quantity="one">%d article à prendre</item>
+        <item quantity="many">%d d\'articles à prendre</item>
+        <item quantity="other">%d articles à prendre</item>
+    </plurals>
+    <string name="courses_tout_pris">Tout est dans le panier</string>
+    <string name="courses_retirer_coches">Retirer les articles cochés</string>
+    <plurals name="courses_retires">
+        <item quantity="one">%d article retiré</item>
+        <item quantity="many">%d d\'articles retirés</item>
+        <item quantity="other">%d articles retirés</item>
+    </plurals>
+    <string name="courses_retires_message">Ils sont sortis de la liste.</string>
+    <string name="courses_annuler">Annuler</string>
+    <string name="courses_tout">Tout</string>
+    <string name="courses_pour">Pour %1$s</string>
+    <plurals name="courses_plats">
+        <item quantity="one">%d plat</item>
+        <item quantity="many">%d de plats</item>
+        <item quantity="other">%d plats</item>
+    </plurals>
+    <string name="courses_voir_recette">Voir la recette</string>
+    <string name="courses_retirer_plat">Retirer ce plat</string>
+    <string name="courses_plat_retire">Plat retiré : %1$s</string>
+    <string name="courses_plat_retire_message">Ses ingrédients sont sortis de la liste.</string>
+    <string name="courses_vide_rubrique">Liste de courses</string>
+    <string name="courses_vide_titre">Rien à acheter pour l\'instant</string>
+    <string name="courses_vide_texte">Depuis une recette, « Ajouter à la liste » y range le plat et ce qu\'il faut acheter pour le nombre de personnes choisi.</string>
+    <string name="courses_vide_action">Voir la carte du jour</string>
+    <plurals name="courses_avancement">
+        <item quantity="one">%1$d pris sur %2$d article</item>
+        <item quantity="many">%1$d pris sur %2$d d\'articles</item>
+        <item quantity="other">%1$d pris sur %2$d articles</item>
+    </plurals>
+    <string name="rayon_fruits_legumes">Fruits et légumes</string>
+    <string name="rayon_boucherie">Boucherie</string>
+    <string name="rayon_poissonnerie">Poissonnerie</string>
+    <string name="rayon_cremerie">Crèmerie</string>
+    <string name="rayon_boulangerie">Boulangerie</string>
+    <string name="rayon_epicerie">Épicerie</string>
+    <string name="rayon_surgeles">Surgelés</string>
+    <string name="rayon_boissons">Boissons</string>
+    <string name="rayon_autres">Autres</string>
 </resources>

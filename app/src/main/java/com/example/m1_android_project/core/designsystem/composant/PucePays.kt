@@ -35,11 +35,20 @@ fun PucePays(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     selectionne: Boolean = false,
+) = Puce(nom, onClick, modifier, selectionne) { Drapeau(drapeau) }
+
+/** Choix à toucher ou filtre : sélectionnée, la puce passe en encre pleine */
+@Composable
+fun Puce(
+    texte: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    selectionne: Boolean = false,
+    debut: (@Composable () -> Unit)? = null,
 ) {
     val couleurs = TableTheme.couleurs
     val espacements = TableTheme.espacements
     val forme = TableTheme.formes.puce
-    // Sélectionnée, la puce passe en encre pleine
     val fond by animateColorAsState(if (selectionne) couleurs.texte else couleurs.fond, label = "fond")
     val encre by animateColorAsState(if (selectionne) couleurs.fond else couleurs.texte, label = "encre")
 
@@ -50,12 +59,12 @@ fun PucePays(
             .background(fond)
             .border(espacements.filet, couleurs.filet, forme)
             .selectable(selected = selectionne, role = Role.Button, onClick = onClick)
-            .padding(start = espacements.s, end = espacements.m),
+            .padding(start = if (debut != null) espacements.s else espacements.m, end = espacements.m),
         horizontalArrangement = Arrangement.spacedBy(espacements.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Drapeau(drapeau)
-        Text(nom, color = encre, style = TableTheme.typo.libelle)
+        debut?.invoke()
+        Text(texte, color = encre, style = TableTheme.typo.libelle)
     }
 }
 

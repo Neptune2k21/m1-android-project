@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.example.m1_android_project.core.database.TableDatabase
 import com.example.m1_android_project.core.database.dao.BoissonDao
 import com.example.m1_android_project.core.database.dao.CarteDuJourDao
+import com.example.m1_android_project.core.database.dao.CoursesDao
 import com.example.m1_android_project.core.database.dao.RecetteDao
 import dagger.Module
 import dagger.Provides
@@ -30,6 +31,9 @@ object DatabaseModule {
 
     @Provides
     fun provideCarteDuJourDao(database: TableDatabase): CarteDuJourDao = database.carteDuJourDao()
+
+    @Provides
+    fun provideCoursesDao(database: TableDatabase): CoursesDao = database.coursesDao()
 
     private const val DATABASE_NAME = "table.db"
 }
