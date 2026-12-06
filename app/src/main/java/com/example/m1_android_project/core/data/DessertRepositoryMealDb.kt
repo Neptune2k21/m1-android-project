@@ -5,14 +5,11 @@ import com.example.m1_android_project.core.database.mapper.toDomainOuNull
 import com.example.m1_android_project.core.database.mapper.toEntity
 import com.example.m1_android_project.core.di.IoDispatcher
 import com.example.m1_android_project.core.model.Apercu
-import com.example.m1_android_project.core.model.Compatibilite
 import com.example.m1_android_project.core.model.Profil
 import com.example.m1_android_project.core.model.Recette
 import com.example.m1_android_project.core.model.ReglesRegimes
-import com.example.m1_android_project.core.model.contientAlcool
-import com.example.m1_android_project.core.model.evaluer
 import com.example.m1_android_project.core.model.noteFixe
-import com.example.m1_android_project.core.model.peutVoirAlcool
+import com.example.m1_android_project.core.model.peutProposer
 import com.example.m1_android_project.core.model.regionDe
 import com.example.m1_android_project.core.network.ResultatApi
 import com.example.m1_android_project.core.network.mealdb.MealDbDataSource
@@ -58,16 +55,12 @@ class DessertRepositoryMealDb @Inject constructor(
             // Coupé en route : on finit avec le cache
             erreur = erreur ?: fiches.firstNotNullOfOrNull { (it as? ResultatApi.Echec)?.erreur }
             val choisi = fiches.firstNotNullOfOrNull { fiche ->
-                if (fiche is ResultatApi.Succes) fiche.valeur?.takeIf { convient(it, profil) } else null
+                if (fiche is ResultatApi.Succes) fiche.valeur?.takeIf { regles.peutProposer(it, profil) } else null
             }
             if (choisi != null) return@withContext ResultatApi.Succes(choisi)
         }
         erreur?.let { ResultatApi.Echec(it) } ?: ResultatApi.Succes(null)
     }
-
-    private fun convient(dessert: Recette, profil: Profil): Boolean =
-        regles.evaluer(dessert, profil) !is Compatibilite.Signalee &&
-            (profil.peutVoirAlcool() || !regles.contientAlcool(dessert))
 
     /** Palier des recettes du pays et de sa région, d'après les filtres */
     private suspend fun voisins(pays: String?): Map<String, Int> {
