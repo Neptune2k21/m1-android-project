@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.m1_android_project.core.data.AccordsRepository
 import com.example.m1_android_project.core.data.BoissonRepository
+import com.example.m1_android_project.core.data.CarteDuJourRepository
 import com.example.m1_android_project.core.data.DessertRepository
 import com.example.m1_android_project.core.data.ProfilRepository
 import com.example.m1_android_project.core.data.RecetteRepository
@@ -23,6 +24,7 @@ import com.example.m1_android_project.core.network.enPlace
 import com.example.m1_android_project.core.state.AppError
 import com.example.m1_android_project.core.state.Place
 import com.example.m1_android_project.core.state.UiState
+import com.example.m1_android_project.core.state.map
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -39,6 +41,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
@@ -51,6 +54,7 @@ class AccordsViewModel @Inject constructor(
     navigation: SavedStateHandle,
     recettes: RecetteRepository,
     profils: ProfilRepository,
+    cartes: CarteDuJourRepository,
     private val accords: AccordsRepository,
     private val vins: VinRepository,
     private val boissons: BoissonRepository,
@@ -58,15 +62,16 @@ class AccordsViewModel @Inject constructor(
     private val regles: ReglesRegimes,
 ) : ViewModel() {
 
-    /** Argument de Routes.Table ; l'onglet seul montre le plat du jour */
-    val id: String = navigation["id"] ?: PLAT_DU_JOUR_PROVISOIRE
+    /** Argument de Routes.Table ; l'onglet seul montre le plat de la carte du jour */
+    private val id: String? = navigation["id"]
 
     private val essais = MutableStateFlow(0)
     private val choixAlcool = MutableStateFlow(true)
     private val profil = profils.profil.distinctUntilChanged()
 
-    private val plat = essais.flatMapLatest { recettes.observerRecette(id) }
-        .shareIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), replay = 1)
+    private val plat: Flow<UiState<Recette>> = essais.flatMapLatest {
+        id?.let(recettes::observerRecette) ?: profil.mapLatest { cartes.carteDuJour(it).map { carte -> carte.plat } }
+    }.shareIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), replay = 1)
 
     // Un rafraîchissement de la fiche ne relance pas les accords
     private val recette = plat.map { (it as? UiState.Contenu)?.donnees }.filterNotNull().distinctUntilChanged()
@@ -173,8 +178,6 @@ class AccordsViewModel @Inject constructor(
     }
 
     private companion object {
-        // Remplacé par la carte du jour (#47)
-        const val PLAT_DU_JOUR_PROVISOIRE = "mealdb:52777"
         val INDISPONIBLE = Place.Indisponible(AppError.Serveur)
     }
 }
