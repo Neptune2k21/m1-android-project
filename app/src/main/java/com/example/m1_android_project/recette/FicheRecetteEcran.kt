@@ -60,6 +60,7 @@ import com.example.m1_android_project.core.ui.texteQuantite
 fun FicheRecetteRoute(
     onRetour: () -> Unit,
     onDresserTable: (String) -> Unit = {},
+    onCuisiner: (String, Int) -> Unit = { _, _ -> },
     viewModel: FicheRecetteViewModel = hiltViewModel(),
 ) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
@@ -72,6 +73,7 @@ fun FicheRecetteRoute(
         onPortionsChange = viewModel::changerPortions,
         onCocheChange = viewModel::cocherIngredient,
         onDresserTable = { onDresserTable(viewModel.id) },
+        onCuisiner = { portions -> onCuisiner(viewModel.id, portions) },
     )
 }
 
@@ -86,12 +88,13 @@ fun FicheRecetteEcran(
     onCocheChange: (index: Int, coche: Boolean) -> Unit,
     modifier: Modifier = Modifier,
     onDresserTable: () -> Unit = {},
+    onCuisiner: (Int) -> Unit = {},
 ) {
     val recette = (etat as? UiState.Contenu)?.donnees?.recette
     com.example.m1_android_project.core.ui.CadreFiche(
         id, etat, recette?.photoUrl, recette?.nom, onRetour, onReessayer, modifier,
     ) { fiche, erreur ->
-        Feuille(fiche, erreur, onReessayer, onPortionsChange, onCocheChange, onDresserTable)
+        Feuille(fiche, erreur, onReessayer, onPortionsChange, onCocheChange, onDresserTable, onCuisiner)
     }
 }
 
@@ -103,6 +106,7 @@ private fun Feuille(
     onPortionsChange: (Int) -> Unit,
     onCocheChange: (index: Int, coche: Boolean) -> Unit,
     onDresserTable: () -> Unit,
+    onCuisiner: (Int) -> Unit,
 ) {
     val espacements = TableTheme.espacements
     val marge = Modifier.padding(horizontal = espacements.marge)
@@ -154,6 +158,10 @@ private fun Feuille(
         Section(
             titre = stringResource(R.string.fiche_preparation),
             modifier = marge.padding(top = espacements.xxl, bottom = espacements.s),
+        )
+        com.example.m1_android_project.core.designsystem.composant.BoutonSecondaire(
+            stringResource(R.string.cuisine_cuisiner), { onCuisiner(fiche.portions) },
+            marge.fillMaxWidth().padding(bottom = espacements.l), actif = fiche.recette.etapes.isNotEmpty(),
         )
         Column(marge, verticalArrangement = Arrangement.spacedBy(espacements.l)) {
             fiche.recette.etapes.forEachIndexed { index, etape -> Etape(index + 1, etape) }

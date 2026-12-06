@@ -1,0 +1,40 @@
+package com.example.m1_android_project.cuisine
+
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import com.example.m1_android_project.core.designsystem.theme.TableTheme
+import com.example.m1_android_project.core.model.*
+import org.junit.Rule
+import org.junit.Test
+
+class CuisineEcranTest {
+    @get:Rule val compose = createComposeRule()
+    private val preparation = Preparation("Soupe", listOf(Ingredient("Water", lireQuantite("200 ml"))),
+        listOf(EtapePreparation("Boil for 10 seconds."), EtapePreparation("Serve.")))
+
+    @Test fun etapeUniqueListeSepareeEtMinuteurOrigineEnClair() {
+        afficher(false)
+        compose.onNodeWithText("Étape 2 sur 2").assertIsDisplayed()
+        compose.onNodeWithText("Serve.").assertIsDisplayed()
+        compose.onNodeWithText("Boil for 10 seconds.").assertDoesNotExist()
+        compose.onNodeWithText("Soupe · étape 1").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("00:07").assertIsDisplayed()
+        compose.onNodeWithText("Ingrédients").performScrollTo().performClick()
+        compose.onNodeWithText("Water").assertIsDisplayed()
+    }
+
+    @Test fun minuteurEtNavigationEnSombre() {
+        afficher(true)
+        compose.onNodeWithText("Terminer").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Mettre en pause").performScrollTo().assertIsDisplayed()
+    }
+
+    private fun afficher(sombre: Boolean) {
+        compose.setContent {
+            TableTheme(sombre = sombre) {
+                CuisineEcran(preparation, 1, EtatMinuteur(0, 10, 7, true),
+                    onPrecedent = {}, onSuivant = {}, onFermer = {}, onDemarrer = {}, onPause = {})
+            }
+        }
+    }
+}

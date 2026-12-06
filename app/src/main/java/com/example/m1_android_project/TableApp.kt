@@ -132,6 +132,7 @@ fun TableApp(
                         FicheRecetteRoute(
                             onRetour = { navController.popBackStack() },
                             onDresserTable = { navController.navigate(Routes.Table(it)) },
+                            onCuisiner = { id, portions -> navController.navigate(Routes.Cuisine(id, portions)) },
                         )
                     }
                     ecran<Routes.Table>(
@@ -153,12 +154,16 @@ fun TableApp(
                             onRetour = { navController.popBackStack() },
                         )
                     }
+                    ecran<Routes.Cuisine> {
+                        com.example.m1_android_project.cuisine.CuisineRoute(onRetour = { navController.popBackStack() })
+                    }
                     ecran<Routes.Cocktail>(
                         entree = { fadeIn(tween(260, delayMillis = 120)) },
                         sortieRetour = { fadeOut(tween(260)) + scaleOut(targetScale = .9f) },
                     ) {
                         com.example.m1_android_project.cocktail.FicheCocktailRoute(
                             onRetour = { navController.popBackStack() },
+                            onPreparer = { id, verres -> navController.navigate(Routes.Cuisine(id, verres)) },
                         )
                     }
                 }
