@@ -22,12 +22,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.example.m1_android_project.accords.AccordsRoute
 import com.example.m1_android_project.carte.CarteEcran
 import com.example.m1_android_project.core.designsystem.composant.BarreNavigation
@@ -127,7 +129,21 @@ fun TableApp(
                         // Suivie au doigt pendant le retour prédictif
                         sortieRetour = { fadeOut(tween(260)) + scaleOut(targetScale = .9f) },
                     ) {
-                        FicheRecetteRoute(onRetour = { navController.popBackStack() })
+                        FicheRecetteRoute(
+                            onRetour = { navController.popBackStack() },
+                            onDresserTable = { navController.navigate(Routes.Table(it)) },
+                        )
+                    }
+                    ecran<Routes.Table>(
+                        entree = { fadeIn(tween(260, delayMillis = 120)) },
+                        sortieRetour = { fadeOut(tween(260)) + scaleOut(targetScale = .9f) },
+                    ) {
+                        AccordsRoute(
+                            onOuvrirFiche = { navController.ouvrirFiche(it) },
+                            onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
+                            onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
+                            onRetour = { navController.popBackStack() },
+                        )
                     }
                     ecran<Routes.Vin>(
                         entree = { fadeIn(tween(260, delayMillis = 120)) },
@@ -148,6 +164,16 @@ fun TableApp(
                 }
             }
         }
+    }
+}
+
+// Le plat de la table est souvent la fiche d'où l'on vient : on y retourne
+private fun NavHostController.ouvrirFiche(id: String) {
+    val precedente = previousBackStackEntry
+    if (precedente?.destination?.hasRoute<Routes.Fiche>() == true && precedente.toRoute<Routes.Fiche>().id == id) {
+        popBackStack()
+    } else {
+        navigate(Routes.Fiche(id))
     }
 }
 
