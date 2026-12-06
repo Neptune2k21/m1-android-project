@@ -3,8 +3,6 @@ package com.example.m1_android_project.explorer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -80,17 +78,21 @@ fun ExplorerEcran(
                 placeholder = { Text(stringResource(R.string.explorer_recherche)) },
                 singleLine = true, shape = TableTheme.formes.bouton,
             )
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(espaces.s), contentPadding = PaddingValues(vertical = espaces.s)) {
-                item {
-                    FilterChip(false, { filtres = true }, label = { Text(stringResource(R.string.explorer_filtres,
-                        etat.regimes.size + (etat.materiel?.size ?: 0) + listOfNotNull(etat.categorie, etat.pays).size)) })
-                }
-                etat.categorie?.let { item { PuceActive(it) { onCategorie(null) } } }
+            FlowRow(
+                Modifier.fillMaxWidth().padding(vertical = espaces.s),
+                horizontalArrangement = Arrangement.spacedBy(espaces.s),
+                verticalArrangement = Arrangement.spacedBy(espaces.s),
+            ) {
+                FilterChip(false, { filtres = true }, label = { Text(stringResource(R.string.explorer_filtres,
+                    etat.regimes.size + (etat.materiel?.size ?: 0) + listOfNotNull(etat.categorie, etat.pays).size)) })
+                etat.categorie?.let { PuceActive(it) { onCategorie(null) } }
                 etat.pays?.let { origine ->
-                    item { PuceActive(etat.paysDisponibles.firstOrNull { it.origineCulinaire == origine }?.let { it.code?.let(::nomPays) ?: it.nom } ?: origine) { onPays(null) } }
+                    PuceActive(etat.paysDisponibles.firstOrNull { it.origineCulinaire == origine }?.let {
+                        it.code?.let(::nomPays) ?: it.nom
+                    } ?: origine) { onPays(null) }
                 }
-                items(etat.regimes.toList()) { regime -> PuceActive(stringResource(regime.libelle())) { onRegime(regime) } }
-                items(etat.materiel.orEmpty().toList()) { appareil -> PuceActive(stringResource(appareil.libelle())) { onMateriel(appareil) } }
+                etat.regimes.forEach { regime -> PuceActive(stringResource(regime.libelle())) { onRegime(regime) } }
+                etat.materiel.orEmpty().forEach { appareil -> PuceActive(stringResource(appareil.libelle())) { onMateriel(appareil) } }
             }
             val contenu = etat.resultats as? UiState.Contenu
             if (contenu?.erreur != null) {
@@ -108,7 +110,8 @@ fun ExplorerEcran(
                     contentPadding = PaddingValues(bottom = espaces.xl),
                 ) {
                     if (plats.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
-                        Text(stringResource(R.string.explorer_vide), style = TableTheme.typo.corps, color = TableTheme.couleurs.texte)
+                        Text(stringResource(if (etat.suite) R.string.explorer_vide else R.string.explorer_vide_final),
+                            style = TableTheme.typo.corps, color = TableTheme.couleurs.texte)
                     }
                     itemsIndexed(plats, key = { _, plat -> plat.recette.id }, span = { index, _ ->
                         GridItemSpan(if (index == 0) maxLineSpan else 1)

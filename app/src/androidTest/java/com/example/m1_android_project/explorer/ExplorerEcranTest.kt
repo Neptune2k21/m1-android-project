@@ -1,5 +1,9 @@
 package com.example.m1_android_project.explorer
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
@@ -66,6 +70,22 @@ class ExplorerEcranTest {
         compose.onNodeWithText("Régime").performScrollTo().performClick()
         compose.onNodeWithText("Sans gluten").assertExists()
         compose.onNodeWithText("Sans arachides").assertDoesNotExist()
+    }
+
+    @Test fun lesFiltresActifsRestentVisiblesEtLeVideNePrometPasVoirPlus() {
+        compose.setContent {
+            TableTheme {
+                Box(Modifier.width(390.dp)) {
+                    ExplorerEcran(EtatExplorer(
+                        materiel = setOf(Equipement.Plaques, Equipement.Four, Equipement.MicroOndes, Equipement.Mixeur),
+                        resultats = UiState.Contenu(emptyList())),
+                        {}, {}, {}, {}, {}, {}, {}, {}, {})
+                }
+            }
+        }
+        compose.onNodeWithText("Mixeur").assertIsDisplayed()
+        compose.onNodeWithText("Aucun plat trouvé. Essayez un autre terme ou retirez un filtre.").assertIsDisplayed()
+        compose.onNodeWithText("Voir plus").assertDoesNotExist()
     }
 
     private fun afficher(etat: EtatExplorer, sombre: Boolean, reessayer: () -> Unit = {}) {

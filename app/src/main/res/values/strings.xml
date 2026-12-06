@@ -267,6 +267,7 @@
     <string name="explorer_regime">Régime</string>
     <string name="explorer_materiel">Matériel disponible</string>
     <string name="explorer_vide">Aucun plat trouvé dans ce lot. Modifiez les filtres ou poursuivez avec Voir plus.</string>
+    <string name="explorer_vide_final">Aucun plat trouvé. Essayez un autre terme ou retirez un filtre.</string>
     <string name="explorer_plus">Voir plus</string>
     <string name="explorer_partiel">Recherche incomplète</string>
     <string name="explorer_partiel_message">Certains résultats ne sont pas disponibles. Vous pouvez réessayer.</string>
