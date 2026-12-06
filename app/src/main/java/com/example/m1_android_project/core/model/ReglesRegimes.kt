@@ -72,6 +72,14 @@ fun ReglesRegimes.evaluer(ingredients: List<Ingredient>, categorie: String?, pro
 
 fun ReglesRegimes.contientAlcool(recette: Recette): Boolean = recette.ingredients.any { alcool.reconnait(motsDe(it.nom)) }
 
+/** Un plat ou un dessert proposé : adaptable oui, signalé non, et sans alcool si le profil ne peut pas le voir */
+fun ReglesRegimes.peutProposer(recette: Recette, profil: Profil): Boolean =
+    evaluer(recette, profil) !is Compatibilite.Signalee && (profil.peutVoirAlcool() || !contientAlcool(recette))
+
+/** Une boisson se juge sur ses ingrédients ; une sans alcool mal rangée ne passe pas quand l'alcool est exclu */
+fun ReglesRegimes.peutServir(boisson: Cocktail, profil: Profil, alcoolPermis: Boolean): Boolean =
+    (alcoolPermis || !boisson.contientAlcool) && evaluer(boisson.ingredients, categorie = null, profil) !is Compatibilite.Signalee
+
 /** Le régime et tout ce qu'il inclut, De tout n'a pas de règle */
 internal fun ReglesRegimes.deplier(regime: Regime, vus: MutableSet<Regime> = linkedSetOf()): Set<Regime> {
     if (regime in regimes && vus.add(regime)) regimes.getValue(regime).inclut.forEach { deplier(it, vus) }
