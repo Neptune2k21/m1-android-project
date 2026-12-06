@@ -32,12 +32,25 @@ class ExplorerRepositoryTest {
         coEvery { source.parIngredient(any()) } returns ResultatApi.Succes(emptyList())
         coEvery { source.parPays(any()) } returns ResultatApi.Succes(emptyList())
         depot.rechercher("  ital ", null, null)
-        coVerify(exactly = 1) { source.parPays("Italian") }
+        coVerify(exactly = 1) { source.parPays("Italy") }
         depot.rechercher("fran", null, null)
-        coVerify(exactly = 1) { source.parPays("French") }
+        coVerify(exactly = 1) { source.parPays("France") }
         val sansOptions = ExplorerRepositoryMealDb(source)
         sansOptions.rechercher("Italie", null, null)
-        coVerify(exactly = 1) { source.parPays("Italy") }
+        coVerify(exactly = 2) { source.parPays("Italy") }
+    }
+
+    @Test fun envoieLeNomDuPaysPourLaRechercheEtLeFiltre() = runTest {
+        coEvery { source.pays() } returns ResultatApi.Succes(listOf(Pays("FR", "France", "French")))
+        depot.pays()
+        coEvery { source.chercher("France") } returns ResultatApi.Succes(emptyList())
+        coEvery { source.parIngredient("France") } returns ResultatApi.Succes(emptyList())
+        coEvery { source.parPays("France") } returns ResultatApi.Succes(listOf(Apercu("mealdb:1", "Tarte")))
+        val recherche = (depot.rechercher("France", null, null) as ResultatApi.Succes).valeur
+        assertEquals(listOf("mealdb:1"), recherche.candidats.map { it.id })
+        val filtre = (depot.rechercher("", null, "French") as ResultatApi.Succes).valeur
+        assertEquals(listOf("mealdb:1"), filtre.candidats.map { it.id })
+        coVerify(exactly = 2) { source.parPays("France") }
     }
 
     @Test fun distingueHorsLigneEtAucunResultat() = runTest {
@@ -52,9 +65,9 @@ class ExplorerRepositoryTest {
         depot.pays()
         coEvery { source.chercher("Italie") } returns ResultatApi.Succes(emptyList())
         coEvery { source.parIngredient("Italie") } returns ResultatApi.Succes(emptyList())
-        coEvery { source.parPays("Italian") } returns ResultatApi.Succes(emptyList())
+        coEvery { source.parPays("Italy") } returns ResultatApi.Succes(emptyList())
         depot.rechercher("Italie", null, null)
-        coVerify(exactly = 1) { source.parPays("Italian") }
+        coVerify(exactly = 1) { source.parPays("Italy") }
         coEvery { source.parCategorie("Vegetarian") } returns ResultatApi.Succes(emptyList())
         depot.rechercher("", null, null)
         coVerify(exactly = 0) { source.chercher("") }

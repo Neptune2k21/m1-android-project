@@ -21,7 +21,7 @@ class ExplorerRepositoryMealDb @Inject constructor(private val source: MealDbDat
 
     override suspend fun rechercher(texte: String, categorie: String?, pays: String?): ResultatApi<RecherchePlats> {
         if (texte.isBlank()) {
-            val resultat = if (pays != null) source.parPays(pays) else source.parCategorie(categorie ?: "Vegetarian")
+            val resultat = if (pays != null) source.parPays(paysPourFiltre(pays)) else source.parCategorie(categorie ?: "Vegetarian")
             return when (resultat) {
                 is ResultatApi.Echec -> resultat
                 is ResultatApi.Succes -> ResultatApi.Succes(RecherchePlats(resultat.valeur.distinctBy { it.id }))
@@ -49,10 +49,10 @@ class ExplorerRepositoryMealDb @Inject constructor(private val source: MealDbDat
     private fun origineRecherchee(texte: String): String {
         val saisie = normaliser(texte)
         fun Pays.noms() = listOfNotNull(nom, origineCulinaire, code?.let(::nomPays), code?.let(CodesPays::nom)).map(::normaliser)
-        paysConnus.firstOrNull { saisie in it.noms() }?.let { return it.origineCulinaire }
+        paysConnus.firstOrNull { saisie in it.noms() }?.let { return it.nomPourFiltre() }
         if (saisie.length >= 3) {
             paysConnus.filter { pays -> pays.noms().any { it.startsWith(saisie) } }
-                .singleOrNull()?.let { return it.origineCulinaire }
+                .singleOrNull()?.let { return it.nomPourFiltre() }
         }
         // La recherche reste utilisable même si la liste des pays n'a pas encore répondu.
         val code = Locale.getISOCountries().firstOrNull {
@@ -60,6 +60,11 @@ class ExplorerRepositoryMealDb @Inject constructor(private val source: MealDbDat
         }
         return code?.let(CodesPays::nom) ?: texte.trim()
     }
+
+    private fun paysPourFiltre(origine: String): String =
+        paysConnus.firstOrNull { it.origineCulinaire == origine }?.nomPourFiltre() ?: origine
+
+    private fun Pays.nomPourFiltre(): String = code?.let(CodesPays::nom) ?: nom
 
     private fun normaliser(texte: String) = Normalizer.normalize(texte.trim().lowercase(Locale.ROOT), Normalizer.Form.NFD)
         .replace(Regex("\\p{Mn}+"), "")
