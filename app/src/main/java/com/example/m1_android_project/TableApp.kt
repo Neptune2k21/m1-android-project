@@ -21,6 +21,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraphBuilder
@@ -47,7 +49,8 @@ import com.example.m1_android_project.core.navigation.Onglet
 import com.example.m1_android_project.core.navigation.Routes
 import com.example.m1_android_project.core.navigation.allerA
 import com.example.m1_android_project.core.navigation.onglet
-import com.example.m1_android_project.courses.CoursesEcran
+import com.example.m1_android_project.courses.CompteurCoursesViewModel
+import com.example.m1_android_project.courses.CoursesRoute
 import com.example.m1_android_project.explorer.ExplorerEcran
 import com.example.m1_android_project.favoris.FavorisEcran
 import com.example.m1_android_project.premierlancement.premierLancement
@@ -61,13 +64,17 @@ fun TableApp(
     premierLancement: Boolean = false,
     splashTermine: () -> Boolean = { true },
     navController: NavHostController = rememberNavController(),
+    compteurCourses: CompteurCoursesViewModel = hiltViewModel(),
 ) {
     val entree by navController.currentBackStackEntryAsState()
     val onglet = entree?.destination.onglet()
     // La barre garde son onglet pendant qu'elle descend
     val dernierOnglet = remember { mutableStateOf(Onglet.Carte) }
     if (onglet != null) dernierOnglet.value = onglet
-    val elements = Onglet.entries.map { ElementBarre(stringResource(it.libelle), it.icone()) }
+    val aAcheter by compteurCourses.aAcheter.collectAsStateWithLifecycle()
+    val elements = Onglet.entries.map { cible ->
+        ElementBarre(stringResource(cible.libelle), cible.icone(), badge = if (cible == Onglet.Courses) aAcheter else null)
+    }
     val retouches = remember { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
 
     Scaffold(
@@ -118,7 +125,12 @@ fun TableApp(
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
                         )
                     }
-                    ecran<Routes.Courses> { CoursesEcran() }
+                    ecran<Routes.Courses> {
+                        CoursesRoute(
+                            onOuvrirCarte = { navController.allerA(Onglet.Carte) },
+                            onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
+                        )
+                    }
                     ecran<Routes.Favoris> { FavorisEcran() }
                     premierLancement(
                         splashTermine = splashTermine,
