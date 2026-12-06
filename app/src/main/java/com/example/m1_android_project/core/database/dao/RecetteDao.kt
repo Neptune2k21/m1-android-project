@@ -14,6 +14,9 @@ interface RecetteDao {
     @Query("SELECT * FROM recette WHERE categorie = :categorie")
     suspend fun parCategorie(categorie: String): List<RecetteEntity>
 
+    @Query("SELECT * FROM recette WHERE categorie IN (:categories)")
+    suspend fun parCategories(categories: List<String>): List<RecetteEntity>
+
     @Upsert
     suspend fun enregistrer(recette: RecetteEntity)
 }

@@ -48,7 +48,7 @@ class OuvertureTest {
     @Test
     fun lesLancementsSuivantsOuvrentLaCarte() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            regle.onNodeWithText("Ouvrir une fiche d'exemple").assertIsDisplayed()
+            regle.onNodeWithText("Le verre").assertIsDisplayed()
         }
     }
 

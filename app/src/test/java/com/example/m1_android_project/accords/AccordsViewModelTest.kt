@@ -3,6 +3,8 @@ package com.example.m1_android_project.accords
 import androidx.lifecycle.SavedStateHandle
 import com.example.m1_android_project.core.data.AccordsRepository
 import com.example.m1_android_project.core.data.BoissonRepository
+import com.example.m1_android_project.core.data.CarteDuJour
+import com.example.m1_android_project.core.data.CarteDuJourRepository
 import com.example.m1_android_project.core.data.DessertRepository
 import com.example.m1_android_project.core.data.FauxAccordsRepository
 import com.example.m1_android_project.core.data.FauxDessertRepository
@@ -21,12 +23,15 @@ import com.example.m1_android_project.core.model.ReglesRegimesTest
 import com.example.m1_android_project.core.model.Vin
 import com.example.m1_android_project.core.network.ResultatApi
 import com.example.m1_android_project.core.state.AppError
+import com.example.m1_android_project.core.state.Place
+import com.example.m1_android_project.core.state.servie
 import com.example.m1_android_project.core.state.UiState
 import com.example.m1_android_project.core.testing.FauxProfilRepository
 import com.example.m1_android_project.core.testing.FauxRecetteRepository
 import com.example.m1_android_project.core.testing.Fixtures
 import com.example.m1_android_project.core.testing.MainDispatcherRule
 import java.io.IOException
+import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -67,8 +72,14 @@ class AccordsViewModelTest {
         override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> = ResultatApi.Succes(emptyList())
     }
 
+    private val platDuJour = Recette("mealdb:52772", "Teriyaki Chicken Casserole", emptyList(), listOf("Bake."), categorie = "Chicken")
+    private val cartes = object : CarteDuJourRepository {
+        override suspend fun carteDuJour(profil: Profil) =
+            UiState.Contenu(CarteDuJour(LocalDate.of(2026, 12, 6), platDuJour, Place.Vide, Place.Vide))
+    }
+
     private fun viewModel(navigation: SavedStateHandle = SavedStateHandle(mapOf("id" to plat.id))) =
-        AccordsViewModel(navigation, recettes, profils, accords, vins, boissons, desserts, ReglesRegimesTest.chargerRegles())
+        AccordsViewModel(navigation, recettes, profils, cartes, accords, vins, boissons, desserts, ReglesRegimesTest.chargerRegles())
 
     private suspend fun adulte() = profils.terminerPremierLancement(Profil(Majorite.Majeur, PreferenceBoissons.VinsEtCocktails))
 
@@ -191,10 +202,11 @@ class AccordsViewModelTest {
     }
 
     @Test
-    fun `l'onglet seul montre le plat du jour`() = runTest {
-        viewModel(SavedStateHandle()).servie()
+    fun `l'onglet seul dresse la table du plat de la carte du jour`() = runTest {
+        val table = viewModel(SavedStateHandle()).servie()
 
-        assertEquals(listOf("mealdb:52777"), recettes.observations)
+        assertEquals(platDuJour, table.plat)
+        assertTrue(recettes.observations.isEmpty())
     }
 
     private fun sansAlcool(vararg mocktails: String) = FauxAccordsRepository(

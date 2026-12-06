@@ -13,7 +13,6 @@
     <string name="ecran_a_venir">Écran à venir</string>
     <string name="element_provisoire">Élément %1$d</string>
     <string name="nappe">Table complète</string>
-    <string name="fiche_exemple">Ouvrir une fiche d\'exemple</string>
     <string name="fiche_numero">Fiche n° %1$s</string>
     <string name="fiche_etagere">Sur l\'étagère</string>
     <string name="fiche_ingredients">Ingrédients</string>
@@ -51,6 +50,14 @@
     <string name="favori_oui">Dans vos favoris</string>
     <string name="favori_non">Pas dans vos favoris</string>
     <string name="carte_du_jour">Carte du %1$s</string>
+    <string name="carte_titre">Table complète</string>
+    <string name="carte_titre_accent">complète</string>
+    <string name="carte_le_plat">Le plat</string>
+    <string name="carte_le_verre">Le verre</string>
+    <string name="carte_le_dessert">Le dessert</string>
+    <string name="carte_sans_four">sans four</string>
+    <string name="carte_materiel_seul">%1$s seulement</string>
+    <string name="carte_verre_vide">Aucune boisson ne convient à votre profil</string>
 
     <string name="reessayer">Réessayer</string>
     <string name="erreur_hors_ligne">Hors ligne</string>
