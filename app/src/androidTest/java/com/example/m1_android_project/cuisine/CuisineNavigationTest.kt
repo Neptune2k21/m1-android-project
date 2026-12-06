@@ -21,7 +21,7 @@ class CuisineNavigationTest {
     @Before fun init() { hilt.inject() }
 
     @Test fun platPortionsRetourRotationEtConfirmationMinuteur() {
-        compose.onNodeWithText("Ouvrir une fiche d'exemple").performClick()
+        compose.onNodeWithText("Salade de pâtes").performClick()
         compose.onNodeWithContentDescription("Une personne de plus").performScrollTo().performClick()
         compose.onNodeWithText("Cuisiner").performScrollTo().performClick()
         compose.onNodeWithText("Étape 1 sur 3").assertIsDisplayed()
