@@ -178,7 +178,6 @@
     <string name="cocktail_verre">Verre recommandé</string>
     <string name="cocktail_ingredients">Ingrédients et doses</string>
     <string name="cocktail_masque">Cette boisson ne correspond pas à votre profil.</string>
-    <string name="cocktail_exemple">Ouvrir le cocktail d’exemple</string>
     <string name="vin_rubrique">Vin</string>
     <string name="vin_couleur">Couleur</string>
     <string name="vin_cepage">Cépage</string>
@@ -192,5 +191,24 @@
     <string name="vin_effervescent">Effervescent</string>
     <string name="vin_erreur_titre">Catalogue indisponible</string>
     <string name="vin_erreur_texte">Le catalogue des vins ne peut pas être lu. Réessayez.</string>
-    <string name="vin_exemple">Ouvrir une autre fiche de boisson</string>
+    <string name="table_titre">La table est dressée</string>
+    <string name="table_titre_accent">dressée</string>
+    <string name="table_avec_alcool">Avec alcool</string>
+    <string name="table_sans_alcool">Sans alcool</string>
+    <string name="table_le_plat">le plat</string>
+    <string name="table_le_dessert">le dessert</string>
+    <string name="table_role_vin">Le vin</string>
+    <string name="table_role_cocktail">Le cocktail</string>
+    <string name="table_role_boisson">La boisson sans alcool</string>
+    <string name="table_role_dessert">Le dessert</string>
+    <string name="table_en_cours">On le choisit…</string>
+    <string name="table_dessert_vide">Aucun dessert ne convient à votre profil</string>
+    <string name="table_deja_dessert">Ce plat est déjà un dessert</string>
+    <string name="table_boisson_vide">Pas d’autre boisson pour ce plat</string>
+    <string name="table_hors_ligne">Indisponible hors ligne</string>
+    <string name="table_indisponible">Indisponible pour le moment</string>
+    <string name="table_vin_detail">%1$s · servi à %2$d\u00A0°C</string>
+    <string name="table_badge_vin">Vin %1$s</string>
+    <string name="table_badge_cocktail">Cocktail</string>
+    <string name="table_badge_sans_alcool">Sans alcool</string>
 </resources>

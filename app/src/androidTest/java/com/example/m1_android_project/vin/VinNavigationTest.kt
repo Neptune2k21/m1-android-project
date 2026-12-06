@@ -21,28 +21,30 @@ class VinNavigationTest {
 
     @Before fun injecter() = hilt.inject()
 
-    @Test fun ouvreAssetLocalPuisRetour() {
+    @Test fun laTableOuvreLeVinDuCatalogueLocalPuisRetour() {
         runBlocking {
             profils.terminerPremierLancement(
                 Profil(Majorite.Majeur, PreferenceBoissons.VinsEtCocktails))
         }
-        ouvrir()
-        compose.waitUntil(5_000) {
-            compose.onAllNodesWithText("Merlot souple").fetchSemanticsNodes().isNotEmpty()
-        }
-        compose.onNodeWithText("Merlot souple").assertIsDisplayed()
+        ouvrirAccords()
+        compose.waitUntil(5_000) { compose.onAllNodes(vin).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(vin).performScrollTo().performClick()
+        compose.onNodeWithText("Cépage").assertIsDisplayed()
         compose.onNodeWithContentDescription("Retour").performClick()
-        compose.onNodeWithText("Ouvrir une autre fiche de boisson").assertIsDisplayed()
+        compose.onNodeWithText("La table est dressée").assertIsDisplayed()
     }
 
-    @Test fun accesDirectMasqueSansMajorite() {
-        ouvrir()
-        compose.onNodeWithText("Cette boisson ne correspond pas à votre profil.").assertIsDisplayed()
-        compose.onNodeWithText("Merlot souple").assertDoesNotExist()
+    @Test fun sansMajoriteLaTableNeSertAucunVin() {
+        ouvrirAccords()
+        compose.onNodeWithText("La table est dressée").assertIsDisplayed()
+        compose.onNodeWithText("Avec alcool").assertDoesNotExist()
+        compose.onAllNodes(vin).assertCountEquals(0)
     }
 
-    private fun ouvrir() {
+    // Le badge « Vin blanc », « Vin rouge »… de la ligne du vin
+    private val vin = hasText("Vin ", substring = true) and hasClickAction()
+
+    private fun ouvrirAccords() {
         compose.onNode(hasText("Accords") and hasClickAction()).performClick()
-        compose.onNodeWithText("Ouvrir une autre fiche de boisson").performClick()
     }
 }
