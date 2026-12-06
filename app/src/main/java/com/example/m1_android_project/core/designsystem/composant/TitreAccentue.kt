@@ -7,12 +7,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 
 /** Titre d'écran dont un passage passe en vert ->comme Table complète */
 @Composable
-internal fun TitreAccentue(texte: String, accent: String, modifier: Modifier = Modifier) {
+internal fun TitreAccentue(
+    texte: String,
+    accent: String,
+    modifier: Modifier = Modifier,
+    style: TextStyle = TableTheme.typo.titre,
+) {
     val couleur = TableTheme.couleurs.action
     val titre = remember(texte, accent, couleur) {
         buildAnnotatedString {
@@ -24,7 +30,7 @@ internal fun TitreAccentue(texte: String, accent: String, modifier: Modifier = M
     Text(
         text = titre,
         modifier = modifier.semantics { heading() },
-        style = TableTheme.typo.titre,
+        style = style,
         color = TableTheme.couleurs.texte,
     )
 }

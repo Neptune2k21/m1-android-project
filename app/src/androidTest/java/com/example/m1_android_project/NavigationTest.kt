@@ -46,22 +46,22 @@ class NavigationTest {
 
     @Test
     fun leRetourSystemeFermeLaFiche() {
-        regle.onNodeWithText("Ouvrir une fiche d'exemple").performClick()
+        regle.onNodeWithText("Salade de pâtes").performClick()
         regle.onNodeWithText("Salade de pâtes").assertIsDisplayed()
         onglet("Explorer").assertDoesNotExist()
 
         Espresso.pressBack()
 
-        regle.onNodeWithText("Ouvrir une fiche d'exemple").assertIsDisplayed()
+        regle.onNodeWithText("Le verre").assertIsDisplayed()
         onglet("Explorer").assertIsDisplayed()
     }
 
     @Test
     fun leBoutonRetourFermeLaFiche() {
-        regle.onNodeWithText("Ouvrir une fiche d'exemple").performClick()
+        regle.onNodeWithText("Salade de pâtes").performClick()
         regle.onNodeWithContentDescription("Retour").performClick()
 
-        regle.onNodeWithText("Ouvrir une fiche d'exemple").assertIsDisplayed()
+        regle.onNodeWithText("Le verre").assertIsDisplayed()
     }
 
     @Test
@@ -89,7 +89,7 @@ class NavigationTest {
 
     @Test
     fun laFicheDresseLaTableEtLePlatRameneASaFiche() {
-        regle.onNodeWithText("Ouvrir une fiche d'exemple").performClick()
+        regle.onNodeWithText("Salade de pâtes").performClick()
         regle.onNodeWithText("Dresser la table").performScrollTo().performClick()
         regle.onNodeWithText("La table est dressée").assertIsDisplayed()
 
@@ -98,7 +98,7 @@ class NavigationTest {
         Espresso.pressBack()
 
         // Une seule fiche dans la pile : le retour ramène à la carte
-        regle.onNodeWithText("Ouvrir une fiche d'exemple").assertIsDisplayed()
+        regle.onNodeWithText("Le verre").assertIsDisplayed()
     }
 
     private fun onglet(nom: String) = regle.onNode(hasText(nom) and hasClickAction())
