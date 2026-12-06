@@ -1,0 +1,126 @@
+package com.example.m1_android_project.explorer
+
+import androidx.lifecycle.SavedStateHandle
+import com.example.m1_android_project.core.data.*
+import com.example.m1_android_project.core.model.*
+import com.example.m1_android_project.core.network.ResultatApi
+import com.example.m1_android_project.core.state.*
+import com.example.m1_android_project.core.testing.*
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.*
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class ExplorerViewModelTest {
+    @get:Rule val main = MainDispatcherRule()
+    private val source = FauxExplorer()
+    private val profils = FauxProfilRepository()
+    private val regles = ReglesRegimes(mapOf(Regime.SansGluten to RegleRegime(mots = listOf("flour"))))
+    private fun vm() = ExplorerViewModel(SavedStateHandle(), source, profils, regles)
+
+    @Test fun attendLaPauseDeSaisieEtAnnuleLaRecherchePrecedente() = runTest {
+        val vm = vm()
+        advanceUntilIdle()
+        vm.chercher("ch")
+        advanceTimeBy(300)
+        vm.chercher("chicken")
+        advanceTimeBy(499)
+        assertFalse("chicken" in source.recherches)
+        advanceUntilIdle()
+        assertEquals(listOf("", "chicken"), source.recherches)
+    }
+
+    @Test fun borneLesLotsEtReutiliseLesFichesPourLesFiltres() = runTest {
+        val vm = vm()
+        advanceUntilIdle()
+        assertEquals(20, source.lookups)
+        vm.voirPlus()
+        advanceUntilIdle()
+        assertEquals(25, source.lookups)
+        vm.categorie("Vegetarian")
+        advanceUntilIdle()
+        assertEquals(25, source.lookups)
+    }
+
+    @Test fun profilPreactiveUnVraiFiltreRetirable() = runTest {
+        profils.terminerPremierLancement(Profil(regimes = setOf(Regime.SansGluten)))
+        val vm = vm()
+        advanceUntilIdle()
+        assertTrue(vm.resultats().all { it.recette.id != "mealdb:1" })
+        vm.regime(Regime.SansGluten)
+        advanceUntilIdle()
+        assertTrue(vm.resultats().any { it.recette.id == "mealdb:1" })
+    }
+
+    @Test fun horsLigneNestPasUneListeVideEtPeutSeReessayer() = runTest {
+        source.horsLigne = true
+        val vm = vm()
+        advanceUntilIdle()
+        assertEquals(UiState.Erreur(AppError.HorsLigne), vm.etat.value.resultats)
+        source.horsLigne = false
+        vm.reessayer()
+        advanceUntilIdle()
+        assertEquals(20, vm.resultats().size)
+    }
+
+    @Test fun filtreLeMaterielConnuEtConserveLeMaterielInconnu() = runTest {
+        profils.terminerPremierLancement(Profil(equipements = setOf(Equipement.Plaques)))
+        source.etapes = listOf("Bake in the oven.")
+        val vm = vm()
+        advanceUntilIdle()
+        assertTrue(vm.resultats().isEmpty())
+        assertEquals(20, source.lookups)
+        assertTrue(vm.etat.value.suite)
+        vm.materiel(Equipement.Plaques)
+        advanceUntilIdle()
+        assertEquals(20, vm.resultats().size)
+    }
+
+    @Test fun changerUnFiltreApresUnEchecNeRessuscitePasLaRecherchePrecedente() = runTest {
+        val vm = vm()
+        advanceUntilIdle()
+        source.horsLigne = true
+        vm.chercher("nouvelle")
+        advanceUntilIdle()
+        vm.regime(Regime.SansGluten)
+        advanceUntilIdle()
+        assertEquals(UiState.Erreur(AppError.HorsLigne), vm.etat.value.resultats)
+    }
+
+    @Test fun lesFiltresDuneRechercheNeRelancentPasLesTroisSources() = runTest {
+        val vm = vm()
+        advanceUntilIdle()
+        vm.chercher("pasta")
+        advanceUntilIdle()
+        vm.categorie("Vegetarian")
+        advanceUntilIdle()
+        vm.pays("Italian")
+        advanceUntilIdle()
+        assertEquals(listOf("", "pasta"), source.recherches)
+        assertTrue(vm.resultats().isEmpty())
+    }
+
+    private fun ExplorerViewModel.resultats() = (etat.value.resultats as UiState.Contenu).donnees
+
+    private class FauxExplorer : ExplorerRepository {
+        var horsLigne = false
+        var lookups = 0
+        var etapes = emptyList<String>()
+        val recherches = mutableListOf<String>()
+        override suspend fun categories() = ResultatApi.Succes(listOf(Categorie("Vegetarian")))
+        override suspend fun pays() = ResultatApi.Succes(emptyList<Pays>())
+        override suspend fun rechercher(texte: String, categorie: String?, pays: String?): ResultatApi<RecherchePlats> {
+            recherches += texte
+            return if (horsLigne) ResultatApi.Echec(AppError.HorsLigne) else ResultatApi.Succes(
+                RecherchePlats((1..25).map { Apercu("mealdb:$it", "Plat $it") }))
+        }
+        override suspend fun fiche(id: String): ResultatApi<Recette?> {
+            lookups++
+            return ResultatApi.Succes(Recette(id, "Plat $id",
+                if (id == "mealdb:1") listOf(Ingredient("flour", lireQuantite("100 g"))) else emptyList(),
+                etapes, categorie = "Vegetarian"))
+        }
+    }
+}
