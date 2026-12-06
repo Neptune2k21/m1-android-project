@@ -211,4 +211,7 @@
     <string name="table_badge_vin">Vin %1$s</string>
     <string name="table_badge_cocktail">Cocktail</string>
     <string name="table_badge_sans_alcool">Sans alcool</string>
+    <string name="table_dresser">Dresser la table</string>
+    <string name="table_dresser_texte">Un vin, un cocktail et un dessert choisis pour ce plat</string>
+    <string name="table_dresser_texte_sans_alcool">Deux boissons sans alcool et un dessert choisis pour ce plat</string>
 </resources>
