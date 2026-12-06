@@ -19,7 +19,7 @@ interface MealApi {
     suspend fun parCategorie(@Query("c") categorie: String): ReponseResumes
 
     @GET("filter.php")
-    suspend fun parPays(@Query("a") origineCulinaire: String): ReponseResumes
+    suspend fun parPays(@Query("a") nomAnglais: String): ReponseResumes
 
     @GET("filter.php")
     suspend fun parIngredient(@Query("i") ingredient: String): ReponseResumes
