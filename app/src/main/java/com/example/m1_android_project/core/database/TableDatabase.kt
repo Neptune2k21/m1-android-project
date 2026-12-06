@@ -7,18 +7,22 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.AutoMigrationSpec
 import com.example.m1_android_project.core.database.dao.BoissonDao
 import com.example.m1_android_project.core.database.dao.CarteDuJourDao
+import com.example.m1_android_project.core.database.dao.CoursesDao
 import com.example.m1_android_project.core.database.dao.RecetteDao
+import com.example.m1_android_project.core.database.entity.ArticleCoursesEntity
 import com.example.m1_android_project.core.database.entity.BoissonEntity
 import com.example.m1_android_project.core.database.entity.CarteDuJourEntity
+import com.example.m1_android_project.core.database.entity.PlatCoursesEntity
 import com.example.m1_android_project.core.database.entity.RecetteEntity
 
 @Database(
-    entities = [RecetteEntity::class, BoissonEntity::class, CarteDuJourEntity::class],
-    version = 3,
+    entities = [RecetteEntity::class, BoissonEntity::class, CarteDuJourEntity::class, PlatCoursesEntity::class, ArticleCoursesEntity::class],
+    version = 4,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = TableDatabase.SansMaterielNiDuree::class),
         AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4),
     ],
 )
 abstract class TableDatabase : RoomDatabase() {
@@ -27,6 +31,8 @@ abstract class TableDatabase : RoomDatabase() {
     abstract fun boissonDao(): BoissonDao
 
     abstract fun carteDuJourDao(): CarteDuJourDao
+
+    abstract fun coursesDao(): CoursesDao
 
     /** Le matériel et les durées se lisent dans les étapes à l'affichage */
     @DeleteColumn.Entries(
