@@ -237,8 +237,44 @@ fun CompteurPortions(
     min: Int = 1,
     max: Int = 12,
 ) {
+    Compteur(
+        portions, onPortionsChange, stringResource(R.string.portions_unite),
+        pluralStringResource(R.plurals.portions, portions, portions),
+        stringResource(R.string.portions_moins), stringResource(R.string.portions_plus),
+        modifier, min, max,
+    )
+}
+
+/** Le même compteur pour les doses d'un cocktail, exprimées en verres */
+@Composable
+fun CompteurVerres(
+    verres: Int,
+    onVerresChange: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    min: Int = 1,
+    max: Int = 12,
+) {
+    Compteur(
+        verres, onVerresChange, stringResource(if (verres == 1) R.string.verres_unite_singulier else R.string.verres_unite_pluriel),
+        pluralStringResource(R.plurals.verres, verres, verres),
+        stringResource(R.string.cuisine_verres_moins), stringResource(R.string.cuisine_verres_plus),
+        modifier, min, max,
+    )
+}
+
+@Composable
+private fun Compteur(
+    valeur: Int,
+    onChange: (Int) -> Unit,
+    unite: String,
+    annonce: String,
+    moins: String,
+    plus: String,
+    modifier: Modifier,
+    min: Int,
+    max: Int,
+) {
     val forme = TableTheme.formes.bouton
-    val annonce = pluralStringResource(R.plurals.portions, portions, portions)
 
     Row(
         modifier = modifier
@@ -247,7 +283,7 @@ fun CompteurPortions(
             .padding(horizontal = TableTheme.espacements.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Touche(Picto.Moins, stringResource(R.string.portions_moins), portions > min) { onPortionsChange(portions - 1) }
+        Touche(Picto.Moins, moins, valeur > min) { onChange(valeur - 1) }
         Row(
             modifier = Modifier
                 .padding(horizontal = TableTheme.espacements.s)
@@ -257,10 +293,10 @@ fun CompteurPortions(
                 },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Defile(portions)
-            Text(" " + stringResource(R.string.portions_unite), style = TableTheme.typo.action)
+            Defile(valeur)
+            Text(" $unite", style = TableTheme.typo.action)
         }
-        Touche(Picto.Plus, stringResource(R.string.portions_plus), portions < max) { onPortionsChange(portions + 1) }
+        Touche(Picto.Plus, plus, valeur < max) { onChange(valeur + 1) }
     }
 }
 
