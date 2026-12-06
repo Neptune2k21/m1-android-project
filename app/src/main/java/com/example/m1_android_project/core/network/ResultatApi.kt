@@ -1,6 +1,7 @@
 package com.example.m1_android_project.core.network
 
 import com.example.m1_android_project.core.state.AppError
+import com.example.m1_android_project.core.state.Place
 import java.io.IOException
 import java.io.InterruptedIOException
 import kotlin.coroutines.cancellation.CancellationException
@@ -29,3 +30,9 @@ suspend fun <T> safeApiCall(appel: suspend () -> T): ResultatApi<T> =
     } catch (e: SerializationException) {
         ResultatApi.Echec(AppError.Serveur)
     }
+
+/** Succes(null) : rien ne convient ; Echec : la place attend le réseau */
+fun <T : Any> ResultatApi<T?>.enPlace(): Place<T> = when (this) {
+    is ResultatApi.Succes -> valeur?.let { Place.Servie(it) } ?: Place.Vide
+    is ResultatApi.Echec -> Place.Indisponible(erreur)
+}

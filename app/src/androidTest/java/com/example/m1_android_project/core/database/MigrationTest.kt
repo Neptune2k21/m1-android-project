@@ -32,6 +32,24 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun la_v3_ajoute_la_carte_du_jour_sans_toucher_au_cache() {
+        helper.createDatabase(BASE, 2).use { v2 ->
+            v2.execSQL(
+                "INSERT INTO recette (id, nom, portionsBase, ingredients, etapes, dateMiseEnCacheEpochMillis) " +
+                    "VALUES ('mealdb:1', 'Soupe', 4, '[]', '[]', 0)",
+            )
+        }
+
+        helper.runMigrationsAndValidate(BASE, 3, true).use { v3 ->
+            v3.execSQL("INSERT INTO carte_du_jour (date, platId, verreId, dessertId) VALUES ('2026-12-06', 'mealdb:1', NULL, NULL)")
+            v3.query("SELECT r.nom FROM carte_du_jour c JOIN recette r ON r.id = c.platId").use { ligne ->
+                ligne.moveToFirst()
+                assertEquals("Soupe", ligne.getString(0))
+            }
+        }
+    }
+
     private companion object {
         const val BASE = "migration-test"
     }

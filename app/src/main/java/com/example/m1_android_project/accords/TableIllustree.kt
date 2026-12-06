@@ -54,6 +54,7 @@ import com.example.m1_android_project.core.model.CouleurVin
 import com.example.m1_android_project.core.model.ElementCarte
 import com.example.m1_android_project.core.model.Vin
 import com.example.m1_android_project.core.navigation.photoPartagee
+import com.example.m1_android_project.core.state.servie
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
