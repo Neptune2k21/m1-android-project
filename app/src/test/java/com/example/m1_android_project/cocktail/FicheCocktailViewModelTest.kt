@@ -59,6 +59,28 @@ class FicheCocktailViewModelTest {
         }
     }
 
+    @Test fun verresRecalculentLesDosesEtSurviventALaRecreationDuViewModel() = runTest {
+        val handle = SavedStateHandle(mapOf("id" to cocktail.id))
+        val boisson = cocktail.copy(contientAlcool = false,
+            ingredients = listOf(Ingredient("Sugar", lireQuantite("2 tsp"))))
+        source.value = UiState.Contenu(boisson)
+        val vm = FicheCocktailViewModel(handle, boissons, profils)
+        vm.etat.test {
+            awaitItem(); awaitItem()
+            vm.changerVerres(3)
+            val fiche = (awaitItem() as UiState.Contenu).donnees as FicheCocktail.Visible
+            assertEquals(3, fiche.verres)
+            assertEquals(lireQuantite("6 tsp"), fiche.ingredients.single().quantite)
+            vm.changerVerres(0)
+            assertEquals(1, ((awaitItem() as UiState.Contenu).donnees as FicheCocktail.Visible).verres)
+            vm.changerVerres(2); awaitItem()
+        }
+        FicheCocktailViewModel(handle, boissons, profils).etat.test {
+            awaitItem()
+            assertEquals(2, ((awaitItem() as UiState.Contenu).donnees as FicheCocktail.Visible).verres)
+        }
+    }
+
     @Test fun erreurSansCacheEtRelance() = runTest {
         val vm = viewModel()
         source.value = UiState.Erreur(AppError.DelaiDepasse)

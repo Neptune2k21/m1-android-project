@@ -26,6 +26,9 @@ object Routes {
     /** id au format cocktaildb:11000 */
     @Serializable data class Cocktail(val id: String)
 
+    /** Plat : personnes choisies ; cocktail : verres choisis. */
+    @Serializable data class Cuisine(val id: String, val portions: Int)
+
     /** id au format vin:merlot */
     @Serializable data class Vin(val id: String)
 

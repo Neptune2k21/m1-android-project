@@ -85,7 +85,7 @@ class FauxRecetteRepository @Inject constructor() : RecetteRepository {
             id = id,
             nom = "Salade de pâtes",
             ingredients = listOf(Ingredient("farfalle", lireQuantite("350 g")), Ingredient("salt", lireQuantite("to taste"))),
-            etapes = listOf("Faire cuire les pâtes.", "Mélanger."),
+            etapes = listOf("Faire cuire les pâtes.", "Mélanger.", "Rest for 10 minutes."),
             pays = "IT",
         )
     }
