@@ -36,6 +36,9 @@ class CuisineNavigationTest {
         compose.onNodeWithText("Minuteur · 10 minutes").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Mettre en pause").performScrollTo().performClick()
         compose.activityRule.scenario.recreate()
+        compose.activityRule.scenario.onActivity {
+            it.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+        }
         compose.onNodeWithText("Étape 3 sur 3").assertIsDisplayed()
         compose.onNodeWithText("10:00").performScrollTo().assertIsDisplayed()
         compose.onNodeWithContentDescription("Reprendre").assertIsDisplayed()

@@ -86,7 +86,11 @@ class CuisineViewModel @Inject constructor(
     }
     fun confirmerRemplacement() { _remplacement.value?.let(::lancer); _remplacement.value = null }
     fun annulerRemplacement() { _remplacement.value = null }
-    fun pauseOuReprise() { moteur.pauseOuReprise(); actualiser() }
+    fun pauseOuReprise() {
+        moteur.pauseOuReprise()
+        actualiser()
+        suivreMinuteur()
+    }
     fun actualiser() { _minuteur.value = moteur.etat() }
     fun quitter() {
         ticker?.cancel()
@@ -100,8 +104,14 @@ class CuisineViewModel @Inject constructor(
         ticker?.cancel()
         moteur.demarrer(depart.etape, depart.secondes)
         actualiser()
+        suivreMinuteur()
+    }
+
+    private fun suivreMinuteur() {
+        ticker?.cancel()
+        if (_minuteur.value?.enCours != true) return
         ticker = viewModelScope.launch {
-            while (isActive && (_minuteur.value?.restantes ?: 0) > 0) {
+            while (isActive && _minuteur.value?.enCours == true) {
                 delay(250)
                 actualiser()
             }

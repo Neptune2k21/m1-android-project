@@ -218,6 +218,10 @@ private fun ConfirmationCuisine(titre: Int, message: Int, confirmer: Int, onAnnu
         dismissButton = { TextButton(onAnnuler) { Text(stringResource(R.string.cuisine_annuler)) } })
 }
 
+@androidx.compose.ui.tooling.preview.Preview(name = "Paysage · grande police", widthDp = 740, heightDp = 360, fontScale = 1.5f)
+@Composable
+private fun ApercuCuisinePaysage() = ApercuCuisine()
+
 @ThemePreviews
 @Composable
 private fun ApercuCuisine() = TableTheme {

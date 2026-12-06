@@ -69,6 +69,12 @@ class CuisineViewModelTest {
         vm.demarrer(0); vm.confirmerRemplacement()
         assertEquals(1, vm.minuteur.value!!.etape)
         assertEquals(300, vm.minuteur.value!!.restantes)
+        vm.pauseOuReprise()
+        advanceTimeBy(1_000); runCurrent()
+        assertEquals(300, vm.minuteur.value!!.restantes)
+        vm.pauseOuReprise()
+        advanceTimeBy(1_000); runCurrent()
+        assertEquals(299, vm.minuteur.value!!.restantes)
         vm.quitter()
         assertNull(vm.minuteur.value)
     }
