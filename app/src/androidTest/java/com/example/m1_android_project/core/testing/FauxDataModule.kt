@@ -3,6 +3,8 @@ package com.example.m1_android_project.core.testing
 import com.example.m1_android_project.core.data.BoissonRepository
 import com.example.m1_android_project.core.data.CarteDuJour
 import com.example.m1_android_project.core.data.CarteDuJourRepository
+import com.example.m1_android_project.core.data.CoursesRepository
+import com.example.m1_android_project.core.data.FausseListeCourses
 import com.example.m1_android_project.core.data.DessertRepository
 import com.example.m1_android_project.core.data.FauxDessertRepository
 import com.example.m1_android_project.core.model.Cocktail
@@ -48,6 +50,11 @@ abstract class FauxDataModule {
     companion object {
         @Provides
         fun dessertRepository(): DessertRepository = FauxDessertRepository()
+
+        // En mémoire : chaque test part d'une liste vide, pas de celle du téléphone
+        @Provides
+        @Singleton
+        fun coursesRepository(): CoursesRepository = FausseListeCourses()
     }
 }
 
