@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.espresso.Espresso
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -74,13 +75,16 @@ class NavigationTest {
     }
 
     @Test
-    fun accordsOuvreLeCocktailEtRetourRetrouveLOnglet() {
+    fun accordsOuvreLeDessertEtRetourRetrouveLOnglet() {
         onglet("Accords").performClick()
-        regle.onNodeWithText("Ouvrir le cocktail d’exemple").performClick()
-        regle.onNodeWithText("Cette boisson ne correspond pas à votre profil.").assertIsDisplayed()
+        regle.onNodeWithText("La table est dressée").assertIsDisplayed()
+        regle.onNodeWithText("Eton Mess").performScrollTo().performClick()
         onglet("Explorer").assertDoesNotExist()
+
         regle.onNodeWithContentDescription("Retour").performClick()
-        regle.onNodeWithText("Ouvrir le cocktail d’exemple").assertIsDisplayed()
+
+        regle.onNodeWithText("La table est dressée").assertIsDisplayed()
+        onglet("Explorer").assertIsDisplayed()
     }
 
     private fun onglet(nom: String) = regle.onNode(hasText(nom) and hasClickAction())
