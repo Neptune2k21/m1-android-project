@@ -28,4 +28,7 @@ object Routes {
 
     /** id au format vin:merlot */
     @Serializable data class Vin(val id: String)
+
+    /** La table dressée autour du plat mealdb:52777 */
+    @Serializable data class Table(val id: String)
 }
