@@ -3,13 +3,11 @@ package com.example.m1_android_project.explorer
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.m1_android_project.core.data.CocktailsExplorerRepository
+import com.example.m1_android_project.core.data.BoissonRepository
 import com.example.m1_android_project.core.data.ProfilRepository
 import com.example.m1_android_project.core.model.Cocktail
-import com.example.m1_android_project.core.model.Profil
 import com.example.m1_android_project.core.model.peutVoirAlcool
 import com.example.m1_android_project.core.network.ResultatApi
-import com.example.m1_android_project.core.state.AppError
 import com.example.m1_android_project.core.state.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -36,7 +34,7 @@ data class EtatCocktailsExplorer(
 @HiltViewModel
 class CocktailsExplorerViewModel @Inject constructor(
     private val navigation: SavedStateHandle,
-    private val depot: CocktailsExplorerRepository,
+    private val depot: BoissonRepository,
     profils: ProfilRepository,
 ) : ViewModel() {
     private val _etat = MutableStateFlow(EtatCocktailsExplorer(texte = navigation["rechercheCocktails"] ?: ""))
@@ -97,7 +95,7 @@ class CocktailsExplorerViewModel @Inject constructor(
         recherche?.cancel()
         recherche = viewModelScope.launch {
             delay(attente)
-            when (val resultat = depot.rechercher(etat.value.texte.trim())) {
+            when (val resultat = depot.rechercherCocktails(etat.value.texte.trim())) {
                 is ResultatApi.Echec -> _etat.update { it.copy(resultat = UiState.Erreur(resultat.erreur)) }
                 is ResultatApi.Succes -> {
                     reponse = resultat.valeur

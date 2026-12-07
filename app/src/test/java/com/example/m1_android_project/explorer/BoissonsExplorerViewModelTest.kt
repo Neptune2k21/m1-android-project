@@ -12,6 +12,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -96,14 +98,15 @@ class BoissonsExplorerViewModelTest {
     private fun vmCocktails() = CocktailsExplorerViewModel(SavedStateHandle(), cocktails, profil)
     private fun vmVins() = VinsExplorerViewModel(SavedStateHandle(), vins, profil)
 
-    private class FauxCocktails : CocktailsExplorerRepository {
+    private class FauxCocktails : BoissonRepository {
+        override fun observerCocktail(id: String): Flow<UiState<Cocktail>> = flowOf(UiState.Chargement)
         val recherches = mutableListOf<String>()
         var erreur: AppError? = null
         private val donnees = listOf(
             Cocktail("cocktaildb:11007", "Mojito", true, emptyList(), listOf("Stir.")),
             Cocktail("cocktaildb:178332", "Virgin Mojito", false, emptyList(), listOf("Stir.")),
         )
-        override suspend fun rechercher(nom: String): ResultatApi<List<Cocktail>> {
+        override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> {
             recherches += nom
             erreur?.let { return ResultatApi.Echec(it) }
             return ResultatApi.Succes(donnees.filter { nom.isBlank() || it.nom.contains(nom, ignoreCase = true) })

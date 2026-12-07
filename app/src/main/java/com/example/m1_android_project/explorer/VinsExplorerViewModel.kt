@@ -6,16 +6,16 @@ import androidx.lifecycle.viewModelScope
 import com.example.m1_android_project.core.data.ProfilRepository
 import com.example.m1_android_project.core.data.VinRepository
 import com.example.m1_android_project.core.model.CouleurVin
-import com.example.m1_android_project.core.model.Profil
 import com.example.m1_android_project.core.model.Vin
 import com.example.m1_android_project.core.model.peutVoirAlcool
+import com.example.m1_android_project.core.state.AppError
 import com.example.m1_android_project.core.state.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -83,7 +83,7 @@ class VinsExplorerViewModel @Inject constructor(
             throw annulation
         } catch (_: Exception) {
             _etat.update { courant -> courant.copy(
-                resultat = if (courant.peutVoirAlcool) UiState.Erreur(com.example.m1_android_project.core.state.AppError.Serveur)
+                resultat = if (courant.peutVoirAlcool) UiState.Erreur(AppError.Serveur)
                 else UiState.Contenu(emptyList()),
             ) }
         }
