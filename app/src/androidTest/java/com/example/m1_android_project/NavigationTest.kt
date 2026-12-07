@@ -69,6 +69,22 @@ class NavigationTest {
     }
 
     @Test
+    fun revenirALaCarteApresUnRaccourci() {
+        regle.onNodeWithText("Par envie").performScrollTo()
+        regle.onNodeWithText("Végétarien").performClick()
+        regle.onNodeWithText("Végétarien").assertIsDisplayed()
+
+        onglet("Carte").performClick()
+        regle.onNode(hasText("Carte") and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).assertIsDisplayed()
+        regle.onNodeWithText("Le verre").performScrollTo().assertIsDisplayed()
+
+        regle.onNodeWithText("Par envie").performScrollTo()
+        regle.onNodeWithText("Végétarien").performClick()
+        Espresso.pressBack()
+        regle.onNode(hasText("Carte") and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).assertIsDisplayed()
+    }
+
+    @Test
     fun raccourciItalieOuvreExplorerAvecLePays() {
         regle.onNodeWithText("Par pays").performScrollTo()
         regle.onNode(hasScrollAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))

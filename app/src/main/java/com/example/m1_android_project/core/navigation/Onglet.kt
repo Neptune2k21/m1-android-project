@@ -24,6 +24,12 @@ fun NavController.allerA(onglet: Onglet) = navigate(onglet.route) {
     restoreState = true
 }
 
+/** Un raccourci de la carte ouvre un nouvel Explorer, avec le filtre demandé. */
+fun NavController.ouvrirExplorerAvecFiltre(filtre: Routes.Explorer) = navigate(filtre) {
+    popUpTo(graph.findStartDestination().id) { saveState = true }
+    launchSingleTop = true
+}
+
 /** L'onglet affiché ou null sur un écran ouvert par-dessus */
 fun NavDestination?.onglet(): Onglet? =
     Onglet.entries.firstOrNull { onglet -> this?.hierarchy?.any { it.hasRoute(onglet.route::class) } == true }
