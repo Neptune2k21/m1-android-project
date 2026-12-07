@@ -260,6 +260,11 @@
     <string name="explorer_vins">Vins</string>
     <string name="explorer_bientot">Ce catalogue arrive prochainement.</string>
     <string name="explorer_recherche">Un plat, un ingrédient, un pays…</string>
+    <string name="explorer_recherche_boisson">Rechercher par nom…</string>
+    <string name="explorer_avec_alcool">Avec alcool</string>
+    <string name="explorer_sans_alcool">Sans alcool</string>
+    <string name="explorer_aucun_cocktail">Aucun cocktail trouvé. Essayez un autre nom.</string>
+    <string name="explorer_aucun_vin">Aucun vin trouvé. Essayez un autre nom ou cépage.</string>
     <string name="explorer_filtres">Filtres · %d</string>
     <string name="explorer_options">Filtres des plats</string>
     <string name="explorer_categorie">Catégorie</string>

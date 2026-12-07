@@ -12,12 +12,19 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.onAllNodesWithText
+import com.example.m1_android_project.core.data.ProfilRepository
+import com.example.m1_android_project.core.model.Majorite
+import com.example.m1_android_project.core.model.PreferenceBoissons
+import com.example.m1_android_project.core.model.Profil
 import androidx.test.espresso.Espresso
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import javax.inject.Inject
+import kotlinx.coroutines.runBlocking
 
 // Noms en camelCase : Android avant la 11 refuse les espaces dans les noms de méthode
 @HiltAndroidTest
@@ -29,6 +36,8 @@ class NavigationTest {
     // L'app telle qu'elle se lance, avec les fiches de FauxDataModule
     @get:Rule(order = 1)
     val regle = createAndroidComposeRule<MainActivity>()
+
+    @Inject lateinit var profils: ProfilRepository
 
     @Before
     fun lancer() {
@@ -44,6 +53,26 @@ class NavigationTest {
         onglet("Explorer").performClick()
 
         regle.onNodeWithText("Plat 18").assertIsDisplayed()
+    }
+
+    @Test
+    fun cocktailDepuisExplorerOuvreSaFiche() {
+        runBlocking {
+            profils.terminerPremierLancement(
+                Profil(majorite = Majorite.Majeur, preferenceBoissons = PreferenceBoissons.VinsEtCocktails),
+            )
+            try {
+                onglet("Explorer").performClick()
+                regle.onNodeWithText("Cocktails").performClick()
+                regle.waitUntil(5_000) {
+                    regle.onAllNodesWithText("Mojito", substring = false).fetchSemanticsNodes().isNotEmpty()
+                }
+                regle.onNodeWithText("Mojito", substring = false).performClick()
+                regle.onNodeWithText("Margarita").assertIsDisplayed()
+            } finally {
+                profils.terminerPremierLancement(Profil())
+            }
+        }
     }
 
     @Test

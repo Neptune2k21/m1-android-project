@@ -28,6 +28,7 @@ class CuisineViewModelTest {
     private val boissons = object : BoissonRepository {
         override fun observerCocktail(id: String): Flow<UiState<Cocktail>> = cocktail
         override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> = error("inutilisé")
+        override suspend fun listerCocktails(avecAlcool: Boolean) = ResultatApi.Succes(emptyList<com.example.m1_android_project.core.model.Apercu>())
     }
 
     @Test fun minuteurContinueEntreEtapesEtConserveLaSessionAuRafraichissement() = runTest {
