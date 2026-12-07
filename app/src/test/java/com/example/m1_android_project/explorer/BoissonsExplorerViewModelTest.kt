@@ -29,19 +29,26 @@ class BoissonsExplorerViewModelTest {
     @Test fun cocktailsSansAlcoolSeulementPourProfilRestreint() = runTest {
         val vm = vmCocktails()
         advanceUntilIdle()
-        assertEquals(listOf("Virgin Mojito"), vm.etat.value.cocktails.map { it.nom })
+        assertEquals(listOf("Virgin Mojito"), vm.etat.value.cocktails.map { it.apercu.nom })
         assertEquals(setOf(TypeCocktailExplorer.SansAlcool), vm.etat.value.types)
+        assertTrue(cocktails.recherches.isEmpty())
+        assertEquals(listOf(false), cocktails.listes)
     }
 
-    @Test fun majeurVoitLesDeuxTypesEtLeFiltreEstLocal() = runTest {
+    @Test fun majeurBasculeEntreCocktailsAvecEtSansAlcool() = runTest {
         profil.terminerPremierLancement(Profil(majorite = Majorite.Majeur, preferenceBoissons = PreferenceBoissons.VinsEtCocktails))
         val vm = vmCocktails()
         advanceUntilIdle()
-        assertEquals(2, vm.etat.value.cocktails.size)
+        assertEquals(listOf("Mojito"), vm.etat.value.cocktails.map { it.apercu.nom })
+        assertEquals(listOf(true), cocktails.listes)
         vm.type(TypeCocktailExplorer.AvecAlcool, false)
         advanceUntilIdle()
-        assertEquals(listOf("Virgin Mojito"), vm.etat.value.cocktails.map { it.nom })
-        assertEquals(listOf(""), cocktails.recherches)
+        assertEquals(listOf("Virgin Mojito"), vm.etat.value.cocktails.map { it.apercu.nom })
+        assertEquals(listOf(true, false), cocktails.listes)
+        vm.type(TypeCocktailExplorer.AvecAlcool, true)
+        advanceUntilIdle()
+        assertEquals(listOf("Mojito"), vm.etat.value.cocktails.map { it.apercu.nom })
+        assertEquals(listOf(true, false, true), cocktails.listes)
     }
 
     @Test fun rechercheCocktailParNomAttendLaFinDeSaisie() = runTest {
@@ -50,11 +57,11 @@ class BoissonsExplorerViewModelTest {
         advanceUntilIdle()
         vm.chercher("mojito")
         advanceTimeBy(499.milliseconds)
-        assertEquals(listOf(""), cocktails.recherches)
+        assertEquals(listOf(true), cocktails.listes)
         advanceTimeBy(1.milliseconds)
         advanceUntilIdle()
-        assertEquals(listOf("", "mojito"), cocktails.recherches)
-        assertEquals(2, vm.etat.value.cocktails.size)
+        assertEquals(listOf("mojito"), cocktails.recherches)
+        assertEquals(listOf("Mojito"), vm.etat.value.cocktails.map { it.apercu.nom })
     }
 
     @Test fun changementVersProfilMineurPurgeLesCocktailsAlcoolises() = runTest {
@@ -64,7 +71,7 @@ class BoissonsExplorerViewModelTest {
         profil.terminerPremierLancement(Profil(majorite = Majorite.Mineur, preferenceBoissons = PreferenceBoissons.VinsEtCocktails))
         advanceUntilIdle()
         assertFalse(vm.etat.value.peutVoirAlcool)
-        assertEquals(listOf("Virgin Mojito"), vm.etat.value.cocktails.map { it.nom })
+        assertEquals(listOf("Virgin Mojito"), vm.etat.value.cocktails.map { it.apercu.nom })
     }
 
     @Test fun erreurApiEstExposeeEtConserveePendantLeFiltrage() = runTest {
@@ -74,6 +81,7 @@ class BoissonsExplorerViewModelTest {
         advanceUntilIdle()
         assertEquals(UiState.Erreur(AppError.HorsLigne), vm.etat.value.resultat)
         vm.type(TypeCocktailExplorer.AvecAlcool, false)
+        advanceUntilIdle()
         assertEquals(UiState.Erreur(AppError.HorsLigne), vm.etat.value.resultat)
     }
 
@@ -101,6 +109,7 @@ class BoissonsExplorerViewModelTest {
     private class FauxCocktails : BoissonRepository {
         override fun observerCocktail(id: String): Flow<UiState<Cocktail>> = flowOf(UiState.Chargement)
         val recherches = mutableListOf<String>()
+        val listes = mutableListOf<Boolean>()
         var erreur: AppError? = null
         private val donnees = listOf(
             Cocktail("cocktaildb:11007", "Mojito", true, emptyList(), listOf("Stir.")),
@@ -109,7 +118,13 @@ class BoissonsExplorerViewModelTest {
         override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> {
             recherches += nom
             erreur?.let { return ResultatApi.Echec(it) }
-            return ResultatApi.Succes(donnees.filter { nom.isBlank() || it.nom.contains(nom, ignoreCase = true) })
+            return ResultatApi.Succes(donnees.filter { it.nom.contains(nom, ignoreCase = true) })
+        }
+        override suspend fun listerCocktails(avecAlcool: Boolean): ResultatApi<List<Apercu>> {
+            listes += avecAlcool
+            erreur?.let { return ResultatApi.Echec(it) }
+            return ResultatApi.Succes(donnees.filter { it.contientAlcool == avecAlcool }
+                .map { Apercu(it.id, it.nom, it.photoUrl) })
         }
     }
 

@@ -81,7 +81,14 @@ class FauxBoissonRepository @Inject constructor() : BoissonRepository {
         listOf(
             Cocktail("cocktaildb:11007", "Mojito", true, emptyList(), listOf("Stir.")),
             Cocktail("cocktaildb:178332", "Virgin Mojito", false, emptyList(), listOf("Stir.")),
-        ).filter { nom.isBlank() || it.nom.contains(nom, ignoreCase = true) },
+        ).filter { it.nom.contains(nom, ignoreCase = true) },
+    )
+
+    override suspend fun listerCocktails(avecAlcool: Boolean) = ResultatApi.Succes(
+        listOf(
+            com.example.m1_android_project.core.model.Apercu("cocktaildb:11007", "Mojito"),
+            com.example.m1_android_project.core.model.Apercu("cocktaildb:178332", "Virgin Mojito"),
+        ).filter { (it.id == "cocktaildb:11007") == avecAlcool },
     )
 }
 

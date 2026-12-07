@@ -48,6 +48,7 @@ class ExplorerEcranTest {
     @Test fun ongletsBoissonsAffichentLesResultatsEtOuvrentLesFiches() {
         var cocktailOuvert = ""
         var vinOuvert = ""
+        var alcoolIncluApresClic: Boolean? = null
         compose.setContent {
             TableTheme {
                 ExplorerEcran(
@@ -57,8 +58,9 @@ class ExplorerEcranTest {
                     etatCocktails = EtatCocktailsExplorer(
                         peutVoirAlcool = true,
                         types = TypeCocktailExplorer.entries.toSet(),
-                        resultat = UiState.Contenu(listOf(Cocktail("cocktaildb:11007", "Mojito", true, emptyList(), listOf("Stir.")))),
+                        resultat = UiState.Contenu(listOf(CocktailCarteExplorer(Apercu("cocktaildb:11007", "Mojito"), true))),
                     ),
+                    onTypeCocktail = { _, actif -> alcoolIncluApresClic = actif },
                     onOuvrirCocktail = { cocktailOuvert = it },
                     etatVins = EtatVinsExplorer(
                         peutVoirAlcool = true,
@@ -71,7 +73,9 @@ class ExplorerEcranTest {
         }
         compose.onNodeWithText("Cocktails").performClick()
         compose.onAllNodesWithText("Avec alcool").assertCountEquals(2)
-        compose.onNodeWithText("Sans alcool").assertIsDisplayed()
+        compose.onAllNodesWithText("Avec alcool").onFirst().performClick()
+        assertEquals(false, alcoolIncluApresClic)
+        compose.onNodeWithText("Sans alcool").assertDoesNotExist()
         compose.onNodeWithText("Mojito").performClick()
         assertEquals("cocktaildb:11007", cocktailOuvert)
         compose.onNodeWithText("Vins").performClick()
@@ -90,7 +94,7 @@ class ExplorerEcranTest {
                     etatCocktails = EtatCocktailsExplorer(
                         peutVoirAlcool = true,
                         types = TypeCocktailExplorer.entries.toSet(),
-                        resultat = UiState.Contenu(listOf(Cocktail("cocktaildb:11007", "Mojito", true, emptyList(), listOf("Stir.")))),
+                        resultat = UiState.Contenu(listOf(CocktailCarteExplorer(Apercu("cocktaildb:11007", "Mojito"), true))),
                     ),
                     etatVins = EtatVinsExplorer(
                         peutVoirAlcool = true,
@@ -115,7 +119,7 @@ class ExplorerEcranTest {
                     onRecherche = {}, onOuvrirFiche = {}, onVoirPlus = {}, onReessayer = {},
                     onCategorie = {}, onPays = {}, onRegime = {}, onMateriel = {}, onOptions = {},
                     etatCocktails = EtatCocktailsExplorer(
-                        resultat = UiState.Contenu(listOf(Cocktail("cocktaildb:178332", "Virgin Mojito", false, emptyList(), listOf("Stir.")))),
+                        resultat = UiState.Contenu(listOf(CocktailCarteExplorer(Apercu("cocktaildb:178332", "Virgin Mojito"), false))),
                     ),
                 )
             }

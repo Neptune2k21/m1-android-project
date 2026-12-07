@@ -27,7 +27,9 @@ class FicheCocktailViewModelTest {
             return source
         }
         override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> = error("inutilisé")
+        override suspend fun listerCocktails(avecAlcool: Boolean) = ResultatApi.Succes(emptyList<com.example.m1_android_project.core.model.Apercu>())
     }
+
     private fun viewModel() = FicheCocktailViewModel(SavedStateHandle(mapOf("id" to cocktail.id)), boissons, profils)
 
     @Test fun regleAlcoolExigeMajoriteEtChoixExplicites() {

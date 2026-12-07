@@ -2,6 +2,7 @@ package com.example.m1_android_project.explorer
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.*
@@ -132,7 +133,9 @@ fun ExplorerEcran(
         OutlinedTextField(
             texteRecherche, rechercher, Modifier.fillMaxWidth().padding(top = espaces.l),
             placeholder = { Text(stringResource(placeholder)) },
-            singleLine = true, shape = TableTheme.formes.bouton,
+            singleLine = true,
+            shape = TableTheme.formes.bouton,
+            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
         )
         when (ongletActif) {
             0 -> {
@@ -184,19 +187,17 @@ fun ExplorerEcran(
             }
             1 -> {
                 if (etatCocktails.peutVoirAlcool) {
-                    Row(
-                        Modifier.fillMaxWidth().padding(vertical = espaces.s),
-                        horizontalArrangement = Arrangement.spacedBy(espaces.s),
-                    ) {
-                        TypeCocktailExplorer.entries.forEach { type ->
-                            val choisi = type in etatCocktails.types
-                            FilterChip(
-                                selected = choisi,
-                                onClick = { onTypeCocktail(type, !choisi) },
-                                label = { Text(stringResource(if (type == TypeCocktailExplorer.AvecAlcool) R.string.explorer_avec_alcool else R.string.explorer_sans_alcool)) },
-                            )
-                        }
-                    }
+                    val inclureAlcool = TypeCocktailExplorer.AvecAlcool in etatCocktails.types
+                    FilterChip(
+                        selected = inclureAlcool,
+                        onClick = { onTypeCocktail(TypeCocktailExplorer.AvecAlcool, !inclureAlcool) },
+                        label = { Text(stringResource(R.string.explorer_avec_alcool)) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = TableTheme.couleurs.accent,
+                            selectedLabelColor = TableTheme.couleurs.surAccent,
+                            selectedLeadingIconColor = TableTheme.couleurs.surAccent,
+                        ),
+                    )
                 }
                 StateScreen(etatCocktails.resultat, onReessayerCocktails, Modifier.weight(1f)) { cocktails ->
                     if (cocktails.isEmpty()) {
@@ -209,8 +210,8 @@ fun ExplorerEcran(
                             horizontalArrangement = Arrangement.spacedBy(espaces.m),
                             contentPadding = PaddingValues(top = espaces.s, bottom = espaces.xl),
                         ) {
-                            items(cocktails, key = Cocktail::id) { cocktail ->
-                                CarteCocktail(cocktail) { onOuvrirCocktail(cocktail.id) }
+                            items(cocktails, key = { it.apercu.id }) { cocktail ->
+                                CarteCocktail(cocktail) { onOuvrirCocktail(cocktail.apercu.id) }
                             }
                         }
                     }
@@ -269,15 +270,15 @@ private fun CartePlat(plat: PlatExplorer, principal: Boolean, onClick: () -> Uni
 }
 
 @Composable
-private fun CarteCocktail(cocktail: Cocktail, onClick: () -> Unit) {
+private fun CarteCocktail(cocktail: CocktailCarteExplorer, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().clip(TableTheme.formes.photo).clickable(onClick = onClick)) {
         AsyncImage(
-            cocktail.photoUrl, null,
+            cocktail.apercu.photoUrl, null,
             Modifier.fillMaxWidth().aspectRatio(1.05f).clip(TableTheme.formes.photo)
                 .background(TableTheme.couleurs.teinteAccent),
             contentScale = ContentScale.Crop,
         )
-        Text(cocktail.nom, Modifier.padding(top = TableTheme.espacements.s),
+        Text(cocktail.apercu.nom, Modifier.padding(top = TableTheme.espacements.s),
             style = TableTheme.typo.action, color = TableTheme.couleurs.texte)
         Text(
             stringResource(if (cocktail.contientAlcool) R.string.explorer_avec_alcool else R.string.explorer_sans_alcool),
