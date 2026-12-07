@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
@@ -20,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.annotation.StringRes
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
@@ -35,6 +38,8 @@ import com.example.m1_android_project.core.designsystem.composant.BadgeInfo
 import com.example.m1_android_project.core.designsystem.composant.BandeauDate
 import com.example.m1_android_project.core.designsystem.composant.LigneNumerotee
 import com.example.m1_android_project.core.designsystem.composant.PastilleNumero
+import com.example.m1_android_project.core.designsystem.composant.Puce
+import com.example.m1_android_project.core.designsystem.composant.PucePays
 import com.example.m1_android_project.core.designsystem.composant.TitreAccentue
 import com.example.m1_android_project.core.designsystem.composant.langueDesTextes
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
@@ -45,12 +50,15 @@ import com.example.m1_android_project.core.model.CouleurVin
 import com.example.m1_android_project.core.model.ElementCarte
 import com.example.m1_android_project.core.model.Equipement
 import com.example.m1_android_project.core.model.Recette
+import com.example.m1_android_project.core.model.Regime
 import com.example.m1_android_project.core.model.Vin
 import com.example.m1_android_project.core.model.lireMateriel
 import com.example.m1_android_project.core.model.lireTemps
 import com.example.m1_android_project.core.model.nomPays
 import com.example.m1_android_project.core.navigation.RemonterAuRetouche
+import com.example.m1_android_project.core.navigation.Routes
 import com.example.m1_android_project.core.navigation.photoPartagee
+import com.example.m1_android_project.core.network.Sources
 import com.example.m1_android_project.core.state.AppError
 import com.example.m1_android_project.core.state.Place
 import com.example.m1_android_project.core.state.UiState
@@ -64,6 +72,7 @@ fun CarteRoute(
     onOuvrirFiche: (String) -> Unit,
     onOuvrirCocktail: (String) -> Unit,
     onOuvrirVin: (String) -> Unit,
+    onOuvrirExplorer: (Routes.Explorer) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: CarteViewModel = hiltViewModel(),
 ) {
@@ -78,6 +87,7 @@ fun CarteRoute(
         onReessayer = viewModel::reessayer,
         onOuvrirFiche = onOuvrirFiche,
         onOuvrirBoisson = { boisson -> if (boisson is Vin) onOuvrirVin(boisson.id) else onOuvrirCocktail(boisson.id) },
+        onOuvrirExplorer = onOuvrirExplorer,
         modifier = modifier,
     )
 }
@@ -89,6 +99,7 @@ fun CarteEcran(
     onReessayer: () -> Unit,
     onOuvrirFiche: (String) -> Unit,
     onOuvrirBoisson: (Boisson) -> Unit,
+    onOuvrirExplorer: (Routes.Explorer) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val espacements = TableTheme.espacements
@@ -101,7 +112,7 @@ fun CarteEcran(
             style = TableTheme.typo.section,
         )
         StateScreen(etat, onReessayer, Modifier.weight(1f)) { carte ->
-            Carte(carte, onReessayer, onOuvrirFiche, onOuvrirBoisson)
+            Carte(carte, onReessayer, onOuvrirFiche, onOuvrirBoisson, onOuvrirExplorer)
         }
     }
 }
@@ -112,6 +123,7 @@ private fun Carte(
     onReessayer: () -> Unit,
     onOuvrirFiche: (String) -> Unit,
     onOuvrirBoisson: (Boisson) -> Unit,
+    onOuvrirExplorer: (Routes.Explorer) -> Unit,
 ) {
     val espacements = TableTheme.espacements
     val liste = rememberLazyListState()
@@ -147,6 +159,84 @@ private fun Carte(
                     vide = stringResource(R.string.table_dessert_vide),
                     onOuvrir = { onOuvrirFiche(it.id) },
                     onReessayer = onReessayer,
+                )
+            }
+        }
+        item { RaccourcisCarte(onOuvrirExplorer, Modifier.padding(top = espacements.xxl)) }
+    }
+}
+
+private data class Envie(
+    @StringRes val libelle: Int,
+    val categorie: String? = null,
+    val regime: Regime? = null,
+)
+
+private data class PaysEnVedette(val code: String, val origineCulinaire: String)
+
+private val envies = listOf(
+    Envie(R.string.carte_envie_pates, categorie = "Pasta"),
+    Envie(R.string.carte_envie_mer, categorie = "Seafood"),
+    Envie(R.string.carte_envie_vegetarien, regime = Regime.Vegetarien),
+    Envie(R.string.carte_envie_desserts, categorie = "Dessert"),
+    Envie(R.string.carte_envie_poulet, categorie = "Chicken"),
+    Envie(R.string.carte_envie_boeuf, categorie = "Beef"),
+    Envie(R.string.carte_envie_petit_dejeuner, categorie = "Breakfast"),
+    Envie(R.string.carte_envie_entrees, categorie = "Starter"),
+    Envie(R.string.carte_envie_accompagnements, categorie = "Side"),
+    Envie(R.string.carte_envie_vegetalien, categorie = "Vegan"),
+)
+
+private val paysEnVedette = listOf(
+    PaysEnVedette("FR", "French"),
+    PaysEnVedette("IT", "Italian"),
+    PaysEnVedette("MX", "Mexican"),
+    PaysEnVedette("IN", "Indian"),
+    PaysEnVedette("JP", "Japanese"),
+    PaysEnVedette("CN", "Chinese"),
+    PaysEnVedette("TH", "Thai"),
+    PaysEnVedette("GR", "Greek"),
+    PaysEnVedette("MA", "Moroccan"),
+)
+
+/** Deux accès directs aux filtres existants d’Explorer, après le repas du jour. */
+@Composable
+private fun RaccourcisCarte(
+    onOuvrirExplorer: (Routes.Explorer) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val espacements = TableTheme.espacements
+    Column(modifier.fillMaxWidth()) {
+        Text(
+            stringResource(R.string.carte_par_envie),
+            style = TableTheme.typo.section,
+            color = TableTheme.couleurs.texte,
+        )
+        LazyRow(
+            modifier = Modifier.padding(top = espacements.m),
+            horizontalArrangement = Arrangement.spacedBy(espacements.s),
+        ) {
+            items(envies, key = Envie::libelle) { envie ->
+                Puce(stringResource(envie.libelle), onClick = {
+                    onOuvrirExplorer(Routes.Explorer(categorie = envie.categorie, regime = envie.regime?.name))
+                })
+            }
+        }
+        Text(
+            stringResource(R.string.carte_par_pays),
+            modifier = Modifier.padding(top = espacements.xl),
+            style = TableTheme.typo.section,
+            color = TableTheme.couleurs.texte,
+        )
+        LazyRow(
+            modifier = Modifier.padding(top = espacements.m),
+            horizontalArrangement = Arrangement.spacedBy(espacements.s),
+        ) {
+            items(paysEnVedette, key = PaysEnVedette::code) { pays ->
+                PucePays(
+                    nom = nomPays(pays.code),
+                    drapeau = Sources.drapeau(pays.code),
+                    onClick = { onOuvrirExplorer(Routes.Explorer(pays = pays.origineCulinaire)) },
                 )
             }
         }

@@ -11,7 +11,7 @@ import com.example.m1_android_project.R
 /** Onglets de la barre dans leur ordre d'affichage */
 enum class Onglet(val route: Any, @StringRes val libelle: Int) {
     Carte(Routes.Carte, R.string.onglet_carte),
-    Explorer(Routes.Explorer, R.string.onglet_explorer),
+    Explorer(Routes.Explorer(), R.string.onglet_explorer),
     Accords(Routes.Accords, R.string.onglet_accords),
     Courses(Routes.Courses, R.string.onglet_courses),
     Favoris(Routes.Favoris, R.string.onglet_favoris),

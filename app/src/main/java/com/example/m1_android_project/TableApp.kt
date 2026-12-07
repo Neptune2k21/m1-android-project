@@ -115,6 +115,7 @@ fun TableApp(
                             onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
                             onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
+                            onOuvrirExplorer = { navController.navigate(it) },
                         )
                     }
                     ecran<Routes.Explorer> {
