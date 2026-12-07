@@ -1,6 +1,5 @@
 package com.example.m1_android_project.core.preferences
 
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.example.m1_android_project.core.model.*
 import java.io.File
 import kotlinx.coroutines.*
@@ -17,7 +16,7 @@ class StockagePreferencesTest {
     @Test fun ecritureObservableEtPersistante() = runTest {
         val fichier = File(dossier.root, "profil.preferences_pb")
         var scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-        fun stockage() = StockagePreferences(PreferenceDataStoreFactory.create(scope = scope) { fichier })
+        fun stockage() = StockagePreferences(creerPreferencesJvm(fichier, scope))
         var stockage = stockage()
         assertEquals(PreferencesUtilisateur(), stockage.preferences.first())
         val profil = Profil(Majorite.Majeur, PreferenceBoissons.VinsEtCocktails,
