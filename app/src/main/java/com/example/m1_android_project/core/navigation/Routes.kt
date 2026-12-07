@@ -6,7 +6,8 @@ import kotlinx.serialization.Serializable
 object Routes {
     @Serializable data object Carte
 
-    @Serializable data object Explorer
+    /** Sans filtre via l’onglet ; filtre initial fourni par les raccourcis de la carte. */
+    @Serializable data class Explorer(val categorie: String? = null, val pays: String? = null, val regime: String? = null)
 
     @Serializable data object Accords
 

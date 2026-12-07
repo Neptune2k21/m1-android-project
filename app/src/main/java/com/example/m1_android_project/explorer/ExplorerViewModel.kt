@@ -34,7 +34,15 @@ class ExplorerViewModel @Inject constructor(
     profils: ProfilRepository,
     private val regles: ReglesRegimes,
 ) : ViewModel() {
-    private val _etat = MutableStateFlow(EtatExplorer(texte = navigation["recherche"] ?: ""))
+    private val filtreInitialRegime = navigation.get<String>("regime")?.let { runCatching { Regime.valueOf(it) }.getOrNull() }
+    private val _etat = MutableStateFlow(
+        EtatExplorer(
+            texte = navigation["recherche"] ?: "",
+            categorie = navigation["categorie"],
+            pays = navigation["pays"],
+            regimes = setOfNotNull(filtreInitialRegime),
+        ),
+    )
     val etat = _etat.asStateFlow()
     private var profil = Profil()
     private var initial = true
@@ -52,7 +60,10 @@ class ExplorerViewModel @Inject constructor(
                 val changement = profil != it
                 profil = it
                 if (initial || changement) {
-                    _etat.update { e -> e.copy(regimes = it.regimes - Regime.DeTout, materiel = it.equipements.takeIf(Set<Equipement>::isNotEmpty)) }
+                    _etat.update { e -> e.copy(
+                        regimes = (it.regimes - Regime.DeTout) + setOfNotNull(filtreInitialRegime),
+                        materiel = it.equipements.takeIf(Set<Equipement>::isNotEmpty),
+                    ) }
                     initial = false
                     relancer()
                 }

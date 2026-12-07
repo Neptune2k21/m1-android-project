@@ -49,6 +49,7 @@ import com.example.m1_android_project.core.navigation.Onglet
 import com.example.m1_android_project.core.navigation.Routes
 import com.example.m1_android_project.core.navigation.allerA
 import com.example.m1_android_project.core.navigation.onglet
+import com.example.m1_android_project.core.navigation.ouvrirExplorerAvecFiltre
 import com.example.m1_android_project.courses.CompteurCoursesViewModel
 import com.example.m1_android_project.courses.CoursesRoute
 import com.example.m1_android_project.explorer.ExplorerRoute
@@ -115,6 +116,7 @@ fun TableApp(
                             onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
                             onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
+                            onOuvrirExplorer = { navController.ouvrirExplorerAvecFiltre(it) },
                         )
                     }
                     ecran<Routes.Explorer> {

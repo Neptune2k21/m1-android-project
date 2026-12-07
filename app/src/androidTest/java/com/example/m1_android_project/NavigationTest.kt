@@ -12,6 +12,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.onAllNodesWithText
 import com.example.m1_android_project.core.data.ProfilRepository
 import com.example.m1_android_project.core.model.Majorite
@@ -53,6 +55,45 @@ class NavigationTest {
         onglet("Explorer").performClick()
 
         regle.onNodeWithText("Plat 18").assertIsDisplayed()
+    }
+
+    @Test
+    fun raccourciVegetarienOuvreExplorerAvecUnFiltreRetirable() {
+        regle.onNodeWithText("Par envie").performScrollTo()
+        regle.onNodeWithText("Végétarien").performClick()
+
+        regle.onNodeWithText("Végétarien").assertIsDisplayed()
+        regle.onNodeWithText("Plat 1").assertIsDisplayed()
+        regle.onNodeWithText("Végétarien").performClick()
+        regle.onNodeWithText("Végétarien").assertDoesNotExist()
+    }
+
+    @Test
+    fun revenirALaCarteApresUnRaccourci() {
+        regle.onNodeWithText("Par envie").performScrollTo()
+        regle.onNodeWithText("Végétarien").performClick()
+        regle.onNodeWithText("Végétarien").assertIsDisplayed()
+
+        onglet("Carte").performClick()
+        regle.onNode(hasText("Carte") and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).assertIsDisplayed()
+        regle.onNodeWithText("Le verre").performScrollTo().assertIsDisplayed()
+
+        regle.onNodeWithText("Par envie").performScrollTo()
+        regle.onNodeWithText("Végétarien").performClick()
+        Espresso.pressBack()
+        regle.onNode(hasText("Carte") and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).assertIsDisplayed()
+    }
+
+    @Test
+    fun raccourciItalieOuvreExplorerAvecLePays() {
+        regle.onNodeWithText("Par pays").performScrollTo()
+        regle.onNode(hasScrollAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
+            .performTouchInput { swipeUp() }
+        val raccourci = regle.onNode(hasText("Italie") and SemanticsMatcher.expectValue(SemanticsProperties.Selected, false))
+        raccourci.performClick()
+
+        regle.onNode(hasText("Italie") and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).assertIsDisplayed()
+        regle.onNodeWithText("Plat 1").assertIsDisplayed()
     }
 
     @Test

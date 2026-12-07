@@ -18,7 +18,20 @@ class ExplorerViewModelTest {
     private val source = FauxExplorer()
     private val profils = FauxProfilRepository()
     private val regles = ReglesRegimes(mapOf(Regime.SansGluten to RegleRegime(mots = listOf("flour"))))
-    private fun vm() = ExplorerViewModel(SavedStateHandle(), source, profils, regles)
+    private fun vm(handle: SavedStateHandle = SavedStateHandle()) = ExplorerViewModel(handle, source, profils, regles)
+
+    @Test fun filtreInitialDeNavigationEstAppliqueEtLaNavigationNormaleResteSansFiltre() = runTest {
+        val normal = vm()
+        advanceUntilIdle()
+        assertNull(normal.etat.value.categorie)
+        assertNull(normal.etat.value.pays)
+
+        val depuisRaccourci = vm(SavedStateHandle(mapOf("categorie" to "Pasta", "pays" to "India", "regime" to "Vegetarien")))
+        advanceUntilIdle()
+        assertEquals("Pasta", depuisRaccourci.etat.value.categorie)
+        assertEquals("India", depuisRaccourci.etat.value.pays)
+        assertTrue(Regime.Vegetarien in depuisRaccourci.etat.value.regimes)
+    }
 
     @Test fun attendLaPauseDeSaisieEtAnnuleLaRecherchePrecedente() = runTest {
         val vm = vm()
