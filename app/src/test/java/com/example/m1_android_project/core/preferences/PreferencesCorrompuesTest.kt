@@ -2,7 +2,6 @@ package com.example.m1_android_project.core.preferences
 
 import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
@@ -57,7 +56,7 @@ class PreferencesCorrompuesTest {
     ) {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
-            val store = PreferenceDataStoreFactory.create(corruptionHandler = corruption, scope = scope) { fichier }
+            val store = creerPreferencesJvm(fichier, scope, corruption)
             bloc(StockagePreferences(store))
         } finally {
             scope.cancel()
