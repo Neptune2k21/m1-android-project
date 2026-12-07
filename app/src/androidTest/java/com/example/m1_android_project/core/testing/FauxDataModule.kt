@@ -77,8 +77,19 @@ class FauxProfilRepository @Inject constructor() : ProfilRepository {
 class FauxBoissonRepository @Inject constructor() : BoissonRepository {
     override fun observerCocktail(id: String): Flow<UiState<Cocktail>> =
         flowOf(UiState.Contenu(Cocktail(id, "Margarita", true, emptyList(), listOf("Shake."))))
-    override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> =
-        ResultatApi.Succes(emptyList())
+    override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> = ResultatApi.Succes(
+        listOf(
+            Cocktail("cocktaildb:11007", "Mojito", true, emptyList(), listOf("Stir.")),
+            Cocktail("cocktaildb:178332", "Virgin Mojito", false, emptyList(), listOf("Stir.")),
+        ).filter { it.nom.contains(nom, ignoreCase = true) },
+    )
+
+    override suspend fun listerCocktails(avecAlcool: Boolean) = ResultatApi.Succes(
+        listOf(
+            com.example.m1_android_project.core.model.Apercu("cocktaildb:11007", "Mojito"),
+            com.example.m1_android_project.core.model.Apercu("cocktaildb:178332", "Virgin Mojito"),
+        ).filter { (it.id == "cocktaildb:11007") == avecAlcool },
+    )
 }
 
 class FauxRecetteRepository @Inject constructor() : RecetteRepository {

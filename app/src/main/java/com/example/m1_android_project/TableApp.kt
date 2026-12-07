@@ -117,7 +117,13 @@ fun TableApp(
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
                         )
                     }
-                    ecran<Routes.Explorer> { ExplorerRoute(onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) }) }
+                    ecran<Routes.Explorer> {
+                        ExplorerRoute(
+                            onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
+                            onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
+                            onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
+                        )
+                    }
                     ecran<Routes.Accords> {
                         AccordsRoute(
                             onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },

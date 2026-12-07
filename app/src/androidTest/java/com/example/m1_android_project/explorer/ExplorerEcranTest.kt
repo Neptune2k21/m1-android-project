@@ -45,12 +45,89 @@ class ExplorerEcranTest {
         compose.onNodeWithText("Aucun plat", substring = true).assertDoesNotExist()
     }
 
-    @Test fun ongletsBoissonsRestentExplicites() {
-        afficher(EtatExplorer(resultats = UiState.Contenu(emptyList())), false)
+    @Test fun ongletsBoissonsAffichentLesResultatsEtOuvrentLesFiches() {
+        var cocktailOuvert = ""
+        var vinOuvert = ""
+        var alcoolIncluApresClic: Boolean? = null
+        compose.setContent {
+            TableTheme {
+                ExplorerEcran(
+                    etat = EtatExplorer(resultats = UiState.Contenu(emptyList())),
+                    onRecherche = {}, onOuvrirFiche = {}, onVoirPlus = {}, onReessayer = {},
+                    onCategorie = {}, onPays = {}, onRegime = {}, onMateriel = {}, onOptions = {},
+                    etatCocktails = EtatCocktailsExplorer(
+                        peutVoirAlcool = true,
+                        types = TypeCocktailExplorer.entries.toSet(),
+                        resultat = UiState.Contenu(listOf(CocktailCarteExplorer(Apercu("cocktaildb:11007", "Mojito"), true))),
+                    ),
+                    onTypeCocktail = { _, actif -> alcoolIncluApresClic = actif },
+                    onOuvrirCocktail = { cocktailOuvert = it },
+                    etatVins = EtatVinsExplorer(
+                        peutVoirAlcool = true,
+                        resultat = UiState.Contenu(listOf(Vin("vin:merlot", "Merlot", "Merlot", CouleurVin.Rouge,
+                            "Souple", emptyList(), temperatureServiceCelsius = 16))),
+                    ),
+                    onOuvrirVin = { vinOuvert = it },
+                )
+            }
+        }
         compose.onNodeWithText("Cocktails").performClick()
-        compose.onNodeWithText("Ce catalogue arrive prochainement.").assertIsDisplayed()
+        compose.onAllNodesWithText("Avec alcool").assertCountEquals(2)
+        compose.onAllNodesWithText("Avec alcool").onFirst().performClick()
+        assertEquals(false, alcoolIncluApresClic)
+        compose.onNodeWithText("Sans alcool").assertDoesNotExist()
+        compose.onNodeWithText("Mojito").performClick()
+        assertEquals("cocktaildb:11007", cocktailOuvert)
         compose.onNodeWithText("Vins").performClick()
-        compose.onNodeWithText("Ce catalogue arrive prochainement.").assertIsDisplayed()
+        compose.onNodeWithText("Rouge").assertIsDisplayed()
+        compose.onNodeWithText("Merlot").performClick()
+        assertEquals("vin:merlot", vinOuvert)
+    }
+
+    @Test fun cocktailsEtVinsRestentLisiblesEnSombrePourUnMajeur() {
+        compose.setContent {
+            TableTheme(sombre = true) {
+                ExplorerEcran(
+                    etat = EtatExplorer(resultats = UiState.Contenu(emptyList())),
+                    onRecherche = {}, onOuvrirFiche = {}, onVoirPlus = {}, onReessayer = {},
+                    onCategorie = {}, onPays = {}, onRegime = {}, onMateriel = {}, onOptions = {},
+                    etatCocktails = EtatCocktailsExplorer(
+                        peutVoirAlcool = true,
+                        types = TypeCocktailExplorer.entries.toSet(),
+                        resultat = UiState.Contenu(listOf(CocktailCarteExplorer(Apercu("cocktaildb:11007", "Mojito"), true))),
+                    ),
+                    etatVins = EtatVinsExplorer(
+                        peutVoirAlcool = true,
+                        resultat = UiState.Contenu(listOf(Vin("vin:merlot", "Merlot", "Merlot", CouleurVin.Rouge,
+                            "Souple", emptyList(), temperatureServiceCelsius = 16))),
+                    ),
+                )
+            }
+        }
+        compose.onNodeWithText("Cocktails").performClick()
+        compose.onNodeWithText("Mojito").assertIsDisplayed()
+        compose.onNodeWithText("Vins").performClick()
+        compose.onNodeWithText("Rouge").assertIsDisplayed()
+        compose.onNodeWithText("Merlot").assertIsDisplayed()
+    }
+
+    @Test fun profilRestreintMasqueLesVinsEtLeFiltreAlcool() {
+        compose.setContent {
+            TableTheme(sombre = true) {
+                ExplorerEcran(
+                    etat = EtatExplorer(resultats = UiState.Contenu(emptyList())),
+                    onRecherche = {}, onOuvrirFiche = {}, onVoirPlus = {}, onReessayer = {},
+                    onCategorie = {}, onPays = {}, onRegime = {}, onMateriel = {}, onOptions = {},
+                    etatCocktails = EtatCocktailsExplorer(
+                        resultat = UiState.Contenu(listOf(CocktailCarteExplorer(Apercu("cocktaildb:178332", "Virgin Mojito"), false))),
+                    ),
+                )
+            }
+        }
+        compose.onNodeWithText("Cocktails").performClick()
+        compose.onNodeWithText("Virgin Mojito").assertIsDisplayed()
+        compose.onNodeWithText("Avec alcool").assertDoesNotExist()
+        compose.onNodeWithText("Vins").assertDoesNotExist()
     }
 
     @Test fun lesPaysSeCherchentEtLesRegimesNeFormentPlusUneLongueListe() {

@@ -70,6 +70,7 @@ class AccordsViewModelTest {
         }
 
         override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> = ResultatApi.Succes(emptyList())
+        override suspend fun listerCocktails(avecAlcool: Boolean) = ResultatApi.Succes(emptyList<com.example.m1_android_project.core.model.Apercu>())
     }
 
     private val platDuJour = Recette("mealdb:52772", "Teriyaki Chicken Casserole", emptyList(), listOf("Bake."), categorie = "Chicken")
