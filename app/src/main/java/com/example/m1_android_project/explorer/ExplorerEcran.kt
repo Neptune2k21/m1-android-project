@@ -3,7 +3,9 @@ package com.example.m1_android_project.explorer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.*
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -13,24 +15,52 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import com.example.m1_android_project.core.navigation.LocalRetoucheOnglet
+import coil3.compose.AsyncImage
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.compose.AsyncImage
 import com.example.m1_android_project.R
 import com.example.m1_android_project.core.designsystem.composant.Bandeau
 import com.example.m1_android_project.core.designsystem.composant.BoutonSecondaire
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
 import com.example.m1_android_project.core.model.*
+import com.example.m1_android_project.core.navigation.LocalRetoucheOnglet
 import com.example.m1_android_project.core.state.*
 import com.example.m1_android_project.core.ui.*
 
 @Composable
-fun ExplorerRoute(onOuvrirFiche: (String) -> Unit, viewModel: ExplorerViewModel = hiltViewModel()) {
+fun ExplorerRoute(
+    onOuvrirFiche: (String) -> Unit,
+    onOuvrirCocktail: (String) -> Unit = {},
+    onOuvrirVin: (String) -> Unit = {},
+    viewModel: ExplorerViewModel = hiltViewModel(),
+    cocktailsViewModel: CocktailsExplorerViewModel = hiltViewModel(),
+    vinsViewModel: VinsExplorerViewModel = hiltViewModel(),
+) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
-    ExplorerEcran(etat, viewModel::chercher, onOuvrirFiche, viewModel::voirPlus, viewModel::reessayer,
-        viewModel::categorie, viewModel::pays, viewModel::regime, viewModel::materiel, viewModel::reessayerOptions)
+    val etatCocktails by cocktailsViewModel.etat.collectAsStateWithLifecycle()
+    val etatVins by vinsViewModel.etat.collectAsStateWithLifecycle()
+    ExplorerEcran(
+        etat = etat,
+        onRecherche = viewModel::chercher,
+        onOuvrirFiche = onOuvrirFiche,
+        onVoirPlus = viewModel::voirPlus,
+        onReessayer = viewModel::reessayer,
+        onCategorie = viewModel::categorie,
+        onPays = viewModel::pays,
+        onRegime = viewModel::regime,
+        onMateriel = viewModel::materiel,
+        onOptions = viewModel::reessayerOptions,
+        etatCocktails = etatCocktails,
+        onRechercheCocktails = cocktailsViewModel::chercher,
+        onTypeCocktail = cocktailsViewModel::type,
+        onReessayerCocktails = cocktailsViewModel::reessayer,
+        onOuvrirCocktail = onOuvrirCocktail,
+        etatVins = etatVins,
+        onRechercheVins = vinsViewModel::chercher,
+        onReessayerVins = vinsViewModel::reessayer,
+        onOuvrirVin = onOuvrirVin,
+    )
 }
 
 @Composable
@@ -46,6 +76,15 @@ fun ExplorerEcran(
     onMateriel: (Equipement) -> Unit,
     onOptions: () -> Unit,
     modifier: Modifier = Modifier,
+    etatCocktails: EtatCocktailsExplorer = EtatCocktailsExplorer(),
+    onRechercheCocktails: (String) -> Unit = {},
+    onTypeCocktail: (TypeCocktailExplorer, Boolean) -> Unit = { _, _ -> },
+    onReessayerCocktails: () -> Unit = {},
+    onOuvrirCocktail: (String) -> Unit = {},
+    etatVins: EtatVinsExplorer = EtatVinsExplorer(),
+    onRechercheVins: (String) -> Unit = {},
+    onReessayerVins: () -> Unit = {},
+    onOuvrirVin: (String) -> Unit = {},
 ) {
     var onglet by rememberSaveable { mutableIntStateOf(0) }
     var filtres by rememberSaveable { mutableStateOf(false) }
@@ -61,73 +100,146 @@ fun ExplorerEcran(
             derniersCriteres = criteres
         }
     }
+
+    val afficherVins = etatCocktails.peutVoirAlcool
+    val ongletActif = if (!afficherVins && onglet == 2) 1 else onglet
+    LaunchedEffect(ongletActif) { if (onglet != ongletActif) onglet = ongletActif }
+    val onglets = buildList {
+        add(R.string.explorer_plats)
+        add(R.string.explorer_cocktails)
+        if (afficherVins) add(R.string.explorer_vins)
+    }
+    val texteRecherche = when (ongletActif) {
+        0 -> etat.texte
+        1 -> etatCocktails.texte
+        else -> etatVins.texte
+    }
+    val rechercher: (String) -> Unit = when (ongletActif) {
+        0 -> onRecherche
+        1 -> onRechercheCocktails
+        else -> onRechercheVins
+    }
+    val placeholder = if (ongletActif == 0) R.string.explorer_recherche else R.string.explorer_recherche_boisson
+
     Column(modifier.fillMaxSize().background(TableTheme.couleurs.fond).padding(horizontal = espaces.marge)) {
         Text(stringResource(R.string.onglet_explorer), Modifier.padding(vertical = espaces.l).semantics { heading() },
             style = TableTheme.typo.titre, color = TableTheme.couleurs.texte)
-        PrimaryTabRow(selectedTabIndex = onglet, containerColor = TableTheme.couleurs.fond, contentColor = TableTheme.couleurs.action) {
-            listOf(R.string.explorer_plats, R.string.explorer_cocktails, R.string.explorer_vins).forEachIndexed { index, titre ->
-                Tab(onglet == index, onClick = { onglet = index }, text = { Text(stringResource(titre), style = TableTheme.typo.action) })
+        PrimaryTabRow(selectedTabIndex = ongletActif.coerceAtMost(onglets.lastIndex), containerColor = TableTheme.couleurs.fond, contentColor = TableTheme.couleurs.action) {
+            onglets.forEachIndexed { index, titre ->
+                Tab(ongletActif == index, onClick = { onglet = index }, text = { Text(stringResource(titre), style = TableTheme.typo.action) })
             }
         }
-        if (onglet != 0) {
-            Text(stringResource(R.string.explorer_bientot), Modifier.padding(vertical = espaces.xl),
-                style = TableTheme.typo.corps, color = TableTheme.couleurs.texteSecondaire)
-        } else {
-            OutlinedTextField(
-                etat.texte, onRecherche, Modifier.fillMaxWidth().padding(top = espaces.l),
-                placeholder = { Text(stringResource(R.string.explorer_recherche)) },
-                singleLine = true, shape = TableTheme.formes.bouton,
-            )
-            FlowRow(
-                Modifier.fillMaxWidth().padding(vertical = espaces.s),
-                horizontalArrangement = Arrangement.spacedBy(espaces.s),
-                verticalArrangement = Arrangement.spacedBy(espaces.s),
-            ) {
-                FilterChip(false, { filtres = true }, label = { Text(stringResource(R.string.explorer_filtres,
-                    etat.regimes.size + (etat.materiel?.size ?: 0) + listOfNotNull(etat.categorie, etat.pays).size)) })
-                etat.categorie?.let { PuceActive(it) { onCategorie(null) } }
-                etat.pays?.let { origine ->
-                    PuceActive(etat.paysDisponibles.firstOrNull { it.origineCulinaire == origine }?.let {
-                        it.code?.let(::nomPays) ?: it.nom
-                    } ?: origine) { onPays(null) }
-                }
-                etat.regimes.forEach { regime -> PuceActive(stringResource(regime.libelle())) { onRegime(regime) } }
-                etat.materiel.orEmpty().forEach { appareil -> PuceActive(stringResource(appareil.libelle())) { onMateriel(appareil) } }
-            }
-            val contenu = etat.resultats as? UiState.Contenu
-            if (contenu?.erreur != null) {
-                Bandeau(
-                    titre = stringResource(R.string.explorer_partiel),
-                    message = stringResource(R.string.explorer_partiel_message),
-                    action = stringResource(R.string.reessayer), onAction = onReessayer,
-                )
-            }
-            StateScreen(contenu?.copy(erreur = null) ?: etat.resultats, onReessayer, Modifier.weight(1f)) { plats ->
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(2), state = grille,
-                    verticalArrangement = Arrangement.spacedBy(espaces.l),
-                    horizontalArrangement = Arrangement.spacedBy(espaces.m),
-                    contentPadding = PaddingValues(bottom = espaces.xl),
+        OutlinedTextField(
+            texteRecherche, rechercher, Modifier.fillMaxWidth().padding(top = espaces.l),
+            placeholder = { Text(stringResource(placeholder)) },
+            singleLine = true, shape = TableTheme.formes.bouton,
+        )
+        when (ongletActif) {
+            0 -> {
+                FlowRow(
+                    Modifier.fillMaxWidth().padding(vertical = espaces.s),
+                    horizontalArrangement = Arrangement.spacedBy(espaces.s),
+                    verticalArrangement = Arrangement.spacedBy(espaces.s),
                 ) {
-                    if (plats.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
-                        Text(stringResource(if (etat.suite) R.string.explorer_vide else R.string.explorer_vide_final),
-                            style = TableTheme.typo.corps, color = TableTheme.couleurs.texte)
+                    FilterChip(false, { filtres = true }, label = { Text(stringResource(R.string.explorer_filtres,
+                        etat.regimes.size + (etat.materiel?.size ?: 0) + listOfNotNull(etat.categorie, etat.pays).size)) })
+                    etat.categorie?.let { PuceActive(it) { onCategorie(null) } }
+                    etat.pays?.let { origine ->
+                        PuceActive(etat.paysDisponibles.firstOrNull { it.origineCulinaire == origine }?.let {
+                            it.code?.let(::nomPays) ?: it.nom
+                        } ?: origine) { onPays(null) }
                     }
-                    itemsIndexed(plats, key = { _, plat -> plat.recette.id }, span = { index, _ ->
-                        GridItemSpan(if (index == 0) maxLineSpan else 1)
-                    }) { index, plat ->
-                        CartePlat(plat, index == 0) { onOuvrirFiche(plat.recette.id) }
+                    etat.regimes.forEach { regime -> PuceActive(stringResource(regime.libelle())) { onRegime(regime) } }
+                    etat.materiel.orEmpty().forEach { appareil -> PuceActive(stringResource(appareil.libelle())) { onMateriel(appareil) } }
+                }
+                val contenu = etat.resultats as? UiState.Contenu
+                if (contenu?.erreur != null) {
+                    Bandeau(
+                        titre = stringResource(R.string.explorer_partiel),
+                        message = stringResource(R.string.explorer_partiel_message),
+                        action = stringResource(R.string.reessayer), onAction = onReessayer,
+                    )
+                }
+                StateScreen(contenu?.copy(erreur = null) ?: etat.resultats, onReessayer, Modifier.weight(1f)) { plats ->
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(2), state = grille,
+                        verticalArrangement = Arrangement.spacedBy(espaces.l),
+                        horizontalArrangement = Arrangement.spacedBy(espaces.m),
+                        contentPadding = PaddingValues(bottom = espaces.xl),
+                    ) {
+                        if (plats.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
+                            Text(stringResource(if (etat.suite) R.string.explorer_vide else R.string.explorer_vide_final),
+                                style = TableTheme.typo.corps, color = TableTheme.couleurs.texte)
+                        }
+                        itemsIndexed(plats, key = { _, plat -> plat.recette.id }, span = { index, _ ->
+                            GridItemSpan(if (index == 0) maxLineSpan else 1)
+                        }) { index, plat ->
+                            CartePlat(plat, index == 0) { onOuvrirFiche(plat.recette.id) }
+                        }
+                        if (etat.suite) item(span = { GridItemSpan(maxLineSpan) }) {
+                            BoutonSecondaire(stringResource(R.string.explorer_plus), onVoirPlus, Modifier.fillMaxWidth(), actif = !etat.chargeSuite)
+                        }
                     }
-                    if (etat.suite) item(span = { GridItemSpan(maxLineSpan) }) {
-                        BoutonSecondaire(stringResource(R.string.explorer_plus), onVoirPlus, Modifier.fillMaxWidth(), actif = !etat.chargeSuite)
+                }
+            }
+            1 -> {
+                if (etatCocktails.peutVoirAlcool) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = espaces.s),
+                        horizontalArrangement = Arrangement.spacedBy(espaces.s),
+                    ) {
+                        TypeCocktailExplorer.entries.forEach { type ->
+                            val choisi = type in etatCocktails.types
+                            FilterChip(
+                                selected = choisi,
+                                onClick = { onTypeCocktail(type, !choisi) },
+                                label = { Text(stringResource(if (type == TypeCocktailExplorer.AvecAlcool) R.string.explorer_avec_alcool else R.string.explorer_sans_alcool)) },
+                            )
+                        }
+                    }
+                }
+                StateScreen(etatCocktails.resultat, onReessayerCocktails, Modifier.weight(1f)) { cocktails ->
+                    if (cocktails.isEmpty()) {
+                        Text(stringResource(R.string.explorer_aucun_cocktail), Modifier.padding(top = espaces.m),
+                            style = TableTheme.typo.corps, color = TableTheme.couleurs.texteSecondaire)
+                    } else {
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(2),
+                            verticalArrangement = Arrangement.spacedBy(espaces.l),
+                            horizontalArrangement = Arrangement.spacedBy(espaces.m),
+                            contentPadding = PaddingValues(top = espaces.s, bottom = espaces.xl),
+                        ) {
+                            items(cocktails, key = Cocktail::id) { cocktail ->
+                                CarteCocktail(cocktail) { onOuvrirCocktail(cocktail.id) }
+                            }
+                        }
+                    }
+                }
+            }
+            else -> StateScreen(etatVins.resultat, onReessayerVins, Modifier.weight(1f)) { vins ->
+                if (vins.isEmpty()) {
+                    Text(stringResource(R.string.explorer_aucun_vin), Modifier.padding(top = espaces.m),
+                        style = TableTheme.typo.corps, color = TableTheme.couleurs.texteSecondaire)
+                } else {
+                    LazyColumn(contentPadding = PaddingValues(top = espaces.s, bottom = espaces.xl)) {
+                        CouleurVin.entries.forEach { couleur ->
+                            val groupe = vins.filter { it.couleur == couleur }
+                            if (groupe.isNotEmpty()) {
+                                item(key = "couleur-$couleur") {
+                                    Text(stringResource(couleur.libelle()), Modifier.padding(vertical = espaces.s).semantics { heading() },
+                                        style = TableTheme.typo.section, color = TableTheme.couleurs.action)
+                                }
+                                items(groupe, key = Vin::id) { vin ->
+                                    CarteVin(vin) { onOuvrirVin(vin.id) }
+                                }
+                            }
+                        }
                     }
                 }
             }
         }
     }
-    if (filtres) FiltresExplorer(
-        etat, { filtres = false }, onCategorie, onPays, onRegime, onMateriel, onOptions,
-    )
+    if (filtres) FiltresExplorer(etat, { filtres = false }, onCategorie, onPays, onRegime, onMateriel, onOptions)
 }
 
 @Composable
@@ -154,6 +266,42 @@ private fun CartePlat(plat: PlatExplorer, principal: Boolean, onClick: () -> Uni
         }
         if (plat.materiel.isEmpty()) Text(stringResource(R.string.explorer_materiel_inconnu), style = TableTheme.typo.corps, color = couleurs.texteSecondaire)
     }
+}
+
+@Composable
+private fun CarteCocktail(cocktail: Cocktail, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth().clip(TableTheme.formes.photo).clickable(onClick = onClick)) {
+        AsyncImage(
+            cocktail.photoUrl, null,
+            Modifier.fillMaxWidth().aspectRatio(1.05f).clip(TableTheme.formes.photo)
+                .background(TableTheme.couleurs.teinteAccent),
+            contentScale = ContentScale.Crop,
+        )
+        Text(cocktail.nom, Modifier.padding(top = TableTheme.espacements.s),
+            style = TableTheme.typo.action, color = TableTheme.couleurs.texte)
+        Text(
+            stringResource(if (cocktail.contientAlcool) R.string.explorer_avec_alcool else R.string.explorer_sans_alcool),
+            style = TableTheme.typo.corps, color = TableTheme.couleurs.texteSecondaire,
+        )
+    }
+}
+
+@Composable
+private fun CarteVin(vin: Vin, onClick: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(TableTheme.formes.carte).clickable(onClick = onClick)
+            .padding(vertical = TableTheme.espacements.m),
+    ) {
+        Text(vin.nom, style = TableTheme.typo.action, color = TableTheme.couleurs.texte)
+        Text(vin.cepage, style = TableTheme.typo.corps, color = TableTheme.couleurs.texteSecondaire)
+    }
+}
+
+private fun CouleurVin.libelle(): Int = when (this) {
+    CouleurVin.Rouge -> R.string.vin_rouge
+    CouleurVin.Blanc -> R.string.vin_blanc
+    CouleurVin.Rose -> R.string.vin_rose
+    CouleurVin.Effervescent -> R.string.vin_effervescent
 }
 
 @ThemePreviews

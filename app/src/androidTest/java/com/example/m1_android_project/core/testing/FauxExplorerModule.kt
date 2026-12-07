@@ -12,6 +12,14 @@ import dagger.hilt.testing.TestInstallIn
 @Module
 @TestInstallIn(components = [SingletonComponent::class], replaces = [ExplorerModule::class])
 object FauxExplorerModule {
+    @Provides fun cocktails(): CocktailsExplorerRepository = object : CocktailsExplorerRepository {
+        override suspend fun rechercher(nom: String) = ResultatApi.Succes(
+            listOf(
+                Cocktail("cocktaildb:11007", "Mojito", true, emptyList(), listOf("Stir.")),
+                Cocktail("cocktaildb:178332", "Virgin Mojito", false, emptyList(), listOf("Stir.")),
+            ).filter { nom.isBlank() || it.nom.contains(nom, ignoreCase = true) })
+    }
+
     @Provides fun explorer(): ExplorerRepository = object : ExplorerRepository {
         override suspend fun categories() = ResultatApi.Succes(listOf(Categorie("Vegetarian")))
         override suspend fun pays() = ResultatApi.Succes(listOf(Pays("IT", "Italy", "Italian")))
