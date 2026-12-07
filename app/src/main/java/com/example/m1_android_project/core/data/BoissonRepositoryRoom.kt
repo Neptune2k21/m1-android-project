@@ -4,6 +4,7 @@ import com.example.m1_android_project.core.database.dao.BoissonDao
 import com.example.m1_android_project.core.database.mapper.toDomainOuNull
 import com.example.m1_android_project.core.database.mapper.toEntity
 import com.example.m1_android_project.core.di.IoDispatcher
+import com.example.m1_android_project.core.model.Apercu
 import com.example.m1_android_project.core.model.Cocktail
 import com.example.m1_android_project.core.network.ResultatApi
 import com.example.m1_android_project.core.network.cocktaildb.CocktailDbDataSource
@@ -33,4 +34,7 @@ class BoissonRepositoryRoom @Inject constructor(
 
     override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> =
         withContext(io) { source.chercher(nom) }
+
+    override suspend fun listerCocktails(avecAlcool: Boolean): ResultatApi<List<Apercu>> =
+        withContext(io) { source.parAlcool(avecAlcool) }
 }
