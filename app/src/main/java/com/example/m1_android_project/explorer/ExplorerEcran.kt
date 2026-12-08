@@ -261,34 +261,68 @@ private fun PuceActive(texte: String, onRetirer: () -> Unit) {
 @Composable
 private fun CartePlat(plat: PlatExplorer, principal: Boolean, emblematique: PaysCarte?, onClick: () -> Unit) {
     val couleurs = TableTheme.couleurs
-    Column(Modifier.clip(TableTheme.formes.photo)
-        .background(if (emblematique != null) couleurs.teinteAccent else couleurs.fond)
-        .clickable(onClick = onClick)) {
-        if (emblematique != null) {
-            Row(Modifier.padding(TableTheme.espacements.s)) {
-                AsyncImage(Sources.drapeau(emblematique.code.lowercase()), null,
-                    Modifier.size(24.dp), contentScale = ContentScale.Crop)
-                Text(" " + emblematique.nom + " · " + stringResource(R.string.explorer_emblematique),
-                    style = TableTheme.typo.libelle, color = couleurs.action)
+    val espaces = TableTheme.espacements
+    Column(
+        Modifier.fillMaxWidth()
+            .clip(TableTheme.formes.photo)
+            .background(if (emblematique != null) couleurs.teinteAccent else couleurs.fond)
+            .clickable(onClick = onClick),
+    ) {
+        AsyncImage(
+            plat.recette.photoUrl, null,
+            Modifier.fillMaxWidth().aspectRatio(if (principal) 1.8f else 1.3f)
+                .background(couleurs.teinteAccent),
+            contentScale = ContentScale.Crop,
+        )
+        Column(
+            Modifier.fillMaxWidth().then(
+                if (emblematique != null) Modifier.padding(horizontal = espaces.s, vertical = espaces.s)
+                else Modifier,
+            ),
+        ) {
+            if (emblematique != null) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(espaces.s),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    AsyncImage(
+                        Sources.drapeau(emblematique.code.lowercase()),
+                        null,
+                        Modifier.size(24.dp).clip(TableTheme.formes.case),
+                        contentScale = ContentScale.Crop,
+                    )
+                    Text(
+                        stringResource(R.string.explorer_emblematique),
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        style = TableTheme.typo.libelle,
+                        color = couleurs.action,
+                    )
+                }
             }
-        }
-        AsyncImage(plat.recette.photoUrl, null, Modifier.fillMaxWidth().aspectRatio(if (principal) 1.8f else 1.3f)
-            .clip(TableTheme.formes.photo).background(couleurs.teinteAccent), contentScale = ContentScale.Crop)
-        Text(plat.recette.nom, Modifier.padding(top = TableTheme.espacements.s),
-            style = if (principal) TableTheme.typo.section else TableTheme.typo.action, color = couleurs.texte)
-        plat.recette.pays?.let { Text(nomPays(it), style = TableTheme.typo.corps, color = couleurs.texteSecondaire) }
-        when (val compatibilite = plat.compatibilite) {
-            Compatibilite.Compatible -> Unit
-            is Compatibilite.Signalee -> Text(stringResource(R.string.explorer_signalee), style = TableTheme.typo.corps, color = couleurs.texteSecondaire)
-            is Compatibilite.Adaptable -> compatibilite.substitutions.forEach {
-                Text(stringResource(R.string.explorer_substitution, it.ingredient, stringResource(it.remplacement.libelle())),
-                    style = TableTheme.typo.corps, color = couleurs.action)
+            Text(plat.recette.nom, Modifier.padding(top = espaces.s),
+                style = if (principal) TableTheme.typo.section else TableTheme.typo.action,
+                color = couleurs.texte)
+            val paysAffiche = emblematique?.nom ?: plat.recette.pays?.let(::nomPays)
+            paysAffiche?.let {
+                Text(it, style = TableTheme.typo.corps, color = couleurs.texteSecondaire)
             }
+            when (val compatibilite = plat.compatibilite) {
+                Compatibilite.Compatible -> Unit
+                is Compatibilite.Signalee -> Text(stringResource(R.string.explorer_signalee),
+                    style = TableTheme.typo.corps, color = couleurs.texteSecondaire)
+                is Compatibilite.Adaptable -> compatibilite.substitutions.forEach {
+                    Text(stringResource(R.string.explorer_substitution, it.ingredient, stringResource(it.remplacement.libelle())),
+                        style = TableTheme.typo.corps, color = couleurs.action)
+                }
+            }
+            if (plat.materiel.isEmpty()) Text(stringResource(R.string.explorer_materiel_inconnu),
+                style = TableTheme.typo.corps, color = couleurs.texteSecondaire)
         }
-        if (plat.materiel.isEmpty()) Text(stringResource(R.string.explorer_materiel_inconnu), style = TableTheme.typo.corps, color = couleurs.texteSecondaire)
     }
 }
-
 @Composable
 private fun CarteCocktail(cocktail: CocktailCarteExplorer, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().clip(TableTheme.formes.photo).clickable(onClick = onClick)) {

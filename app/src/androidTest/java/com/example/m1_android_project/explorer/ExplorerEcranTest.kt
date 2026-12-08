@@ -36,6 +36,27 @@ class ExplorerEcranTest {
         assertEquals(recette.id, ouvert)
     }
 
+    @Test fun platEmblematiqueAfficheBadgeEtPaysDansUneCarteEtroite() {
+        val ukraine = com.example.m1_android_project.core.data.PaysCarte(
+            "Europe", "UA", "Ukraine", "Ukraine", "Ukrainian", "mealdb:1", "Shakshuka")
+        compose.setContent {
+            TableTheme(sombre = true) {
+                Box(Modifier.width(180.dp)) {
+                    ExplorerEcran(
+                        etat = EtatExplorer(resultats = UiState.Contenu(
+                            listOf(PlatExplorer(recette, Compatibilite.Compatible, emptySet())))),
+                        onRecherche = {}, onOuvrirFiche = {}, onVoirPlus = {}, onReessayer = {},
+                        onCategorie = {}, onPays = {}, onRegime = {}, onMateriel = {}, onOptions = {},
+                        paysEmblematiques = listOf(ukraine),
+                    )
+                }
+            }
+        }
+        compose.onNodeWithText("Emblématique").assertExists()
+        compose.onNodeWithText("Ukraine").assertExists()
+        compose.onNodeWithText("Shakshuka").assertExists()
+    }
+
     @Test fun horsLigneAvecReessaiEnSombre() {
         var essais = 0
         afficher(EtatExplorer(resultats = UiState.Erreur(AppError.HorsLigne)), true) { essais++ }
