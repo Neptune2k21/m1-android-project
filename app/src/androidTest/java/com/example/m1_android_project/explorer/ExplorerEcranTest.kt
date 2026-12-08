@@ -130,23 +130,42 @@ class ExplorerEcranTest {
         compose.onNodeWithText("Vins").assertDoesNotExist()
     }
 
-    @Test fun lesPaysSeCherchentEtLesRegimesNeFormentPlusUneLongueListe() {
+    @Test fun laCarteDuMondeAfficheLesPaysEtOuvreLeFiltre() {
         var selection: String? = null
+        val pays = listOf(com.example.m1_android_project.core.data.PaysCarte(
+            "Europe", "IT", "Italie", "Italy", "Italian", "mealdb:52844", "Lasagne"))
         compose.setContent {
             TableTheme(sombre = true) {
-                FiltresExplorer(EtatExplorer(paysDisponibles = listOf(
-                    Pays("FR", "France", "French"), Pays("IT", "Italie", "Italian"))),
-                    {}, {}, { selection = it }, {}, {}, {})
+                CarteMondeEcran(EtatCarteMonde.Contenu(pays), {}, { selection = it }, {})
             }
         }
-        compose.onNodeWithText("Pays").performClick()
-        compose.onNode(hasSetTextAction()).performTextInput("ital")
+        compose.onNodeWithText("Europe").assertIsDisplayed()
         compose.onNodeWithText("Italie").performClick()
         assertEquals("Italian", selection)
-        compose.onNodeWithText("France").assertDoesNotExist()
+    }
+
+    @Test fun laCarteDuMondeResteLisibleEnThemeClair() {
+        val pays = listOf(com.example.m1_android_project.core.data.PaysCarte(
+            "Europe", "FR", "France", "France", "French", "mealdb:52904", "Beef Bourguignon"))
+        compose.setContent {
+            TableTheme(sombre = false) {
+                CarteMondeEcran(EtatCarteMonde.Contenu(pays), {}, {}, {})
+            }
+        }
+        compose.onNodeWithText("Carte du monde").assertIsDisplayed()
+        compose.onNodeWithText("France").assertIsDisplayed()
+        compose.onNodeWithText("Beef Bourguignon").assertIsDisplayed()
+    }
+
+    @Test fun lesFiltresNeDupliquentPlusLaCarteDuMonde() {
+        compose.setContent {
+            TableTheme {
+                FiltresExplorer(EtatExplorer(), {}, {}, {}, {}, {})
+            }
+        }
+        compose.onNodeWithText("Pays").assertDoesNotExist()
         compose.onNodeWithText("Régime").performScrollTo().performClick()
         compose.onNodeWithText("Sans gluten").assertExists()
-        compose.onNodeWithText("Sans arachides").assertDoesNotExist()
     }
 
     @Test fun lesFiltresActifsRestentVisiblesEtLeVideNePrometPasVoirPlus() {

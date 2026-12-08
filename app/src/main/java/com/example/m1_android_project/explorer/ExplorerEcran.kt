@@ -11,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
@@ -22,6 +23,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.m1_android_project.R
 import com.example.m1_android_project.core.designsystem.composant.Bandeau
 import com.example.m1_android_project.core.designsystem.composant.BoutonSecondaire
+import com.example.m1_android_project.core.data.PaysCarte
+import com.example.m1_android_project.core.network.Sources
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
 import com.example.m1_android_project.core.model.*
@@ -34,6 +37,7 @@ fun ExplorerRoute(
     onOuvrirFiche: (String) -> Unit,
     onOuvrirCocktail: (String) -> Unit = {},
     onOuvrirVin: (String) -> Unit = {},
+    onOuvrirCarteMonde: () -> Unit = {},
     viewModel: ExplorerViewModel = hiltViewModel(),
     cocktailsViewModel: CocktailsExplorerViewModel = hiltViewModel(),
     vinsViewModel: VinsExplorerViewModel = hiltViewModel(),
@@ -41,6 +45,7 @@ fun ExplorerRoute(
     val etat by viewModel.etat.collectAsStateWithLifecycle()
     val etatCocktails by cocktailsViewModel.etat.collectAsStateWithLifecycle()
     val etatVins by vinsViewModel.etat.collectAsStateWithLifecycle()
+    val etatRegions by hiltViewModel<CarteMondeViewModel>().etat.collectAsStateWithLifecycle()
     ExplorerEcran(
         etat = etat,
         onRecherche = viewModel::chercher,
@@ -61,6 +66,8 @@ fun ExplorerRoute(
         onRechercheVins = vinsViewModel::chercher,
         onReessayerVins = vinsViewModel::reessayer,
         onOuvrirVin = onOuvrirVin,
+        onOuvrirCarteMonde = onOuvrirCarteMonde,
+        paysEmblematiques = (etatRegions as? EtatCarteMonde.Contenu)?.pays.orEmpty(),
     )
 }
 
@@ -86,6 +93,8 @@ fun ExplorerEcran(
     onRechercheVins: (String) -> Unit = {},
     onReessayerVins: () -> Unit = {},
     onOuvrirVin: (String) -> Unit = {},
+    onOuvrirCarteMonde: () -> Unit = {},
+    paysEmblematiques: List<PaysCarte> = emptyList(),
 ) {
     var onglet by rememberSaveable { mutableIntStateOf(0) }
     var filtres by rememberSaveable { mutableStateOf(false) }
@@ -139,6 +148,7 @@ fun ExplorerEcran(
         )
         when (ongletActif) {
             0 -> {
+                TextButton(onOuvrirCarteMonde) { Text(stringResource(R.string.carte_monde_ouvrir)) }
                 FlowRow(
                     Modifier.fillMaxWidth().padding(vertical = espaces.s),
                     horizontalArrangement = Arrangement.spacedBy(espaces.s),
@@ -177,7 +187,7 @@ fun ExplorerEcran(
                         itemsIndexed(plats, key = { _, plat -> plat.recette.id }, span = { index, _ ->
                             GridItemSpan(if (index == 0) maxLineSpan else 1)
                         }) { index, plat ->
-                            CartePlat(plat, index == 0) { onOuvrirFiche(plat.recette.id) }
+                            CartePlat(plat, index == 0, paysEmblematiques.firstOrNull { it.platId == plat.recette.id }) { onOuvrirFiche(plat.recette.id) }
                         }
                         if (etat.suite) item(span = { GridItemSpan(maxLineSpan) }) {
                             BoutonSecondaire(stringResource(R.string.explorer_plus), onVoirPlus, Modifier.fillMaxWidth(), actif = !etat.chargeSuite)
@@ -240,7 +250,7 @@ fun ExplorerEcran(
             }
         }
     }
-    if (filtres) FiltresExplorer(etat, { filtres = false }, onCategorie, onPays, onRegime, onMateriel, onOptions)
+    if (filtres) FiltresExplorer(etat, { filtres = false }, onCategorie, onRegime, onMateriel, onOptions)
 }
 
 @Composable
@@ -249,9 +259,19 @@ private fun PuceActive(texte: String, onRetirer: () -> Unit) {
 }
 
 @Composable
-private fun CartePlat(plat: PlatExplorer, principal: Boolean, onClick: () -> Unit) {
+private fun CartePlat(plat: PlatExplorer, principal: Boolean, emblematique: PaysCarte?, onClick: () -> Unit) {
     val couleurs = TableTheme.couleurs
-    Column(Modifier.clip(TableTheme.formes.photo).clickable(onClick = onClick)) {
+    Column(Modifier.clip(TableTheme.formes.photo)
+        .background(if (emblematique != null) couleurs.teinteAccent else couleurs.fond)
+        .clickable(onClick = onClick)) {
+        if (emblematique != null) {
+            Row(Modifier.padding(TableTheme.espacements.s)) {
+                AsyncImage(Sources.drapeau(emblematique.code.lowercase()), null,
+                    Modifier.size(24.dp), contentScale = ContentScale.Crop)
+                Text(" " + emblematique.nom + " · " + stringResource(R.string.explorer_emblematique),
+                    style = TableTheme.typo.libelle, color = couleurs.action)
+            }
+        }
         AsyncImage(plat.recette.photoUrl, null, Modifier.fillMaxWidth().aspectRatio(if (principal) 1.8f else 1.3f)
             .clip(TableTheme.formes.photo).background(couleurs.teinteAccent), contentScale = ContentScale.Crop)
         Text(plat.recette.nom, Modifier.padding(top = TableTheme.espacements.s),

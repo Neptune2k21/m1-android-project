@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.*
@@ -20,28 +19,24 @@ import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
 import com.example.m1_android_project.core.model.*
 import com.example.m1_android_project.core.ui.libelle
-import java.text.Normalizer
-import java.util.Locale
 
 private enum class FamilleFiltre(@StringRes val titre: Int) {
-    Categorie(R.string.explorer_categorie), Pays(R.string.explorer_pays),
+    Categorie(R.string.explorer_categorie),
     Regime(R.string.explorer_regime), Materiel(R.string.explorer_materiel),
 }
 
-/** Une famille à la fois ; les pays se cherchent plutôt que de former une longue liste. */
+/** Une famille de filtres à la fois. Les pays sont choisis sur la carte du monde. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun FiltresExplorer(
     etat: EtatExplorer,
     onFermer: () -> Unit,
     onCategorie: (String?) -> Unit,
-    onPays: (String?) -> Unit,
     onRegime: (Regime) -> Unit,
     onMateriel: (Equipement) -> Unit,
     onReessayer: () -> Unit,
 ) {
     var famille by rememberSaveable { mutableStateOf(FamilleFiltre.Categorie) }
-    var recherchePays by rememberSaveable { mutableStateOf("") }
     val espaces = TableTheme.espacements
     ModalBottomSheet(
         onDismissRequest = onFermer,
@@ -59,14 +54,9 @@ internal fun FiltresExplorer(
                     FilterChip(famille == choix, { famille = choix }, label = { Text(stringResource(choix.titre)) })
                 }
             }
-            if (etat.erreurOptions != null && famille in listOf(FamilleFiltre.Categorie, FamilleFiltre.Pays)) {
+            if (etat.erreurOptions != null && famille == FamilleFiltre.Categorie) {
                 Text(stringResource(R.string.explorer_options_erreur), style = TableTheme.typo.corps)
                 TextButton(onReessayer) { Text(stringResource(R.string.reessayer)) }
-            }
-            if (famille == FamilleFiltre.Pays) {
-                OutlinedTextField(recherchePays, { recherchePays = it }, Modifier.fillMaxWidth().padding(vertical = espaces.s),
-                    placeholder = { Text(stringResource(R.string.explorer_chercher_pays)) }, singleLine = true,
-                    shape = TableTheme.formes.bouton)
             }
             LazyColumn(
                 Modifier.weight(1f),
@@ -83,23 +73,6 @@ internal fun FiltresExplorer(
                                         { onCategorie(if (etat.categorie == categorie.nom) null else categorie.nom) },
                                         label = { Text(categorie.nom) })
                                 }
-                            }
-                        }
-                    }
-                    FamilleFiltre.Pays -> {
-                        item { ChoixUnique(stringResource(R.string.explorer_tous_pays), etat.pays == null) { onPays(null) } }
-                        val selection = etat.paysDisponibles.filter {
-                            recherchePays.isBlank() || cle(it.nom).contains(cle(recherchePays)) ||
-                                it.code?.let(::nomPays)?.let(::cle)?.contains(cle(recherchePays)) == true
-                        }.sortedWith(compareBy<Pays> { it.origineCulinaire != etat.pays }
-                            .thenBy { if (recherchePays.isBlank()) listOf("FR", "IT", "ES", "JP", "MA", "IN", "MX", "GB").indexOf(it.code).takeIf { it >= 0 } ?: 99 else 0 }
-                            .thenBy { it.nom })
-                            .take(if (recherchePays.isBlank()) 8 else 20)
-                        item { Text(stringResource(R.string.explorer_pays_aide), style = TableTheme.typo.corps, color = TableTheme.couleurs.texteSecondaire) }
-                        if (selection.isEmpty()) item { Text(stringResource(R.string.explorer_pays_vide), style = TableTheme.typo.corps) }
-                        items(selection, key = { it.code ?: it.nom }) { pays ->
-                            ChoixUnique(pays.code?.let(::nomPays) ?: pays.nom, etat.pays == pays.origineCulinaire) {
-                                onPays(if (etat.pays == pays.origineCulinaire) null else pays.origineCulinaire)
                             }
                         }
                     }
@@ -140,12 +113,9 @@ private fun ChoixUnique(texte: String, selectionne: Boolean, onClick: () -> Unit
     }
 }
 
-private fun cle(texte: String) = Normalizer.normalize(texte.trim().lowercase(Locale.ROOT), Normalizer.Form.NFD)
-    .replace(Regex("\\p{Mn}+"), "")
-
 @ThemePreviews
 @Composable
 private fun ApercuFiltres() = TableTheme {
     FiltresExplorer(EtatExplorer(categories = listOf(Categorie("Beef"), Categorie("Chicken"), Categorie("Dessert"),
-        Categorie("Seafood"), Categorie("Vegetarian")), categorie = "Seafood"), {}, {}, {}, {}, {}, {})
+        Categorie("Seafood"), Categorie("Vegetarian")), categorie = "Seafood"), {}, {}, {}, {}, {})
 }
