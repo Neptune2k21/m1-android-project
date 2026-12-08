@@ -1,14 +1,21 @@
 package com.example.m1_android_project.recette
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -20,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -29,6 +37,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.m1_android_project.R
+import com.example.m1_android_project.core.designsystem.composant.Bandeau
+import com.example.m1_android_project.core.designsystem.composant.BoutonPrincipal
+import com.example.m1_android_project.core.designsystem.composant.BoutonSecondaire
 import com.example.m1_android_project.core.designsystem.composant.CompteurPortions
 import com.example.m1_android_project.core.designsystem.composant.Drapeau
 import com.example.m1_android_project.core.designsystem.composant.EtagereIngredients
@@ -36,6 +47,7 @@ import com.example.m1_android_project.core.designsystem.composant.IngredientEtag
 import com.example.m1_android_project.core.designsystem.composant.LigneIngredient
 import com.example.m1_android_project.core.designsystem.composant.Rubrique
 import com.example.m1_android_project.core.designsystem.composant.langueDesTextes
+import com.example.m1_android_project.core.designsystem.icone.Picto
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
 import com.example.m1_android_project.core.model.Compatibilite
@@ -54,6 +66,7 @@ import com.example.m1_android_project.core.network.Sources
 import com.example.m1_android_project.core.state.AppError
 import com.example.m1_android_project.core.state.UiState
 import com.example.m1_android_project.core.ui.BandeauErreur
+import com.example.m1_android_project.core.ui.CadreFiche
 import com.example.m1_android_project.core.ui.texteQuantite
 
 @Composable
@@ -61,9 +74,11 @@ fun FicheRecetteRoute(
     onRetour: () -> Unit,
     onDresserTable: (String) -> Unit = {},
     onCuisiner: (String, Int) -> Unit = { _, _ -> },
+    onOuvrirCourses: () -> Unit = {},
     viewModel: FicheRecetteViewModel = hiltViewModel(),
 ) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
+    val ajout by viewModel.ajout.collectAsStateWithLifecycle()
 
     FicheRecetteEcran(
         id = viewModel.id,
@@ -74,10 +89,13 @@ fun FicheRecetteRoute(
         onCocheChange = viewModel::cocherIngredient,
         onDresserTable = { onDresserTable(viewModel.id) },
         onCuisiner = { portions -> onCuisiner(viewModel.id, portions) },
+        ajout = ajout,
+        onAjouterAuxCourses = viewModel::ajouterAuxCourses,
+        onOuvrirCourses = onOuvrirCourses,
     )
 }
 
-/** La photo reste en place et la feuille défile par-dessus */
+/** La photo reste en place et la feuille défile par-dessus, les actions restent en bas */
 @Composable
 fun FicheRecetteEcran(
     id: String,
@@ -89,12 +107,32 @@ fun FicheRecetteEcran(
     modifier: Modifier = Modifier,
     onDresserTable: () -> Unit = {},
     onCuisiner: (Int) -> Unit = {},
+    ajout: AjoutCourses? = null,
+    onAjouterAuxCourses: () -> Unit = {},
+    onOuvrirCourses: () -> Unit = {},
 ) {
-    val recette = (etat as? UiState.Contenu)?.donnees?.recette
-    com.example.m1_android_project.core.ui.CadreFiche(
-        id, etat, recette?.photoUrl, recette?.nom, onRetour, onReessayer, modifier,
-    ) { fiche, erreur ->
-        Feuille(fiche, erreur, onReessayer, onPortionsChange, onCocheChange, onDresserTable, onCuisiner)
+    val fiche = (etat as? UiState.Contenu)?.donnees
+    // Garde la barre le temps qu'elle s'efface
+    var derniere by remember { mutableStateOf(fiche) }
+    if (fiche != null) derniere = fiche
+
+    val apparition = fadeIn(tween(220, delayMillis = 90))
+    val disparition = fadeOut(tween(90))
+
+    // Sous la feuille et non par-dessus : défiler jusqu'à un élément ne le cache pas derrière les boutons
+    Column(modifier.fillMaxSize().background(TableTheme.couleurs.fond)) {
+        Box(Modifier.weight(1f)) {
+            CadreFiche(id, etat, fiche?.recette?.photoUrl, fiche?.recette?.nom, onRetour, onReessayer) { contenu, erreur ->
+                Feuille(contenu, erreur, onReessayer, onPortionsChange, onCocheChange, onDresserTable)
+            }
+            Column(Modifier.align(Alignment.BottomCenter)) {
+                ConfirmationAjout(ajout, onOuvrirCourses)
+                AnimatedVisibility(fiche != null, enter = apparition, exit = disparition) { Fondu() }
+            }
+        }
+        AnimatedVisibility(fiche != null, enter = apparition, exit = disparition) {
+            derniere?.let { BarreActions(it, onCuisiner, onAjouterAuxCourses) }
+        }
     }
 }
 
@@ -106,7 +144,6 @@ private fun Feuille(
     onPortionsChange: (Int) -> Unit,
     onCocheChange: (index: Int, coche: Boolean) -> Unit,
     onDresserTable: () -> Unit,
-    onCuisiner: (Int) -> Unit,
 ) {
     val espacements = TableTheme.espacements
     val marge = Modifier.padding(horizontal = espacements.marge)
@@ -159,12 +196,66 @@ private fun Feuille(
             titre = stringResource(R.string.fiche_preparation),
             modifier = marge.padding(top = espacements.xxl, bottom = espacements.s),
         )
-        com.example.m1_android_project.core.designsystem.composant.BoutonSecondaire(
-            stringResource(R.string.cuisine_cuisiner), { onCuisiner(fiche.portions) },
-            marge.fillMaxWidth().padding(bottom = espacements.l), actif = fiche.recette.etapes.isNotEmpty(),
-        )
         Column(marge, verticalArrangement = Arrangement.spacedBy(espacements.l)) {
             fiche.recette.etapes.forEachIndexed { index, etape -> Etape(index + 1, etape) }
+        }
+    }
+}
+
+/** Maquette 4 : cuisiner, ou envoyer aux courses ce qui n'est pas coché */
+@Composable
+private fun BarreActions(fiche: FicheRecette, onCuisiner: (Int) -> Unit, onAjouter: () -> Unit) {
+    val espacements = TableTheme.espacements
+
+    // Fond plein : le bandeau sort de derrière
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(TableTheme.couleurs.fond)
+            .padding(start = espacements.marge, end = espacements.marge, bottom = espacements.l),
+        horizontalArrangement = Arrangement.spacedBy(espacements.s),
+    ) {
+        BoutonSecondaire(
+            stringResource(R.string.cuisine_cuisiner), { onCuisiner(fiche.portions) }, Modifier.weight(0.8f),
+            picto = Picto.Minuteur, actif = fiche.recette.etapes.isNotEmpty(),
+        )
+        BoutonPrincipal(
+            stringResource(R.string.fiche_ajouter_liste), onAjouter, Modifier.weight(1.2f),
+            compteur = fiche.aAcheter.size, actif = fiche.aAcheter.isNotEmpty(),
+        )
+    }
+}
+
+// Le texte s'efface en arrivant sur les boutons
+@Composable
+private fun Fondu() {
+    val fond = TableTheme.couleurs.fond
+    Box(Modifier.fillMaxWidth().height(HauteurFondu).background(Brush.verticalGradient(listOf(fond.copy(alpha = 0f), fond))))
+}
+
+/** Sort de derrière les boutons et ouvre la liste */
+@Composable
+private fun ConfirmationAjout(ajout: AjoutCourses?, onOuvrirCourses: () -> Unit) {
+    // Garde le texte pendant que le bandeau s'en va
+    var affiche by remember { mutableStateOf(ajout) }
+    if (ajout != null) affiche = ajout
+
+    AnimatedVisibility(
+        visible = ajout != null,
+        modifier = Modifier.padding(horizontal = TableTheme.espacements.marge),
+        enter = slideInVertically { it } + fadeIn(),
+        exit = slideOutVertically { it } + fadeOut(),
+    ) {
+        affiche?.let {
+            Bandeau(
+                titre = stringResource(if (it.misAJour) R.string.fiche_liste_mise_a_jour else R.string.fiche_ajoute_liste),
+                message = pluralStringResource(
+                    R.plurals.fiche_ajout_ingredients, it.ingredients, it.ingredients,
+                    pluralStringResource(R.plurals.portions, it.portions, it.portions),
+                ),
+                action = stringResource(R.string.fiche_voir_liste),
+                onAction = onOuvrirCourses,
+            )
         }
     }
 }
@@ -251,6 +342,7 @@ private fun String.capitalise(): String {
 
 private val LargeurNumero = 32.dp
 private val TailleDrapeau = 22.dp
+private val HauteurFondu = 24.dp
 
 private val Exemple = Recette(
     id = "mealdb:52777",
@@ -306,10 +398,17 @@ private fun ApercuFicheHorsLigne() = Apercu(UiState.Contenu(FicheRecette(Exemple
 
 @ThemePreviews
 @Composable
+private fun ApercuFicheAjoutee() = Apercu(
+    UiState.Contenu(FicheRecette(Exemple, coches = setOf(5))),
+    AjoutCourses(ingredients = 5, portions = 4, misAJour = false),
+)
+
+@ThemePreviews
+@Composable
 private fun ApercuFicheErreur() = Apercu(UiState.Erreur(AppError.HorsLigne))
 
 @Composable
-private fun Apercu(etat: UiState<FicheRecette>) = TableTheme {
+private fun Apercu(etat: UiState<FicheRecette>, ajout: AjoutCourses? = null) = TableTheme {
     FicheRecetteEcran(
         id = Exemple.id,
         etat = etat,
@@ -317,5 +416,6 @@ private fun Apercu(etat: UiState<FicheRecette>) = TableTheme {
         onReessayer = {},
         onPortionsChange = {},
         onCocheChange = { _, _ -> },
+        ajout = ajout,
     )
 }

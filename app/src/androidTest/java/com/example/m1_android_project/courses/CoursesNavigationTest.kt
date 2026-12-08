@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -83,6 +84,22 @@ class CoursesNavigationTest {
         compose.onNodeWithText("Tout").assertIsSelected()
         // Les oignons du tajine sont revenus cochés
         compose.onNodeWithText("1 plat · Tout est dans le panier").assertIsDisplayed()
+    }
+
+    @Test
+    fun laFicheEnvoieCeQuiNEstPasCocheEtOuvreLaListe() {
+        compose.onNodeWithText("Salade de pâtes").performClick()
+        compose.onNodeWithContentDescription("Une personne de plus").performScrollTo().performClick()
+        // L'étagère d'abord, la liste ensuite
+        compose.onAllNodes(hasText("Salt") and isToggleable())[1].performScrollTo().performClick()
+
+        compose.onNode(hasText("Ajouter à la liste") and hasText("1")).performClick()
+        compose.onNodeWithText("1 ingrédient pour 5 personnes.").assertIsDisplayed()
+        compose.onNodeWithText("Voir la liste").performClick()
+
+        compose.onNodeWithText("1 plat · 1 article à prendre").assertIsDisplayed()
+        compose.onNode(hasText("Farfalle", ignoreCase = true) and hasText("438\u00A0g")).assertIsDisplayed()
+        compose.onNodeWithText("Salt").assertDoesNotExist()
     }
 
     private fun ajouterDeuxPlats() = runBlocking {
