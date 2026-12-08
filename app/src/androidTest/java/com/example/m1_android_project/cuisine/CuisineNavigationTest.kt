@@ -23,7 +23,7 @@ class CuisineNavigationTest {
     @Test fun platPortionsRetourRotationEtConfirmationMinuteur() {
         compose.onNodeWithText("Salade de pâtes").performClick()
         compose.onNodeWithContentDescription("Une personne de plus").performScrollTo().performClick()
-        compose.onNodeWithText("Cuisiner").performScrollTo().performClick()
+        compose.onNodeWithText("Cuisiner").performClick()
         compose.onNodeWithText("Étape 1 sur 3").assertIsDisplayed()
         compose.onNodeWithText("Ingrédients").performClick()
         compose.onNodeWithText("438 g").assertExists()
