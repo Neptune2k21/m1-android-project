@@ -67,6 +67,31 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun la_v5_ajouteLesFavorisSansPerdreLesDonneesEnCache() {
+        helper.createDatabase(BASE, 4).use { v4 ->
+            v4.execSQL(
+                "INSERT INTO recette (id, nom, portionsBase, ingredients, etapes, dateMiseEnCacheEpochMillis) " +
+                    "VALUES ('mealdb:1', 'Soupe', 4, '[]', '[]', 10)",
+            )
+        }
+
+        helper.runMigrationsAndValidate(BASE, 5, true).use { v5 ->
+            v5.execSQL(
+                "INSERT INTO favori (type, id, dateAjoutEpochMillis) VALUES ('plat', 'mealdb:1', 20)",
+            )
+            v5.query("SELECT nom FROM recette WHERE id = 'mealdb:1'").use { ligne ->
+                ligne.moveToFirst()
+                assertEquals("Soupe", ligne.getString(0))
+            }
+            v5.query("SELECT id, dateAjoutEpochMillis FROM favori WHERE type = 'plat'").use { ligne ->
+                ligne.moveToFirst()
+                assertEquals("mealdb:1", ligne.getString(0))
+                assertEquals(20L, ligne.getLong(1))
+            }
+        }
+    }
+
     private companion object {
         const val BASE = "migration-test"
     }
