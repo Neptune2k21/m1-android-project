@@ -22,10 +22,21 @@ import com.example.m1_android_project.core.ui.*
 
 @Composable
 fun FicheCocktailRoute(onRetour: () -> Unit, viewModel: FicheCocktailViewModel = hiltViewModel(),
-    onPreparer: (String, Int) -> Unit = { _, _ -> }) {
+    onPreparer: (String, Int) -> Unit = { _, _ -> },
+    favorisViewModel: com.example.m1_android_project.favoris.FavorisViewModel = hiltViewModel(),
+) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
-    FicheCocktailEcran(viewModel.id, etat, onRetour, viewModel::reessayer,
-        onVerresChange = viewModel::changerVerres, onPreparer = { onPreparer(viewModel.id, it) })
+    val idsFavoris by favorisViewModel.idsBoissons.collectAsStateWithLifecycle()
+    FicheCocktailEcran(
+        viewModel.id, etat, onRetour, viewModel::reessayer,
+        onVerresChange = viewModel::changerVerres,
+        onPreparer = { onPreparer(viewModel.id, it) },
+        favori = viewModel.id in idsFavoris,
+        onBasculerFavori = {
+            favorisViewModel.basculer(com.example.m1_android_project.core.data.TypeFavori.Boisson, viewModel.id)
+        },
+        photoLocale = favorisViewModel.photoLocale(viewModel.id),
+    )
 }
 
 @Composable
@@ -37,9 +48,12 @@ fun FicheCocktailEcran(
     modifier: Modifier = Modifier,
     onVerresChange: (Int) -> Unit = {},
     onPreparer: (Int) -> Unit = {},
+    favori: Boolean = false,
+    onBasculerFavori: () -> Unit = {},
+    photoLocale: String? = null,
 ) {
     val cocktail = ((etat as? UiState.Contenu)?.donnees as? FicheCocktail.Visible)?.cocktail
-    CadreFiche(id, etat, cocktail?.photoUrl, cocktail?.nom, onRetour, onReessayer, modifier) { fiche, erreur ->
+    CadreFiche(id, etat, photoLocale ?: cocktail?.photoUrl, cocktail?.nom, onRetour, onReessayer, modifier) { fiche, erreur ->
         val espaces = TableTheme.espacements
         Column(
             Modifier.fillMaxWidth().padding(horizontal = espaces.marge, vertical = espaces.xl),
@@ -56,8 +70,15 @@ fun FicheCocktailEcran(
                     if (erreur != null) BandeauErreur(erreur, onReessayer)
                     Rubrique(stringResource(R.string.cocktail_rubrique),
                         droite = stringResource(R.string.fiche_numero, boisson.id.substringAfter(':')))
-                    Text(boisson.nom, Modifier.semantics { heading() },
-                        style = TableTheme.typo.titre, color = TableTheme.couleurs.texte)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            boisson.nom,
+                            Modifier.weight(1f).semantics { heading() },
+                            style = TableTheme.typo.titre,
+                            color = TableTheme.couleurs.texte,
+                        )
+                        BoutonFavori(favori, { onBasculerFavori() })
+                    }
                     if (boisson.contientAlcool) BadgeAlcool(stringResource(R.string.cocktail_avec_alcool))
                     else BadgeSansAlcool(stringResource(R.string.cocktail_sans_alcool))
                     boisson.verre?.takeIf { it.isNotBlank() }?.let { verre ->

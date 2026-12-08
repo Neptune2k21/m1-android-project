@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.m1_android_project.R
+import com.example.m1_android_project.core.designsystem.composant.BoutonFavori
 import com.example.m1_android_project.core.designsystem.composant.CompteurPortions
 import com.example.m1_android_project.core.designsystem.composant.Drapeau
 import com.example.m1_android_project.core.designsystem.composant.EtagereIngredients
@@ -62,8 +63,10 @@ fun FicheRecetteRoute(
     onDresserTable: (String) -> Unit = {},
     onCuisiner: (String, Int) -> Unit = { _, _ -> },
     viewModel: FicheRecetteViewModel = hiltViewModel(),
+    favorisViewModel: com.example.m1_android_project.favoris.FavorisViewModel = hiltViewModel(),
 ) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
+    val idsFavoris by favorisViewModel.idsPlats.collectAsStateWithLifecycle()
 
     FicheRecetteEcran(
         id = viewModel.id,
@@ -74,6 +77,9 @@ fun FicheRecetteRoute(
         onCocheChange = viewModel::cocherIngredient,
         onDresserTable = { onDresserTable(viewModel.id) },
         onCuisiner = { portions -> onCuisiner(viewModel.id, portions) },
+        favori = viewModel.id in idsFavoris,
+        onBasculerFavori = { favorisViewModel.basculer(com.example.m1_android_project.core.data.TypeFavori.Plat, viewModel.id) },
+        photoLocale = favorisViewModel.photoLocale(viewModel.id),
     )
 }
 
@@ -89,12 +95,18 @@ fun FicheRecetteEcran(
     modifier: Modifier = Modifier,
     onDresserTable: () -> Unit = {},
     onCuisiner: (Int) -> Unit = {},
+    favori: Boolean = false,
+    onBasculerFavori: () -> Unit = {},
+    photoLocale: String? = null,
 ) {
     val recette = (etat as? UiState.Contenu)?.donnees?.recette
     com.example.m1_android_project.core.ui.CadreFiche(
-        id, etat, recette?.photoUrl, recette?.nom, onRetour, onReessayer, modifier,
+        id, etat, photoLocale ?: recette?.photoUrl, recette?.nom, onRetour, onReessayer, modifier,
     ) { fiche, erreur ->
-        Feuille(fiche, erreur, onReessayer, onPortionsChange, onCocheChange, onDresserTable, onCuisiner)
+        Feuille(
+            fiche, erreur, onReessayer, onPortionsChange, onCocheChange, onDresserTable, onCuisiner,
+            favori, onBasculerFavori,
+        )
     }
 }
 
@@ -107,13 +119,15 @@ private fun Feuille(
     onCocheChange: (index: Int, coche: Boolean) -> Unit,
     onDresserTable: () -> Unit,
     onCuisiner: (Int) -> Unit,
+    favori: Boolean,
+    onBasculerFavori: () -> Unit,
 ) {
     val espacements = TableTheme.espacements
     val marge = Modifier.padding(horizontal = espacements.marge)
 
     Column(Modifier.fillMaxWidth().padding(top = espacements.xl, bottom = espacements.xxl)) {
         BandeauRafraichissement(erreur, onReessayer)
-        EnTete(fiche.recette, marge)
+        EnTete(fiche.recette, marge, favori, onBasculerFavori)
         TempsRecette(fiche.temps, marge.padding(top = espacements.xl))
         MaterielRecette(fiche.materiel, fiche.manquant, marge.padding(top = espacements.l))
         EncartProfil(fiche.compatibilite, fiche.profil.regimes, fiche.recette.categorie, marge.padding(top = espacements.l))
@@ -192,7 +206,7 @@ private fun BandeauRafraichissement(erreur: AppError?, onReessayer: () -> Unit) 
 }
 
 @Composable
-private fun EnTete(recette: Recette, modifier: Modifier) {
+private fun EnTete(recette: Recette, modifier: Modifier, favori: Boolean, onBasculerFavori: () -> Unit) {
     // Le pays vient de son code ISO, la catégorie reste celle de l'API
     val origine = listOfNotNull(recette.pays?.let(::nomPays) ?: recette.origineCulinaire, recette.categorie)
         .joinToString(" · ")
@@ -205,12 +219,15 @@ private fun EnTete(recette: Recette, modifier: Modifier) {
                 fin = recette.pays?.let { code -> { Drapeau(Sources.drapeau(code), Modifier.size(TailleDrapeau)) } },
             )
         }
-        Text(
-            recette.nom,
-            modifier = Modifier.semantics { heading() },
-            style = TableTheme.typo.titre,
-            color = TableTheme.couleurs.texte,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                recette.nom,
+                modifier = Modifier.weight(1f).semantics { heading() },
+                style = TableTheme.typo.titre,
+                color = TableTheme.couleurs.texte,
+            )
+            BoutonFavori(favori, { onBasculerFavori() })
+        }
     }
 }
 

@@ -31,6 +31,11 @@ class RecetteRepositoryRoom @Inject constructor(
             enregistrer = { dao.enregistrer(it.toEntity(System.currentTimeMillis())) },
         ).flowOn(io)
 
+    override fun observerEnCache(ids: List<String>): Flow<List<Recette>> =
+        dao.observerParIds(ids).map { lignes ->
+            lignes.mapNotNull { it.toDomainOuNull() }
+        }.flowOn(io)
+
     override suspend fun rechercher(nom: String): ResultatApi<List<Recette>> =
         withContext(io) { source.chercher(nom) }
 }

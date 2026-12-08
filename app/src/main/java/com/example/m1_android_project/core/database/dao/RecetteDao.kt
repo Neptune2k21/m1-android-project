@@ -11,6 +11,9 @@ interface RecetteDao {
     @Query("SELECT * FROM recette WHERE id = :id")
     fun observerParId(id: String): Flow<RecetteEntity?>
 
+    @Query("SELECT * FROM recette WHERE id IN (:ids)")
+    fun observerParIds(ids: List<String>): Flow<List<RecetteEntity>>
+
     @Query("SELECT * FROM recette WHERE categorie = :categorie")
     suspend fun parCategorie(categorie: String): List<RecetteEntity>
 

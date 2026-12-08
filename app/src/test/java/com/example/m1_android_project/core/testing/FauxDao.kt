@@ -22,6 +22,9 @@ class FauxRecetteDao : RecetteDao {
 
     override fun observerParId(id: String): Flow<RecetteEntity?> = lignes.map { it[id] }
 
+    override fun observerParIds(ids: List<String>): Flow<List<RecetteEntity>> =
+        lignes.map { table -> ids.mapNotNull(table::get) }
+
     override suspend fun parCategorie(categorie: String) = lignes.value.values.filter { it.categorie == categorie }
 
     override suspend fun parCategories(categories: List<String>) = lignes.value.values.filter { it.categorie in categories }
@@ -34,6 +37,9 @@ class FauxBoissonDao : BoissonDao {
     val lignes = MutableStateFlow<Map<String, BoissonEntity>>(emptyMap())
 
     override fun observerParId(id: String): Flow<BoissonEntity?> = lignes.map { it[id] }
+
+    override fun observerParIds(ids: List<String>): Flow<List<BoissonEntity>> =
+        lignes.map { table -> ids.mapNotNull(table::get) }
 
     override suspend fun enregistrer(boisson: BoissonEntity) = lignes.update { it + (boisson.id to boisson) }
 }
