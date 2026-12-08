@@ -170,10 +170,12 @@ fun ExplorerEcran(
                     FilterChip(false, { filtres = true }, label = { Text(stringResource(R.string.explorer_filtres,
                         etat.regimes.size + (etat.materiel?.size ?: 0) + listOfNotNull(etat.categorie, etat.pays).size)) })
                     etat.categorie?.let { PuceActive(it) { onCategorie(null) } }
-                    etat.pays?.let { origine ->
-                        PuceActive(etat.paysDisponibles.firstOrNull { it.origineCulinaire == origine }?.let {
-                            it.code?.let(::nomPays) ?: it.nom
-                        } ?: origine) { onPays(null) }
+                    etat.pays?.let { pays ->
+                        val nom = etat.paysCode?.let(::nomPays)
+                            ?: etat.paysDisponibles.firstOrNull { it.origineCulinaire == pays }?.let {
+                                it.code?.let(::nomPays) ?: it.nom
+                            } ?: pays
+                        PuceActive(nom) { onPays(null) }
                     }
                     etat.regimes.forEach { regime -> PuceActive(stringResource(regime.libelle())) { onRegime(regime) } }
                     etat.materiel.orEmpty().forEach { appareil -> PuceActive(stringResource(appareil.libelle())) { onMateriel(appareil) } }

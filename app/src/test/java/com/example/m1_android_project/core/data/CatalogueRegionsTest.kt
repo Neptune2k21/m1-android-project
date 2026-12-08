@@ -32,6 +32,13 @@ class CatalogueRegionsTest {
         }
     }
 
+    @Test fun tousLesPaysApiOntUnCodePourLeFiltreLocal() {
+        decoderCatalogueRegions(asset).forEach { pays ->
+            assertEquals(pays.paysApi, pays.code,
+                com.example.m1_android_project.core.network.mealdb.CodesPays.code(pays.paysApi))
+        }
+    }
+
     @Test fun refuseDoublonEtChampVide() {
         val un = asset.substringAfter("[").substringBefore("},") + "}"
         assertThrows(IllegalArgumentException::class.java) {

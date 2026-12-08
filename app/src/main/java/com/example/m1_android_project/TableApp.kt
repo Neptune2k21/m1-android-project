@@ -131,7 +131,7 @@ fun TableApp(
                     ecran<Routes.CarteMonde> {
                         CarteMondeRoute(
                             onRetour = { navController.popBackStack() },
-                            onPays = { navController.navigate(Routes.Explorer(pays = it.origine, emblematique = it.platId)) },
+                            onPays = { navController.navigate(Routes.Explorer(pays = it.paysApi, emblematique = it.platId, paysCode = it.code)) },
                         )
                     }
                     ecran<Routes.Accords> {
