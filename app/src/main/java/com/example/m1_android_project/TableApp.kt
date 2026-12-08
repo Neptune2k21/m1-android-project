@@ -53,6 +53,7 @@ import com.example.m1_android_project.core.navigation.ouvrirExplorerAvecFiltre
 import com.example.m1_android_project.courses.CompteurCoursesViewModel
 import com.example.m1_android_project.courses.CoursesRoute
 import com.example.m1_android_project.explorer.ExplorerRoute
+import com.example.m1_android_project.explorer.CarteMondeRoute
 import com.example.m1_android_project.favoris.FavorisEcran
 import com.example.m1_android_project.premierlancement.premierLancement
 import com.example.m1_android_project.recette.FicheRecetteRoute
@@ -124,6 +125,13 @@ fun TableApp(
                             onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
                             onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
+                            onOuvrirCarteMonde = { navController.navigate(Routes.CarteMonde) },
+                        )
+                    }
+                    ecran<Routes.CarteMonde> {
+                        CarteMondeRoute(
+                            onRetour = { navController.popBackStack() },
+                            onPays = { navController.navigate(Routes.Explorer(pays = it.paysApi, emblematique = it.platId, paysCode = it.code)) },
                         )
                     }
                     ecran<Routes.Accords> {

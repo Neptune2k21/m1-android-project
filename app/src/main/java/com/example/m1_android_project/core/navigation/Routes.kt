@@ -7,7 +7,9 @@ object Routes {
     @Serializable data object Carte
 
     /** Sans filtre via l’onglet ; filtre initial fourni par les raccourcis de la carte. */
-    @Serializable data class Explorer(val categorie: String? = null, val pays: String? = null, val regime: String? = null)
+    @Serializable data class Explorer(val categorie: String? = null, val pays: String? = null, val regime: String? = null, val emblematique: String? = null, val paysCode: String? = null)
+
+    @Serializable data object CarteMonde
 
     @Serializable data object Accords
 
