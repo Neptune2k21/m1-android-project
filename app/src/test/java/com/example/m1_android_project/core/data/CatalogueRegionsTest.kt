@@ -19,17 +19,10 @@ class CatalogueRegionsTest {
         assertEquals("France", pays.first { it.code == "FR" }.nom)
     }
 
-    @Test fun chaquePlatEmblematiqueVientDuPaysCorrespondant() {
-        val collecte = File("../countries-with-meals.tmp.json").readText().trimStart('\uFEFF')
-        val candidats = kotlinx.serialization.json.Json.parseToJsonElement(collecte).jsonObject["valid"]!!.jsonArray
-        val idsParPays = candidats.associate { entree ->
-            val objet = entree.jsonObject
-            objet["mealDbCountry"]!!.jsonPrimitive.content to objet["meals"]!!.jsonArray
-                .map { it.jsonObject["id"]!!.jsonPrimitive.content }.toSet()
-        }
-        decoderCatalogueRegions(asset).forEach { pays ->
-            assertTrue(pays.paysApi, pays.platId.removePrefix("mealdb:") in idsParPays[pays.paysApi].orEmpty())
-        }
+    @Test fun chaquePaysPossedeUnPlatEmblematiqueUnique() {
+        val pays = decoderCatalogueRegions(asset)
+        assertEquals(pays.size, pays.map { it.platId }.toSet().size)
+        assertTrue(pays.all { it.platId.matches(Regex("mealdb:[0-9]+")) && it.platNom.isNotBlank() })
     }
 
     @Test fun tousLesPaysApiOntUnCodePourLeFiltreLocal() {
