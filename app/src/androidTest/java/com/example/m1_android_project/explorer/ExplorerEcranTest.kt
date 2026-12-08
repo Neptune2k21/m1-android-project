@@ -157,7 +157,7 @@ class ExplorerEcranTest {
             "Europe", "IT", "Italie", "Italy", "Italian", "mealdb:52844", "Lasagne"))
         compose.setContent {
             TableTheme(sombre = true) {
-                CarteMondeEcran(EtatCarteMonde.Contenu(pays), {}, { selection = it }, {})
+                CarteMondeEcran(EtatCarteMonde.Contenu(pays), {}, { selection = it.origine }, {})
             }
         }
         compose.onNodeWithText("Europe").assertIsDisplayed()
@@ -175,7 +175,7 @@ class ExplorerEcranTest {
         }
         compose.onNodeWithText("Carte du monde").assertIsDisplayed()
         compose.onNodeWithText("France").assertIsDisplayed()
-        compose.onNodeWithText("Beef Bourguignon").assertIsDisplayed()
+        compose.onNodeWithText("Beef Bourguignon").assertDoesNotExist()
     }
 
     @Test fun lesFiltresNeDupliquentPlusLaCarteDuMonde() {

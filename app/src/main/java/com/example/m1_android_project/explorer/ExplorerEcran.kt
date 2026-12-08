@@ -148,7 +148,20 @@ fun ExplorerEcran(
         )
         when (ongletActif) {
             0 -> {
-                TextButton(onOuvrirCarteMonde) { Text(stringResource(R.string.carte_monde_ouvrir)) }
+                Button(
+                    onClick = onOuvrirCarteMonde,
+                    modifier = Modifier.fillMaxWidth().padding(top = espaces.m),
+                    shape = TableTheme.formes.bouton,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = TableTheme.couleurs.action,
+                        contentColor = TableTheme.couleurs.surAction,
+                    ),
+                ) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(stringResource(R.string.carte_monde_ouvrir), style = TableTheme.typo.action)
+                        Text("›", style = TableTheme.typo.action)
+                    }
+                }
                 FlowRow(
                     Modifier.fillMaxWidth().padding(vertical = espaces.s),
                     horizontalArrangement = Arrangement.spacedBy(espaces.s),

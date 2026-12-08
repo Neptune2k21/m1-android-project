@@ -35,6 +35,7 @@ class ExplorerViewModel @Inject constructor(
     private val regles: ReglesRegimes,
 ) : ViewModel() {
     private val filtreInitialRegime = navigation.get<String>("regime")?.let { runCatching { Regime.valueOf(it) }.getOrNull() }
+    private val idEmblematique = navigation.get<String>("emblematique")
     private val _etat = MutableStateFlow(
         EtatExplorer(
             texte = navigation["recherche"] ?: "",
@@ -115,7 +116,7 @@ class ExplorerViewModel @Inject constructor(
                 is ResultatApi.Echec -> _etat.update { it.copy(resultats = UiState.Erreur(reponse.erreur)) }
                 is ResultatApi.Succes -> {
                     reponse.valeur.fiches.forEach { fiches[it.id] = it }
-                    candidats = reponse.valeur.candidats
+                    candidats = reponse.valeur.candidats.sortedBy { it.id != idEmblematique }
                     erreurRecherche = reponse.valeur.erreur
                     position = 0
                     affiches = emptyList()
