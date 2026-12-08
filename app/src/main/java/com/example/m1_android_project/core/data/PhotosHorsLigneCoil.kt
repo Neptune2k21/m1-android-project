@@ -41,7 +41,21 @@ class PhotosHorsLigneCoil @Inject constructor(
 
             val temporaire = File(destination.parentFile, "${destination.name}.tmp")
             temporaire.delete()
+            destination.parentFile?.mkdirs()
             try {
+                val instantane = SingletonImageLoader.get(contexte).diskCache?.openSnapshot(url)
+                val copieDepuisCache = instantane?.use { snapshot ->
+                    File(snapshot.data.toString()).inputStream().use { entree ->
+                        FileOutputStream(temporaire).use { sortie ->
+                            entree.copyTo(sortie)
+                            sortie.fd.sync()
+                        }
+                    }
+                    temporaire.isFile
+                } == true
+                if (copieDepuisCache && temporaire.renameTo(destination)) return@withContext true
+                temporaire.delete()
+
                 val requete = Request.Builder().url(url).build()
                 client.newCall(requete).execute().use { reponse ->
                     val corps = reponse.body
