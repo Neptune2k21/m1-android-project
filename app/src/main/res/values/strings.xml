@@ -345,4 +345,7 @@
     <string name="rayon_surgeles">Surgelés</string>
     <string name="rayon_boissons">Boissons</string>
     <string name="rayon_autres">Autres</string>
+    <string name="carte_monde_titre">Carte du monde</string>
+    <string name="carte_monde_ouvrir">Parcourir les pays</string>
+    <string name="explorer_emblematique">Emblématique</string>
 </resources>

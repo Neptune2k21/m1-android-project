@@ -1,0 +1,569 @@
+﻿[
+  {
+    "region": "Afrique",
+    "countryCode": "DZ",
+    "countryName": "Algérie",
+    "mealDbCountry": "Algeria",
+    "mealDbArea": "Algerian",
+    "signatureMealId": "53289",
+    "signatureMealName": "Chorba Hamra bel Frik (Algerian Lamb, Tomato, and Freekeh Soup)"
+  },
+  {
+    "region": "Afrique",
+    "countryCode": "AO",
+    "countryName": "Angola",
+    "mealDbCountry": "Angola",
+    "mealDbArea": "Angolan",
+    "signatureMealId": "53428",
+    "signatureMealName": "Camaro Grelhado Com Molho Cru (Grilled Prawns with Green Onion Sauce)"
+  },
+  {
+    "region": "Afrique",
+    "countryCode": "BW",
+    "countryName": "Botswana",
+    "mealDbCountry": "Botswana",
+    "mealDbArea": "Motswana",
+    "signatureMealId": "53470",
+    "signatureMealName": "Seswaa"
+  },
+  {
+    "region": "Afrique",
+    "countryCode": "EG",
+    "countryName": "Égypte",
+    "mealDbCountry": "Egypt",
+    "mealDbArea": "Egyptian",
+    "signatureMealId": "53027",
+    "signatureMealName": "Koshari"
+  },
+  {
+    "region": "Afrique",
+    "countryCode": "KE",
+    "countryName": "Kenya",
+    "mealDbCountry": "Kenya",
+    "mealDbArea": "Kenyan",
+    "signatureMealId": "53114",
+    "signatureMealName": "Ugali - Kenyan cornmeal"
+  },
+  {
+    "region": "Afrique",
+    "countryCode": "MA",
+    "countryName": "Maroc",
+    "mealDbCountry": "Morocco",
+    "mealDbArea": "Moroccan",
+    "signatureMealId": "52850",
+    "signatureMealName": "Chicken Couscous"
+  },
+  {
+    "region": "Afrique",
+    "countryCode": "TN",
+    "countryName": "Tunisie",
+    "mealDbCountry": "Tunisia",
+    "mealDbArea": "Tunisian",
+    "signatureMealId": "52969",
+    "signatureMealName": "Chakchouka"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "AG",
+    "countryName": "Antigua-et-Barbuda",
+    "mealDbCountry": "Antigua and Barbuda",
+    "mealDbArea": "Antiguan, Barbudan",
+    "signatureMealId": "53430",
+    "signatureMealName": "Antiguan Breakfast (Chop Up and 'Saltfish')"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "AR",
+    "countryName": "Argentine",
+    "mealDbCountry": "Argentina",
+    "mealDbArea": "Argentine",
+    "signatureMealId": "53133",
+    "signatureMealName": "Asado"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "AW",
+    "countryName": "Aruba",
+    "mealDbCountry": "Aruba",
+    "mealDbArea": "Aruban",
+    "signatureMealId": "53438",
+    "signatureMealName": "Bolita di Keshi"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "BS",
+    "countryName": "Bahamas",
+    "mealDbCountry": "Bahamas",
+    "mealDbArea": "Bahamian",
+    "signatureMealId": "53450",
+    "signatureMealName": "Grits"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "BB",
+    "countryName": "Barbade",
+    "mealDbCountry": "Barbados",
+    "mealDbArea": "Barbadian",
+    "signatureMealId": "53461",
+    "signatureMealName": "Macaroni Pie"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "BR",
+    "countryName": "Brésil",
+    "mealDbCountry": "Brazil",
+    "mealDbArea": "Brazilian",
+    "signatureMealId": "53482",
+    "signatureMealName": "Black bean & meat stew - feijoada"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "CA",
+    "countryName": "Canada",
+    "mealDbCountry": "Canada",
+    "mealDbArea": "Canadian",
+    "signatureMealId": "52804",
+    "signatureMealName": "Poutine"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "CL",
+    "countryName": "Chili",
+    "mealDbCountry": "Chile",
+    "mealDbArea": "Chilean",
+    "signatureMealId": "53520",
+    "signatureMealName": "Pastel de Choclo"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "CO",
+    "countryName": "Colombie",
+    "mealDbCountry": "Colombia",
+    "mealDbArea": "Colombian",
+    "signatureMealId": "53523",
+    "signatureMealName": "Colombian Bu�uelos Recipe"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "CR",
+    "countryName": "Costa Rica",
+    "mealDbCountry": "Costa Rica",
+    "mealDbArea": "Costa Rican",
+    "signatureMealId": "53541",
+    "signatureMealName": "Gallo pinto"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "CU",
+    "countryName": "Cuba",
+    "mealDbCountry": "Cuba",
+    "mealDbArea": "Cuban",
+    "signatureMealId": "53545",
+    "signatureMealName": "Ropa Veija"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "DM",
+    "countryName": "Dominique",
+    "mealDbCountry": "Dominica",
+    "mealDbArea": "Dominican",
+    "signatureMealId": "53563",
+    "signatureMealName": "Dominica mastiff bread"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "US",
+    "countryName": "États-Unis",
+    "mealDbCountry": "United States",
+    "mealDbArea": "American",
+    "signatureMealId": "52840",
+    "signatureMealName": "Clam chowder"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "KY",
+    "countryName": "Îles Caïmans",
+    "mealDbCountry": "Cayman Islands",
+    "mealDbArea": "Caymanian",
+    "signatureMealId": "53505",
+    "signatureMealName": "Conch Fritters"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "JM",
+    "countryName": "Jamaïque",
+    "mealDbCountry": "Jamaica",
+    "mealDbArea": "Jamaican",
+    "signatureMealId": "52937",
+    "signatureMealName": "Jerk chicken with rice & peas"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "MX",
+    "countryName": "Mexique",
+    "mealDbCountry": "Mexico",
+    "mealDbArea": "Mexican",
+    "signatureMealId": "52765",
+    "signatureMealName": "Chicken Enchilada Casserole"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "UY",
+    "countryName": "Uruguay",
+    "mealDbCountry": "Uruguay",
+    "mealDbArea": "Uruguayan",
+    "signatureMealId": "53319",
+    "signatureMealName": "Chivito sandwich"
+  },
+  {
+    "region": "Amérique",
+    "countryCode": "VE",
+    "countryName": "Venezuela",
+    "mealDbCountry": "Venezuela",
+    "mealDbArea": "Venezuelan",
+    "signatureMealId": "53334",
+    "signatureMealName": "Arepa Pabell�n"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "AF",
+    "countryName": "Afghanistan",
+    "mealDbCountry": "Afghanistan",
+    "mealDbArea": "Afghan",
+    "signatureMealId": "53402",
+    "signatureMealName": "Mantu Afghan Dumpling"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "SA",
+    "countryName": "Arabie saoudite",
+    "mealDbCountry": "Saudi Arabia",
+    "mealDbArea": "Saudi Arabian",
+    "signatureMealId": "53220",
+    "signatureMealName": "kabse"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "AM",
+    "countryName": "Arménie",
+    "mealDbCountry": "Armenia",
+    "mealDbArea": "Armenian",
+    "signatureMealId": "53437",
+    "signatureMealName": "Leg of Lamb Armenian-Style"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "AZ",
+    "countryName": "Azerbaïdjan",
+    "mealDbCountry": "Azerbaijan",
+    "mealDbArea": "Azerbaijani",
+    "signatureMealId": "53449",
+    "signatureMealName": "Kelem dolmasi"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "BD",
+    "countryName": "Bangladesh",
+    "mealDbCountry": "Bangladesh",
+    "mealDbArea": "Bangladeshi",
+    "signatureMealId": "53453",
+    "signatureMealName": "Bengali Chicken Curry with Potatoes"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "KH",
+    "countryName": "Cambodge",
+    "mealDbCountry": "Cambodia",
+    "mealDbArea": "Cambodian",
+    "signatureMealId": "53495",
+    "signatureMealName": "Amok Trey - Cambodian Fish Curry"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "CN",
+    "countryName": "Chine",
+    "mealDbCountry": "China",
+    "mealDbArea": "Chinese",
+    "signatureMealId": "52945",
+    "signatureMealName": "Kung Pao Chicken"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "IN",
+    "countryName": "Inde",
+    "mealDbCountry": "India",
+    "mealDbArea": "Indian",
+    "signatureMealId": "52805",
+    "signatureMealName": "Lamb Biryani"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "JP",
+    "countryName": "Japon",
+    "mealDbCountry": "Japan",
+    "mealDbArea": "Japanese",
+    "signatureMealId": "53065",
+    "signatureMealName": "Sushi"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "LA",
+    "countryName": "Laos",
+    "mealDbCountry": "Laos",
+    "mealDbArea": "Laotian",
+    "signatureMealId": "53427",
+    "signatureMealName": "Lao Naem Khao"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "MY",
+    "countryName": "Malaisie",
+    "mealDbCountry": "Malaysia",
+    "mealDbArea": "Malaysian",
+    "signatureMealId": "53051",
+    "signatureMealName": "Nasi lemak"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "PH",
+    "countryName": "Philippines",
+    "mealDbCountry": "Philippines",
+    "mealDbArea": "Filipino",
+    "signatureMealId": "53073",
+    "signatureMealName": "Eggplant Adobo"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "SY",
+    "countryName": "Syrie",
+    "mealDbCountry": "Syria",
+    "mealDbArea": "Syrian",
+    "signatureMealId": "53094",
+    "signatureMealName": "Baba Ghanoush"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "TH",
+    "countryName": "Thaïlande",
+    "mealDbCountry": "Thailand",
+    "mealDbArea": "Thai",
+    "signatureMealId": "53191",
+    "signatureMealName": "Pad Thai"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "TR",
+    "countryName": "Turquie",
+    "mealDbCountry": "Turkey",
+    "mealDbArea": "Turkish",
+    "signatureMealId": "53262",
+    "signatureMealName": "Adana kebab"
+  },
+  {
+    "region": "Asie",
+    "countryCode": "VN",
+    "countryName": "Viêt Nam",
+    "mealDbCountry": "Vietnam",
+    "mealDbArea": "Vietnamese",
+    "signatureMealId": "53238",
+    "signatureMealName": "Beef pho"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "AL",
+    "countryName": "Albanie",
+    "mealDbCountry": "Albania",
+    "mealDbArea": "Albanian",
+    "signatureMealId": "53404",
+    "signatureMealName": "Tav� Kosi Baked Lamb and Yogurt"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "AD",
+    "countryName": "Andorre",
+    "mealDbCountry": "Andorra",
+    "mealDbArea": "Andorran",
+    "signatureMealId": "53416",
+    "signatureMealName": "Trinxat (Potato, Cabbage and Bacon Hash)"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "AT",
+    "countryName": "Autriche",
+    "mealDbCountry": "Austria",
+    "mealDbArea": "Austrian",
+    "signatureMealId": "53447",
+    "signatureMealName": "Tafelspitz"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "BE",
+    "countryName": "Belgique",
+    "mealDbCountry": "Belgium",
+    "mealDbArea": "Belgian",
+    "signatureMealId": "53466",
+    "signatureMealName": "Belgian Waterzooi Chicken"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "BG",
+    "countryName": "Bulgarie",
+    "mealDbCountry": "Bulgaria",
+    "mealDbArea": "Bulgarian",
+    "signatureMealId": "53491",
+    "signatureMealName": "Shopska Salad"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "HR",
+    "countryName": "Croatie",
+    "mealDbCountry": "Croatia",
+    "mealDbArea": "Croatian",
+    "signatureMealId": "53056",
+    "signatureMealName": "Croatian lamb peka"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "DK",
+    "countryName": "Danemark",
+    "mealDbCountry": "Denmark",
+    "mealDbArea": "Danish",
+    "signatureMealId": "53553",
+    "signatureMealName": "Frikadeller - Danish Meatballs"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "ES",
+    "countryName": "Espagne",
+    "mealDbCountry": "Spain",
+    "mealDbArea": "Spanish",
+    "signatureMealId": "53151",
+    "signatureMealName": "Paella"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "EE",
+    "countryName": "Estonie",
+    "mealDbCountry": "Estonia",
+    "mealDbArea": "Estonian",
+    "signatureMealId": "53574",
+    "signatureMealName": "Quark and Rhubarb Pie"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "FR",
+    "countryName": "France",
+    "mealDbCountry": "France",
+    "mealDbArea": "French",
+    "signatureMealId": "52904",
+    "signatureMealName": "Beef Bourguignon"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "GR",
+    "countryName": "Grèce",
+    "mealDbCountry": "Greece",
+    "mealDbArea": "Greek",
+    "signatureMealId": "53006",
+    "signatureMealName": "Moussaka"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "IE",
+    "countryName": "Irlande",
+    "mealDbCountry": "Ireland",
+    "mealDbArea": "Irish",
+    "signatureMealId": "52781",
+    "signatureMealName": "Irish stew"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "IT",
+    "countryName": "Italie",
+    "mealDbCountry": "Italy",
+    "mealDbArea": "Italian",
+    "signatureMealId": "52844",
+    "signatureMealName": "Lasagne"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "NO",
+    "countryName": "Norvège",
+    "mealDbCountry": "Norway",
+    "mealDbArea": "Norwegian",
+    "signatureMealId": "53123",
+    "signatureMealName": "F�rik�l (Norwegian National Dish)"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "NL",
+    "countryName": "Pays-Bas",
+    "mealDbCountry": "Netherlands",
+    "mealDbArea": "Dutch",
+    "signatureMealId": "53382",
+    "signatureMealName": "Dutch stroopwafel"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "PL",
+    "countryName": "Pologne",
+    "mealDbCountry": "Poland",
+    "mealDbArea": "Polish",
+    "signatureMealId": "53019",
+    "signatureMealName": "Pierogi (Polish Dumplings)"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "PT",
+    "countryName": "Portugal",
+    "mealDbCountry": "Portugal",
+    "mealDbArea": "Portuguese",
+    "signatureMealId": "53046",
+    "signatureMealName": "Portuguese custard tarts"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "GB",
+    "countryName": "Royaume-Uni",
+    "mealDbCountry": "United Kingdom",
+    "mealDbArea": "British",
+    "signatureMealId": "52803",
+    "signatureMealName": "Beef Wellington"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "RU",
+    "countryName": "Russie",
+    "mealDbCountry": "Russia",
+    "mealDbArea": "Russian",
+    "signatureMealId": "52834",
+    "signatureMealName": "Beef stroganoff"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "SK",
+    "countryName": "Slovaquie",
+    "mealDbCountry": "Slovakia",
+    "mealDbArea": "Slovak",
+    "signatureMealId": "53190",
+    "signatureMealName": "Bryndzov� Halusky"
+  },
+  {
+    "region": "Europe",
+    "countryCode": "UA",
+    "countryName": "Ukraine",
+    "mealDbCountry": "Ukraine",
+    "mealDbArea": "Ukrainian",
+    "signatureMealId": "53078",
+    "signatureMealName": "Beetroot Soup (Borscht)"
+  },
+  {
+    "region": "Océanie",
+    "countryCode": "AU",
+    "countryName": "Australie",
+    "mealDbCountry": "Australia",
+    "mealDbArea": "Australian",
+    "signatureMealId": "53104",
+    "signatureMealName": "Lamingtons"
+  }
+]
