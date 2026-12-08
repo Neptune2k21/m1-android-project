@@ -17,6 +17,7 @@ data class EtatExplorer(
     val texte: String = "",
     val categorie: String? = null,
     val pays: String? = null,
+    val paysCode: String? = null,
     val regimes: Set<Regime> = emptySet(),
     val materiel: Set<Equipement>? = null,
     val categories: List<Categorie> = emptyList(),
@@ -35,11 +36,14 @@ class ExplorerViewModel @Inject constructor(
     private val regles: ReglesRegimes,
 ) : ViewModel() {
     private val filtreInitialRegime = navigation.get<String>("regime")?.let { runCatching { Regime.valueOf(it) }.getOrNull() }
+    private val idEmblematique = navigation.get<String>("emblematique")
+    private val paysInitial = navigation.get<String>("pays")
     private val _etat = MutableStateFlow(
         EtatExplorer(
             texte = navigation["recherche"] ?: "",
             categorie = navigation["categorie"],
             pays = navigation["pays"],
+            paysCode = navigation["paysCode"],
             regimes = setOfNotNull(filtreInitialRegime),
         ),
     )
@@ -90,7 +94,7 @@ class ExplorerViewModel @Inject constructor(
         relancer(500)
     }
     fun categorie(nom: String?) { _etat.update { it.copy(categorie = nom) }; changerSourceOuFiltre() }
-    fun pays(nom: String?) { _etat.update { it.copy(pays = nom) }; changerSourceOuFiltre() }
+    fun pays(nom: String?) { _etat.update { it.copy(pays = nom, paysCode = null) }; changerSourceOuFiltre() }
     private fun changerSourceOuFiltre() {
         if (etat.value.texte.isBlank()) relancer() else refiltrer()
     }
@@ -115,7 +119,9 @@ class ExplorerViewModel @Inject constructor(
                 is ResultatApi.Echec -> _etat.update { it.copy(resultats = UiState.Erreur(reponse.erreur)) }
                 is ResultatApi.Succes -> {
                     reponse.valeur.fiches.forEach { fiches[it.id] = it }
-                    candidats = reponse.valeur.candidats
+                    val prioritaire = platPrioritaire(e)
+                    candidats = if (prioritaire == null) reponse.valeur.candidats
+                        else reponse.valeur.candidats.sortedBy { it.id != prioritaire }
                     erreurRecherche = reponse.valeur.erreur
                     position = 0
                     affiches = emptyList()
@@ -175,14 +181,21 @@ class ExplorerViewModel @Inject constructor(
         ) }
     }
 
+    private fun platPrioritaire(e: EtatExplorer): String? =
+        idEmblematique?.takeIf { e.pays != null && e.pays == paysInitial && e.categorie == null && e.texte.isBlank() }
+
     private fun accepter(recette: Recette): PlatExplorer? {
         val e = etat.value
         if (e.categorie != null && recette.categorie != e.categorie) return null
-        if (e.pays != null && recette.origineCulinaire != e.pays &&
-            e.paysDisponibles.firstOrNull { it.origineCulinaire == e.pays }?.code?.let { it == recette.pays } != true) return null
-        if (regles.evaluer(recette, profil.copy(regimes = e.regimes)) is Compatibilite.Signalee) return null
+        val emblematique = recette.id == platPrioritaire(e)
+        if (e.pays != null && !emblematique) {
+            val code = e.paysCode ?: e.paysDisponibles.firstOrNull { it.origineCulinaire == e.pays }?.code
+            if (recette.origineCulinaire != e.pays && (code == null || recette.pays != code)) return null
+        }
+        val compatibilite = regles.evaluer(recette, profil.copy(regimes = e.regimes))
+        if (!emblematique && compatibilite is Compatibilite.Signalee) return null
         val materiel = lireMateriel(recette.etapes)
-        if (e.materiel != null && !e.materiel.containsAll(materiel)) return null
-        return PlatExplorer(recette, regles.evaluer(recette, profil.copy(regimes = profil.regimes + e.regimes)), materiel)
+        if (!emblematique && e.materiel != null && !e.materiel.containsAll(materiel)) return null
+        return PlatExplorer(recette, compatibilite, materiel)
     }
 }

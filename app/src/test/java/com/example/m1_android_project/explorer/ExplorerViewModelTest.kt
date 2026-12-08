@@ -33,6 +33,32 @@ class ExplorerViewModelTest {
         assertTrue(Regime.Vegetarien in depuisRaccourci.etat.value.regimes)
     }
 
+    @Test fun placeLePlatEmblematiqueEnPremierPourUnPays() = runTest {
+        source.origine = "Italian"
+        val vm = vm(SavedStateHandle(mapOf("pays" to "Italian", "emblematique" to "mealdb:25")))
+        advanceUntilIdle()
+        assertEquals("mealdb:25", vm.resultats().first().recette.id)
+        assertEquals("Italian", vm.etat.value.pays)
+    }
+
+    @Test fun platEmblematiqueRestePremierMemeSiLeProfilLeSignale() = runTest {
+        profils.terminerPremierLancement(Profil(regimes = setOf(Regime.SansGluten)))
+        source.origine = "Greek"
+        source.code = "GR"
+        val vm = vm(SavedStateHandle(mapOf("pays" to "Greece", "paysCode" to "GR", "emblematique" to "mealdb:1")))
+        advanceUntilIdle()
+        assertEquals("mealdb:1", vm.resultats().first().recette.id)
+        assertTrue(vm.resultats().first().compatibilite is Compatibilite.Signalee)
+    }
+
+    @Test fun paysSansOrigineCulinaireUtiliseSonCode() = runTest {
+        source.code = "AO"
+        val vm = vm(SavedStateHandle(mapOf("pays" to "Angola", "paysCode" to "AO", "emblematique" to "mealdb:25")))
+        advanceUntilIdle()
+        assertEquals(20, vm.resultats().size)
+        assertEquals("mealdb:25", vm.resultats().first().recette.id)
+    }
+
     @Test fun attendLaPauseDeSaisieEtAnnuleLaRecherchePrecedente() = runTest {
         val vm = vm()
         advanceUntilIdle()
@@ -121,6 +147,8 @@ class ExplorerViewModelTest {
         var horsLigne = false
         var lookups = 0
         var etapes = emptyList<String>()
+        var origine: String? = null
+        var code: String? = null
         val recherches = mutableListOf<String>()
         override suspend fun categories() = ResultatApi.Succes(listOf(Categorie("Vegetarian")))
         override suspend fun pays() = ResultatApi.Succes(emptyList<Pays>())
@@ -133,7 +161,7 @@ class ExplorerViewModelTest {
             lookups++
             return ResultatApi.Succes(Recette(id, "Plat $id",
                 if (id == "mealdb:1") listOf(Ingredient("flour", lireQuantite("100 g"))) else emptyList(),
-                etapes, categorie = "Vegetarian"))
+                etapes, pays = code, origineCulinaire = origine, categorie = "Vegetarian"))
         }
     }
 }
