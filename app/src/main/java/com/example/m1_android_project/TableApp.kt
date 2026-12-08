@@ -167,6 +167,7 @@ fun TableApp(
                             onRetour = { navController.popBackStack() },
                             onDresserTable = { navController.navigate(Routes.Table(it)) },
                             onCuisiner = { id, portions -> navController.navigate(Routes.Cuisine(id, portions)) },
+                            onOuvrirCourses = { navController.allerA(Onglet.Courses) },
                         )
                     }
                     ecran<Routes.Table>(
