@@ -2,6 +2,7 @@ package com.example.m1_android_project.recette
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -34,6 +35,8 @@ class FicheRecetteTest {
     private var essais = 0
     private var portions: Int? = null
     private val coches = mutableListOf<Pair<Int, Boolean>>()
+    private var ajouts = 0
+    private var listeOuverte = 0
 
     private val recette = Recette(
         id = "mealdb:52777",
@@ -117,6 +120,33 @@ class FicheRecetteTest {
     }
 
     @Test
+    fun leBoutonCompteLesIngredientsNonCoches() {
+        afficher(UiState.Contenu(FicheRecette(recette, coches = setOf(1))))
+
+        regle.onNode(hasText("Ajouter à la liste") and hasText("1")).assertIsDisplayed().performClick()
+
+        assertEquals(1, ajouts)
+    }
+
+    @Test
+    fun toutCocheRienNePart() {
+        afficher(UiState.Contenu(FicheRecette(recette, coches = setOf(0, 1))))
+
+        regle.onNodeWithText("Ajouter à la liste").assertIsNotEnabled()
+    }
+
+    @Test
+    fun leBandeauConfirmeEtOuvreLaListe() {
+        afficher(UiState.Contenu(FicheRecette(recette)), AjoutCourses(ingredients = 2, portions = 4, misAJour = true))
+
+        regle.onNodeWithText("Liste mise à jour").assertIsDisplayed()
+        regle.onNodeWithText("2 ingrédients pour 4 personnes.").assertIsDisplayed()
+        regle.onNodeWithText("Voir la liste").performClick()
+
+        assertEquals(1, listeOuverte)
+    }
+
+    @Test
     fun sansCacheLArdoiseProposeDeReessayer() {
         afficher(UiState.Erreur(AppError.HorsLigne))
 
@@ -126,7 +156,7 @@ class FicheRecetteTest {
         assertEquals(1, essais)
     }
 
-    private fun afficher(etat: UiState<FicheRecette>) = regle.setContent {
+    private fun afficher(etat: UiState<FicheRecette>, ajout: AjoutCourses? = null) = regle.setContent {
         TableTheme {
             FicheRecetteEcran(
                 id = recette.id,
@@ -135,6 +165,9 @@ class FicheRecetteTest {
                 onReessayer = { essais++ },
                 onPortionsChange = { portions = it },
                 onCocheChange = { index, coche -> coches += index to coche },
+                ajout = ajout,
+                onAjouterAuxCourses = { ajouts++ },
+                onOuvrirCourses = { listeOuverte++ },
             )
         }
     }
