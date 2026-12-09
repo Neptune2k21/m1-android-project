@@ -21,7 +21,7 @@ import com.example.m1_android_project.core.model.Majorite
 import com.example.m1_android_project.reglages.PreferencesAppViewModel
 
 @Composable
-internal fun MenuProfil(onReglages: () -> Unit, viewModel: PreferencesAppViewModel = hiltViewModel()) {
+internal fun MenuProfil(onReglages: () -> Unit, onAPropos: () -> Unit, viewModel: PreferencesAppViewModel = hiltViewModel()) {
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
     var ouvert by remember { mutableStateOf(false) }
     val description = stringResource(R.string.reglages_profil)
@@ -45,7 +45,7 @@ internal fun MenuProfil(onReglages: () -> Unit, viewModel: PreferencesAppViewMod
             HorizontalDivider()
             DropdownMenuItem(text = { Text(stringResource(R.string.reglages_titre)) },
                 onClick = { ouvert = false; onReglages() })
-            DropdownMenuItem(text = { Text(stringResource(R.string.reglages_apropos)) }, onClick = {})
+            DropdownMenuItem(text = { Text(stringResource(R.string.reglages_apropos)) }, onClick = { ouvert = false; onAPropos() })
         }
     }
 }

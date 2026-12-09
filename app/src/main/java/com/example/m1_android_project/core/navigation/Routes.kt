@@ -15,6 +15,8 @@ object Routes {
 
     @Serializable data object Courses
 
+    @Serializable data object APropos
+
     @Serializable data object Reglages
 
     @Serializable data object Favoris
