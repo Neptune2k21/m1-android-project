@@ -118,7 +118,11 @@ fun TableApp(
                             onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
                             onOuvrirExplorer = { navController.ouvrirExplorerAvecFiltre(it) },
+                            onOuvrirReglages = { navController.navigate(Routes.Reglages) },
                         )
+                    }
+                    ecran<Routes.Reglages> {
+                        com.example.m1_android_project.reglages.ReglagesRoute(onRetour = { navController.popBackStack() })
                     }
                     ecran<Routes.Explorer> {
                         ExplorerRoute(

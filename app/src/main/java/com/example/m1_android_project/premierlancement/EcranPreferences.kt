@@ -142,7 +142,7 @@ internal fun EcranPreferences(
 
 /** Page 1/2 ->un seul régime de base */
 @Composable
-private fun EtapeRegime(regimes: Set<Regime>, onRegime: (Regime) -> Unit) {
+internal fun EtapeRegime(regimes: Set<Regime>, onRegime: (Regime) -> Unit) {
     val base = regimes.regimeDeBase()
     Entete(R.string.regime_titre, R.string.regime_titre_accent, stringResource(R.string.regime_texte))
     Grille(RegimesDeBase, Modifier.padding(top = TableTheme.espacements.xl).selectableGroup()) { regime, modifier ->
@@ -153,7 +153,7 @@ private fun EtapeRegime(regimes: Set<Regime>, onRegime: (Regime) -> Unit) {
 
 /** Page 2/2 ->ce que le régime exclut déjà se coche d'office, une tuile après l'autre */
 @Composable
-private fun EtapeEvictions(regimes: Set<Regime>, onEviction: (Regime) -> Unit) {
+internal fun EtapeEvictions(regimes: Set<Regime>, onEviction: (Regime) -> Unit) {
     val comprises = regimes.comprises()
     val ordre = Evictions.filter { it in comprises }
     val exclu = regimes.regimeDeBase()?.exclu()
@@ -186,7 +186,7 @@ private fun EtapeEvictions(regimes: Set<Regime>, onEviction: (Regime) -> Unit) {
 }
 
 @Composable
-private fun EtapeMateriel(equipements: Set<Equipement>, onEquipement: (Equipement) -> Unit) {
+internal fun EtapeMateriel(equipements: Set<Equipement>, onEquipement: (Equipement) -> Unit) {
     Entete(R.string.materiel_titre, R.string.materiel_titre_accent, stringResource(R.string.materiel_texte))
     Grille(Equipement.entries, Modifier.padding(top = TableTheme.espacements.xl)) { equipement, modifier ->
         Tuile(equipement.choix(), cochee = equipement in equipements, onClick = { onEquipement(equipement) }, modifier)
