@@ -50,6 +50,21 @@ class StockagePreferences @Inject constructor(private val dataStore: DataStore<P
 
     suspend fun modifierProfil(profil: Profil) { dataStore.edit { it.ecrireProfil(profil) } }
 
+    /** Transformation atomique : deux gestes rapides ne s'écrasent pas. */
+    suspend fun transformerProfil(transformer: (Profil) -> Profil) {
+        dataStore.edit { valeurs ->
+            val actuel = Profil(
+                majorite = enumOuDefaut(valeurs[majorite], Majorite.NonRenseignee),
+                preferenceBoissons = enumOuDefaut(valeurs[boissons], PreferenceBoissons.SansAlcool),
+                regimes = Regime.entries.filter { it.name in valeurs[regimes].orEmpty() }.toSet(),
+                equipements = Equipement.entries.filter { it.name in valeurs[equipements].orEmpty() }.toSet(),
+                prenom = valeurs[prenom],
+                avatar = valeurs[avatar],
+            )
+            valeurs.ecrireProfil(transformer(actuel).copy(majorite = actuel.majorite))
+        }
+    }
+
     /** Profil et fin du premier lancement dans la même transaction */
     suspend fun terminerPremierLancement(profil: Profil) {
         dataStore.edit {
