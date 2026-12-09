@@ -363,4 +363,18 @@
     <string name="carte_monde_titre">Carte du monde</string>
     <string name="carte_monde_ouvrir">Parcourir les pays</string>
     <string name="explorer_emblematique">Emblématique</string>
+    <string name="reglages_titre">Réglages</string>
+    <string name="reglages_profil">Ouvrir le menu profil</string>
+    <string name="reglages_utilisateur">utilisateur</string>
+    <string name="reglages_majeur">Majeur</string>
+    <string name="reglages_mineur">Mineur</string>
+    <string name="reglages_age_inconnu">Âge non renseigné</string>
+    <string name="reglages_apropos">À propos</string>
+    <string name="reglages_theme">Apparence</string>
+    <string name="reglages_systeme">Système</string>
+    <string name="reglages_jour">Jour</string>
+    <string name="reglages_nuit">Nuit</string>
+    <string name="reglages_haptique">Retour haptique</string>
+    <string name="reglages_erreur">Impossible de lire ou enregistrer vos réglages. Réessayez.</string>
+    <string name="reglages_chargement">Lecture des préférences…</string>
 </resources>

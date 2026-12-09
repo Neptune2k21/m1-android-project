@@ -5,6 +5,7 @@ import com.example.m1_android_project.core.model.Majorite
 import com.example.m1_android_project.core.model.PreferenceBoissons
 import com.example.m1_android_project.core.model.Profil
 import com.example.m1_android_project.core.model.Regime
+import com.example.m1_android_project.core.model.normaliser
 
 /** Le régime tient sur deux pages ->Regime puis Evictions */
 enum class Etape { Age, Regime, Evictions, Materiel, Boissons }

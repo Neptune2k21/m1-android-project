@@ -1,6 +1,6 @@
 package com.example.m1_android_project.premierlancement
 
-import com.example.m1_android_project.core.model.Regime
+import com.example.m1_android_project.core.model.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
