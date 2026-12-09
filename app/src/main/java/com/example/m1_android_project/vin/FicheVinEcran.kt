@@ -20,9 +20,24 @@ import com.example.m1_android_project.core.state.UiState
 import com.example.m1_android_project.core.ui.CadreFiche
 
 @Composable
-fun FicheVinRoute(onRetour: () -> Unit, viewModel: FicheVinViewModel = hiltViewModel()) {
+fun FicheVinRoute(
+    onRetour: () -> Unit,
+    viewModel: FicheVinViewModel = hiltViewModel(),
+    favorisViewModel: com.example.m1_android_project.favoris.FavorisViewModel = hiltViewModel(),
+) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
-    FicheVinEcran(viewModel.id, etat, onRetour, viewModel::reessayer)
+    val idsFavoris by favorisViewModel.idsBoissons.collectAsStateWithLifecycle()
+    FicheVinEcran(
+        viewModel.id,
+        etat,
+        onRetour,
+        viewModel::reessayer,
+        favori = viewModel.id in idsFavoris,
+        onBasculerFavori = {
+            favorisViewModel.basculer(com.example.m1_android_project.core.data.TypeFavori.Boisson, viewModel.id)
+        },
+        photoLocale = favorisViewModel.photoLocale(viewModel.id),
+    )
 }
 
 @Composable
@@ -32,9 +47,12 @@ fun FicheVinEcran(
     onRetour: () -> Unit,
     onReessayer: () -> Unit,
     modifier: Modifier = Modifier,
+    favori: Boolean = false,
+    onBasculerFavori: () -> Unit = {},
+    photoLocale: String? = null,
 ) {
     val vin = ((etat as? UiState.Contenu)?.donnees as? FicheVin.Visible)?.vin
-    CadreFiche(id, etat, vin?.photoUrl, vin?.nom, onRetour, onReessayer, modifier,
+    CadreFiche(id, etat, photoLocale ?: vin?.photoUrl, vin?.nom, onRetour, onReessayer, modifier,
         hauteurPhoto = if (vin?.photoUrl == null) 96.dp else 300.dp) { fiche, _ ->
         Column(
             Modifier.fillMaxWidth().padding(horizontal = TableTheme.espacements.marge,
@@ -51,8 +69,15 @@ fun FicheVinEcran(
                 is FicheVin.Visible -> {
                     val detail = fiche.vin
                     Rubrique(stringResource(R.string.vin_rubrique))
-                    Text(detail.nom, Modifier.semantics { heading() },
-                        style = TableTheme.typo.titre, color = TableTheme.couleurs.texte)
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Text(
+                            detail.nom,
+                            Modifier.weight(1f).semantics { heading() },
+                            style = TableTheme.typo.titre,
+                            color = TableTheme.couleurs.texte,
+                        )
+                        BoutonFavori(favori, { onBasculerFavori() })
+                    }
                     BadgeAlcool(stringResource(R.string.cocktail_avec_alcool))
                     Section(stringResource(R.string.vin_couleur))
                     Texte(stringResource(when (detail.couleur) {

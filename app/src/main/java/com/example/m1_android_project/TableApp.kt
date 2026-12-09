@@ -54,7 +54,7 @@ import com.example.m1_android_project.courses.CompteurCoursesViewModel
 import com.example.m1_android_project.courses.CoursesRoute
 import com.example.m1_android_project.explorer.ExplorerRoute
 import com.example.m1_android_project.explorer.CarteMondeRoute
-import com.example.m1_android_project.favoris.FavorisEcran
+import com.example.m1_android_project.favoris.FavorisRoute
 import com.example.m1_android_project.premierlancement.premierLancement
 import com.example.m1_android_project.recette.FicheRecetteRoute
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -147,7 +147,13 @@ fun TableApp(
                             onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
                         )
                     }
-                    ecran<Routes.Favoris> { FavorisEcran() }
+                    ecran<Routes.Favoris> {
+                        FavorisRoute(
+                            onOuvrirPlat = { navController.navigate(Routes.Fiche(it)) },
+                            onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
+                            onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
+                        )
+                    }
                     premierLancement(
                         splashTermine = splashTermine,
                         onNappeFinie = {

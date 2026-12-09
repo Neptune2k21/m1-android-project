@@ -58,8 +58,10 @@ class ExplorerViewModel @Inject constructor(
     private var affiches = emptyList<PlatExplorer>()
 
     init {
+        val options = viewModelScope.launch { chargerOptions() }
         viewModelScope.launch {
-            chargerOptions()
+            // Sans code pays, les métadonnées sont nécessaires pour comparer les fiches.
+            if (paysInitial != null && navigation.get<String>("paysCode") == null) options.join()
             profils.profil.collect {
                 val changement = profil != it
                 profil = it
@@ -153,27 +155,39 @@ class ExplorerViewModel @Inject constructor(
         val nouveaux = mutableListOf<PlatExplorer>()
         var requetes = 0
         var erreur = erreurRecherche
+        fun ajouter(recette: Recette) {
+            accepter(recette)?.let { plat ->
+                nouveaux += plat
+                affiches = affiches + plat
+                _etat.update { it.copy(
+                    resultats = UiState.Contenu(affiches, erreur),
+                    suite = position < candidats.size,
+                    chargeSuite = true,
+                ) }
+            }
+        }
         while (position < candidats.size && nouveaux.size < 20) {
             currentCoroutineContext().ensureActive()
             val prochain = candidats[position]
             if (prochain.id in fiches) {
                 position++
-                accepter(fiches.getValue(prochain.id))?.let(nouveaux::add)
+                ajouter(fiches.getValue(prochain.id))
                 continue
             }
             if (requetes >= 20) break
             val ids = candidats.drop(position).take(minOf(2, 20 - requetes, 20 - nouveaux.size))
-            val reponses = coroutineScope { ids.map { async { depot.fiche(it.id) } }.awaitAll() }
             requetes += ids.size
             position += ids.size
-            reponses.forEach { reponse ->
-                when (reponse) {
-                    is ResultatApi.Succes -> reponse.valeur?.let { fiches[it.id] = it; accepter(it)?.let(nouveaux::add) }
-                    is ResultatApi.Echec -> erreur = reponse.erreur
+            coroutineScope {
+                val reponses = ids.map { async { depot.fiche(it.id) } }
+                reponses.forEach { reponse ->
+                    when (val resultat = reponse.await()) {
+                        is ResultatApi.Succes -> resultat.valeur?.let { fiches[it.id] = it; ajouter(it) }
+                        is ResultatApi.Echec -> erreur = resultat.erreur
+                    }
                 }
             }
         }
-        affiches = affiches + nouveaux
         _etat.update { it.copy(
             resultats = if (affiches.isEmpty() && erreur != null) UiState.Erreur(requireNotNull(erreur)) else UiState.Contenu(affiches, erreur),
             suite = position < candidats.size,
