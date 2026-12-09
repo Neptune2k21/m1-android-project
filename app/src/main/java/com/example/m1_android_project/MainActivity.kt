@@ -5,6 +5,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import com.example.m1_android_project.core.preferences.Theme
+import com.example.m1_android_project.reglages.PreferencesAppViewModel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -17,6 +25,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     private val ouverture: OuvertureViewModel by viewModels()
+    private val preferencesApp: PreferencesAppViewModel by viewModels()
 
     // La nappe attend que la feuille du splash système soit partie
     private var splashTermine by mutableStateOf(false)
@@ -36,9 +45,25 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState != null) splashTermine = true
         enableEdgeToEdge()
         setContent {
-            TableTheme {
-                val premierLancement by ouverture.premierLancement.collectAsStateWithLifecycle()
-                premierLancement?.let { TableApp(premierLancement = it, splashTermine = lireSplashTermine) }
+            val preferences by preferencesApp.preferences.collectAsStateWithLifecycle()
+            val sombre = when (preferences.theme) {
+                Theme.Systeme -> isSystemInDarkTheme()
+                Theme.Clair -> false
+                Theme.Sombre -> true
+            }
+            val haptique = LocalHapticFeedback.current
+            val retour = remember(haptique, preferences.haptiqueActive) {
+                object : HapticFeedback {
+                    override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
+                        if (preferences.haptiqueActive) haptique.performHapticFeedback(hapticFeedbackType)
+                    }
+                }
+            }
+            CompositionLocalProvider(LocalHapticFeedback provides retour) {
+                TableTheme(sombre = sombre) {
+                    val premierLancement by ouverture.premierLancement.collectAsStateWithLifecycle()
+                    premierLancement?.let { TableApp(premierLancement = it, splashTermine = lireSplashTermine) }
+                }
             }
         }
     }
