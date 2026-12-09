@@ -15,6 +15,8 @@ object Routes {
 
     @Serializable data object Courses
 
+    @Serializable data object Reglages
+
     @Serializable data object Favoris
 
     /** Le tour de la nappe ->seulement au tout premier lancement */

@@ -74,6 +74,7 @@ fun CarteRoute(
     onOuvrirVin: (String) -> Unit,
     onOuvrirExplorer: (Routes.Explorer) -> Unit,
     modifier: Modifier = Modifier,
+    onOuvrirReglages: () -> Unit = {},
     viewModel: CarteViewModel = hiltViewModel(),
 ) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
@@ -89,6 +90,7 @@ fun CarteRoute(
         onOuvrirBoisson = { boisson -> if (boisson is Vin) onOuvrirVin(boisson.id) else onOuvrirCocktail(boisson.id) },
         onOuvrirExplorer = onOuvrirExplorer,
         modifier = modifier,
+        profil = { MenuProfil(onOuvrirReglages) },
     )
 }
 
@@ -101,16 +103,21 @@ fun CarteEcran(
     onOuvrirBoisson: (Boisson) -> Unit,
     onOuvrirExplorer: (Routes.Explorer) -> Unit = {},
     modifier: Modifier = Modifier,
+    profil: @Composable () -> Unit = {},
 ) {
     val espacements = TableTheme.espacements
 
     Column(modifier.fillMaxSize().background(TableTheme.couleurs.fond)) {
-        TitreAccentue(
-            stringResource(R.string.carte_titre),
-            stringResource(R.string.carte_titre_accent),
-            Modifier.padding(horizontal = espacements.marge, vertical = espacements.l),
-            style = TableTheme.typo.section,
-        )
+        Row(Modifier.fillMaxWidth().padding(horizontal = espacements.marge, vertical = espacements.l),
+            verticalAlignment = Alignment.CenterVertically) {
+            TitreAccentue(
+                stringResource(R.string.carte_titre),
+                stringResource(R.string.carte_titre_accent),
+                Modifier.weight(1f),
+                style = TableTheme.typo.section,
+            )
+            profil()
+        }
         StateScreen(etat, onReessayer, Modifier.weight(1f)) { carte ->
             Carte(carte, onReessayer, onOuvrirFiche, onOuvrirBoisson, onOuvrirExplorer)
         }

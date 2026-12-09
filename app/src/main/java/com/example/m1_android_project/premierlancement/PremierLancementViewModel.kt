@@ -6,7 +6,7 @@ import com.example.m1_android_project.core.data.ProfilRepository
 import com.example.m1_android_project.core.model.Equipement
 import com.example.m1_android_project.core.model.Majorite
 import com.example.m1_android_project.core.model.PreferenceBoissons
-import com.example.m1_android_project.core.model.Regime
+import com.example.m1_android_project.core.model.*
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
