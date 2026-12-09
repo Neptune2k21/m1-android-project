@@ -75,6 +75,7 @@ fun CarteRoute(
     onOuvrirExplorer: (Routes.Explorer) -> Unit,
     modifier: Modifier = Modifier,
     onOuvrirReglages: () -> Unit = {},
+    onOuvrirAPropos: () -> Unit = {},
     viewModel: CarteViewModel = hiltViewModel(),
 ) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
@@ -90,7 +91,7 @@ fun CarteRoute(
         onOuvrirBoisson = { boisson -> if (boisson is Vin) onOuvrirVin(boisson.id) else onOuvrirCocktail(boisson.id) },
         onOuvrirExplorer = onOuvrirExplorer,
         modifier = modifier,
-        profil = { MenuProfil(onOuvrirReglages) },
+        profil = { MenuProfil(onOuvrirReglages, onOuvrirAPropos) },
     )
 }
 

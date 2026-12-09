@@ -119,10 +119,14 @@ fun TableApp(
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
                             onOuvrirExplorer = { navController.ouvrirExplorerAvecFiltre(it) },
                             onOuvrirReglages = { navController.navigate(Routes.Reglages) },
+                            onOuvrirAPropos = { navController.navigate(Routes.APropos) },
                         )
                     }
+                    ecran<Routes.APropos> {
+                        com.example.m1_android_project.apropos.AProposRoute(onRetour = { navController.popBackStack() })
+                    }
                     ecran<Routes.Reglages> {
-                        com.example.m1_android_project.reglages.ReglagesRoute(onRetour = { navController.popBackStack() })
+                        com.example.m1_android_project.reglages.ReglagesRoute(onRetour = { navController.popBackStack() }, onAPropos = { navController.navigate(Routes.APropos) })
                     }
                     ecran<Routes.Explorer> {
                         ExplorerRoute(

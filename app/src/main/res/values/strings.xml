@@ -377,4 +377,16 @@
     <string name="reglages_haptique">Retour haptique</string>
     <string name="reglages_erreur">Impossible de lire ou enregistrer vos réglages. Réessayez.</string>
     <string name="reglages_chargement">Lecture des préférences…</string>
+    <string name="apropos_app">Table complète</string>
+    <string name="apropos_version">Version %1$s</string>
+    <string name="apropos_sources">Sources des données</string>
+    <string name="apropos_mentions">Mentions</string>
+    <string name="apropos_credits">Polices et photographies</string>
+    <string name="apropos_licences">Bibliothèques open source</string>
+    <string name="apropos_donnees_locales">Les recettes et images d’ingrédients viennent de TheMealDB; les cocktails de TheCocktailDB. Le catalogue des vins, les règles d’accord, les régimes, les rayons et les régions sont préparés par l’équipe.</string>
+    <string name="apropos_allergenes">Les informations sur les allergènes et la compatibilité alimentaire sont indicatives. Vérifiez les ingrédients et les étiquettes avant de cuisiner.</string>
+    <string name="apropos_photos">Les photos illustrent une famille de vins sans garantir le cépage. Elles sont recadrées à l’affichage. Les illustrations de l’interface et les pictogrammes sont réalisés pour le projet.</string>
+    <string name="apropos_chargement">Lecture des notices…</string>
+    <string name="apropos_lien_erreur">Aucune application ne peut ouvrir ce lien.</string>
+    <string name="apropos_licence_absente">Notice non fournie dans les métadonnées de cette bibliothèque.</string>
 </resources>
