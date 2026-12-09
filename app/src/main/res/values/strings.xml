@@ -23,6 +23,10 @@
     <string name="fiche_temps_nuit">1\u00A0nuit</string>
     <string name="fiche_materiel">Matériel</string>
     <string name="fiche_materiel_manquant">Il vous manque\u00A0: %1$s.</string>
+    <string name="fiche_ajouter_liste">Ajouter à la liste</string>
+    <string name="fiche_ajoute_liste">Ajouté à la liste</string>
+    <string name="fiche_liste_mise_a_jour">Liste mise à jour</string>
+    <string name="fiche_voir_liste">Voir la liste</string>
     <string name="duree_minutes">%1$d\u00A0min</string>
     <string name="duree_heures">%1$d\u00A0h</string>
     <string name="duree_heures_minutes">%1$d\u00A0h\u00A0%2$02d</string>
@@ -165,6 +169,11 @@
         <item quantity="one">%d ingrédient</item>
         <item quantity="many">%d d\'ingrédients</item>
         <item quantity="other">%d ingrédients</item>
+    </plurals>
+    <plurals name="fiche_ajout_ingredients">
+        <item quantity="one">%1$d ingrédient pour %2$s.</item>
+        <item quantity="many">%1$d d\'ingrédients pour %2$s.</item>
+        <item quantity="other">%1$d ingrédients pour %2$s.</item>
     </plurals>
     <string name="unite_tasse_singulier">%1$s&#160;tasse</string>
     <string name="unite_tasse_pluriel">%1$s&#160;tasses</string>
