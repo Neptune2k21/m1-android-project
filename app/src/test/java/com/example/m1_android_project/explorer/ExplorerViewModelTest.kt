@@ -6,6 +6,7 @@ import com.example.m1_android_project.core.model.*
 import com.example.m1_android_project.core.network.ResultatApi
 import com.example.m1_android_project.core.state.*
 import com.example.m1_android_project.core.testing.*
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*
@@ -69,6 +70,23 @@ class ExplorerViewModelTest {
         assertFalse("chicken" in source.recherches)
         advanceUntilIdle()
         assertEquals(listOf("", "chicken"), source.recherches)
+    }
+
+    @Test fun afficheLePremierPlatAvantLesOptionsEtLaSecondeFiche() = runTest {
+        val options = CompletableDeferred<Unit>()
+        val secondeFiche = CompletableDeferred<Unit>()
+        source.optionsBloquees = options
+        source.secondeFicheBloquee = secondeFiche
+
+        val vm = vm()
+        runCurrent()
+        assertEquals(listOf("mealdb:1"), vm.resultats().map { it.recette.id })
+        assertTrue(vm.etat.value.categories.isEmpty())
+
+        secondeFiche.complete(Unit)
+        options.complete(Unit)
+        advanceUntilIdle()
+        assertEquals(20, vm.resultats().size)
     }
 
     @Test fun borneLesLotsEtReutiliseLesFichesPourLesFiltres() = runTest {
@@ -149,15 +167,24 @@ class ExplorerViewModelTest {
         var etapes = emptyList<String>()
         var origine: String? = null
         var code: String? = null
+        var optionsBloquees: CompletableDeferred<Unit>? = null
+        var secondeFicheBloquee: CompletableDeferred<Unit>? = null
         val recherches = mutableListOf<String>()
-        override suspend fun categories() = ResultatApi.Succes(listOf(Categorie("Vegetarian")))
-        override suspend fun pays() = ResultatApi.Succes(emptyList<Pays>())
+        override suspend fun categories(): ResultatApi<List<Categorie>> {
+            optionsBloquees?.await()
+            return ResultatApi.Succes(listOf(Categorie("Vegetarian")))
+        }
+        override suspend fun pays(): ResultatApi<List<Pays>> {
+            optionsBloquees?.await()
+            return ResultatApi.Succes(emptyList())
+        }
         override suspend fun rechercher(texte: String, categorie: String?, pays: String?): ResultatApi<RecherchePlats> {
             recherches += texte
             return if (horsLigne) ResultatApi.Echec(AppError.HorsLigne) else ResultatApi.Succes(
                 RecherchePlats((1..25).map { Apercu("mealdb:$it", "Plat $it") }))
         }
         override suspend fun fiche(id: String): ResultatApi<Recette?> {
+            if (id == "mealdb:2") secondeFicheBloquee?.await()
             lookups++
             return ResultatApi.Succes(Recette(id, "Plat $id",
                 if (id == "mealdb:1") listOf(Ingredient("flour", lireQuantite("100 g"))) else emptyList(),

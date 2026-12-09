@@ -17,6 +17,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -81,6 +82,26 @@ class RoomFlowTest {
         assertNotNull(entity)
         assertEquals("COCKTAIL", entity?.type)
         assertEquals(40L, entity?.dateMiseEnCacheEpochMillis)
+    }
+
+    @Test
+    fun basculeFavoriEstPersistanteObserveeEtIsoleeParType() = runBlocking {
+        val dao = database.favorisDao()
+        val favorisPlats = dao.observer("plat")
+        val favorisBoissons = dao.observer("boisson")
+
+        assertEquals(emptyList<String>(), favorisPlats.first().map { it.id })
+
+        dao.basculer("plat", RECETTE_ID, 100L)
+        dao.basculer("boisson", COCKTAIL_ID, 200L)
+
+        assertEquals(listOf(RECETTE_ID), favorisPlats.first().map { it.id })
+        assertEquals(listOf(COCKTAIL_ID), favorisBoissons.first().map { it.id })
+        assertEquals(100L, favorisPlats.first().single().dateAjoutEpochMillis)
+
+        dao.basculer("plat", RECETTE_ID, 300L)
+        assertTrue(favorisPlats.first().isEmpty())
+        assertEquals(listOf(COCKTAIL_ID), favorisBoissons.first().map { it.id })
     }
 
     private fun recette(
