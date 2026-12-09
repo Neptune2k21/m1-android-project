@@ -41,7 +41,10 @@ fun ExplorerRoute(
     viewModel: ExplorerViewModel = hiltViewModel(),
     cocktailsViewModel: CocktailsExplorerViewModel = hiltViewModel(),
     vinsViewModel: VinsExplorerViewModel = hiltViewModel(),
+    favorisViewModel: com.example.m1_android_project.favoris.FavorisViewModel = hiltViewModel(),
 ) {
+    val idsPlatsFavoris by favorisViewModel.idsPlats.collectAsStateWithLifecycle()
+    val idsBoissonsFavoris by favorisViewModel.idsBoissons.collectAsStateWithLifecycle()
     val etat by viewModel.etat.collectAsStateWithLifecycle()
     val etatCocktails by cocktailsViewModel.etat.collectAsStateWithLifecycle()
     val etatVins by vinsViewModel.etat.collectAsStateWithLifecycle()
@@ -68,6 +71,11 @@ fun ExplorerRoute(
         onOuvrirVin = onOuvrirVin,
         onOuvrirCarteMonde = onOuvrirCarteMonde,
         paysEmblematiques = (etatRegions as? EtatCarteMonde.Contenu)?.pays.orEmpty(),
+        idsPlatsFavoris = idsPlatsFavoris,
+        idsBoissonsFavoris = idsBoissonsFavoris,
+        onBasculerPlatFavori = { favorisViewModel.basculer(com.example.m1_android_project.core.data.TypeFavori.Plat, it) },
+        onBasculerBoissonFavori = { favorisViewModel.basculer(com.example.m1_android_project.core.data.TypeFavori.Boisson, it) },
+        photoFavorite = favorisViewModel::photoLocale,
     )
 }
 
@@ -95,6 +103,11 @@ fun ExplorerEcran(
     onOuvrirVin: (String) -> Unit = {},
     onOuvrirCarteMonde: () -> Unit = {},
     paysEmblematiques: List<PaysCarte> = emptyList(),
+    idsPlatsFavoris: Set<String> = emptySet(),
+    idsBoissonsFavoris: Set<String> = emptySet(),
+    onBasculerPlatFavori: (String) -> Unit = {},
+    onBasculerBoissonFavori: (String) -> Unit = {},
+    photoFavorite: (String) -> String? = { null },
 ) {
     var onglet by rememberSaveable { mutableIntStateOf(0) }
     var filtres by rememberSaveable { mutableStateOf(false) }
@@ -202,7 +215,14 @@ fun ExplorerEcran(
                         itemsIndexed(plats, key = { _, plat -> plat.recette.id }, span = { index, _ ->
                             GridItemSpan(if (index == 0) maxLineSpan else 1)
                         }) { index, plat ->
-                            CartePlat(plat, index == 0, paysEmblematiques.firstOrNull { it.platId == plat.recette.id }) { onOuvrirFiche(plat.recette.id) }
+                            CartePlat(
+                                plat,
+                                index == 0,
+                                paysEmblematiques.firstOrNull { it.platId == plat.recette.id },
+                                plat.recette.id in idsPlatsFavoris,
+                                { onBasculerPlatFavori(plat.recette.id) },
+                                photoFavorite(plat.recette.id),
+                            ) { onOuvrirFiche(plat.recette.id) }
                         }
                         if (etat.suite) item(span = { GridItemSpan(maxLineSpan) }) {
                             BoutonSecondaire(stringResource(R.string.explorer_plus), onVoirPlus, Modifier.fillMaxWidth(), actif = !etat.chargeSuite)
@@ -236,7 +256,12 @@ fun ExplorerEcran(
                             contentPadding = PaddingValues(top = espaces.s, bottom = espaces.xl),
                         ) {
                             items(cocktails, key = { it.apercu.id }) { cocktail ->
-                                CarteCocktail(cocktail) { onOuvrirCocktail(cocktail.apercu.id) }
+                                CarteCocktail(
+                                    cocktail,
+                                    cocktail.apercu.id in idsBoissonsFavoris,
+                                    { onBasculerBoissonFavori(cocktail.apercu.id) },
+                                    photoFavorite(cocktail.apercu.id),
+                                ) { onOuvrirCocktail(cocktail.apercu.id) }
                             }
                         }
                     }
@@ -256,7 +281,9 @@ fun ExplorerEcran(
                                         style = TableTheme.typo.section, color = TableTheme.couleurs.action)
                                 }
                                 items(groupe, key = Vin::id) { vin ->
-                                    CarteVin(vin) { onOuvrirVin(vin.id) }
+                                    CarteVin(vin, vin.id in idsBoissonsFavoris, { onBasculerBoissonFavori(vin.id) }) {
+                                        onOuvrirVin(vin.id)
+                                    }
                                 }
                             }
                         }
@@ -274,7 +301,15 @@ private fun PuceActive(texte: String, onRetirer: () -> Unit) {
 }
 
 @Composable
-private fun CartePlat(plat: PlatExplorer, principal: Boolean, emblematique: PaysCarte?, onClick: () -> Unit) {
+private fun CartePlat(
+    plat: PlatExplorer,
+    principal: Boolean,
+    emblematique: PaysCarte?,
+    favori: Boolean,
+    onFavori: () -> Unit,
+    photoLocale: String?,
+    onClick: () -> Unit,
+) {
     val couleurs = TableTheme.couleurs
     val espaces = TableTheme.espacements
     Column(
@@ -283,12 +318,20 @@ private fun CartePlat(plat: PlatExplorer, principal: Boolean, emblematique: Pays
             .background(if (emblematique != null) couleurs.teinteAccent else couleurs.fond)
             .clickable(onClick = onClick),
     ) {
-        AsyncImage(
-            plat.recette.photoUrl, null,
-            Modifier.fillMaxWidth().aspectRatio(if (principal) 1.8f else 1.3f)
-                .background(couleurs.teinteAccent),
-            contentScale = ContentScale.Crop,
-        )
+        Box {
+            AsyncImage(
+                photoLocale ?: plat.recette.photoUrl, null,
+                Modifier.fillMaxWidth().aspectRatio(if (principal) 1.8f else 1.3f)
+                    .background(couleurs.teinteAccent),
+                contentScale = ContentScale.Crop,
+            )
+            com.example.m1_android_project.core.designsystem.composant.BoutonFavori(
+                favori = favori,
+                onFavoriChange = { onFavori() },
+                modifier = Modifier.align(androidx.compose.ui.Alignment.TopEnd).padding(4.dp),
+                surPhoto = true,
+            )
+        }
         Column(
             Modifier.fillMaxWidth().then(
                 if (emblematique != null) Modifier.padding(horizontal = espaces.s, vertical = espaces.s)
@@ -339,14 +382,28 @@ private fun CartePlat(plat: PlatExplorer, principal: Boolean, emblematique: Pays
     }
 }
 @Composable
-private fun CarteCocktail(cocktail: CocktailCarteExplorer, onClick: () -> Unit) {
+private fun CarteCocktail(
+    cocktail: CocktailCarteExplorer,
+    favori: Boolean,
+    onFavori: () -> Unit,
+    photoLocale: String?,
+    onClick: () -> Unit,
+) {
     Column(Modifier.fillMaxWidth().clip(TableTheme.formes.photo).clickable(onClick = onClick)) {
-        AsyncImage(
-            cocktail.apercu.photoUrl, null,
-            Modifier.fillMaxWidth().aspectRatio(1.05f).clip(TableTheme.formes.photo)
-                .background(TableTheme.couleurs.teinteAccent),
-            contentScale = ContentScale.Crop,
-        )
+        Box {
+            AsyncImage(
+                photoLocale ?: cocktail.apercu.photoUrl, null,
+                Modifier.fillMaxWidth().aspectRatio(1.05f).clip(TableTheme.formes.photo)
+                    .background(TableTheme.couleurs.teinteAccent),
+                contentScale = ContentScale.Crop,
+            )
+            com.example.m1_android_project.core.designsystem.composant.BoutonFavori(
+                favori = favori,
+                onFavoriChange = { onFavori() },
+                modifier = Modifier.align(androidx.compose.ui.Alignment.TopEnd).padding(4.dp),
+                surPhoto = true,
+            )
+        }
         Text(cocktail.apercu.nom, Modifier.padding(top = TableTheme.espacements.s),
             style = TableTheme.typo.action, color = TableTheme.couleurs.texte)
         Text(
@@ -357,13 +414,20 @@ private fun CarteCocktail(cocktail: CocktailCarteExplorer, onClick: () -> Unit) 
 }
 
 @Composable
-private fun CarteVin(vin: Vin, onClick: () -> Unit) {
-    Column(
+private fun CarteVin(vin: Vin, favori: Boolean, onFavori: () -> Unit, onClick: () -> Unit) {
+    Row(
         Modifier.fillMaxWidth().clip(TableTheme.formes.carte).clickable(onClick = onClick)
             .padding(vertical = TableTheme.espacements.m),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
     ) {
-        Text(vin.nom, style = TableTheme.typo.action, color = TableTheme.couleurs.texte)
-        Text(vin.cepage, style = TableTheme.typo.corps, color = TableTheme.couleurs.texteSecondaire)
+        Column(Modifier.weight(1f)) {
+            Text(vin.nom, style = TableTheme.typo.action, color = TableTheme.couleurs.texte)
+            Text(vin.cepage, style = TableTheme.typo.corps, color = TableTheme.couleurs.texteSecondaire)
+        }
+        com.example.m1_android_project.core.designsystem.composant.BoutonFavori(
+            favori = favori,
+            onFavoriChange = { onFavori() },
+        )
     }
 }
 

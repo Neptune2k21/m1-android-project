@@ -13,6 +13,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -31,6 +32,11 @@ class BoissonRepositoryRoom @Inject constructor(
             telecharger = { source.fiche(id) },
             enregistrer = { dao.enregistrer(it.toEntity(System.currentTimeMillis())) },
         ).flowOn(io)
+
+    override fun observerEnCache(ids: List<String>): Flow<List<Cocktail>> =
+        dao.observerParIds(ids).map { lignes ->
+            lignes.mapNotNull { it.toDomainOuNull() as? Cocktail }
+        }.flowOn(io)
 
     override suspend fun rechercherCocktails(nom: String): ResultatApi<List<Cocktail>> =
         withContext(io) { source.chercher(nom) }

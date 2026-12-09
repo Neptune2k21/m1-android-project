@@ -11,6 +11,9 @@ interface BoissonDao {
     @Query("SELECT * FROM boisson WHERE id = :id")
     fun observerParId(id: String): Flow<BoissonEntity?>
 
+    @Query("SELECT * FROM boisson WHERE id IN (:ids)")
+    fun observerParIds(ids: List<String>): Flow<List<BoissonEntity>>
+
     @Upsert
     suspend fun enregistrer(boisson: BoissonEntity)
 }

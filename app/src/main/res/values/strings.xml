@@ -53,6 +53,12 @@
     <string name="favori">Favori</string>
     <string name="favori_oui">Dans vos favoris</string>
     <string name="favori_non">Pas dans vos favoris</string>
+    <string name="favoris_plats">Plats</string>
+    <string name="favoris_boissons">Boissons</string>
+    <string name="favoris_menus">Menus</string>
+    <string name="favoris_vides_plats">Aucun plat favori pour le moment.</string>
+    <string name="favoris_vides_boissons">Aucune boisson favorite pour le moment.</string>
+    <string name="favoris_vides_menus">Les menus favoris apparaîtront ici.</string>
     <string name="carte_du_jour">Carte du %1$s</string>
     <string name="carte_titre">Table complète</string>
     <string name="carte_titre_accent">complète</string>
