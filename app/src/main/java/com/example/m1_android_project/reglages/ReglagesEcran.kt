@@ -29,11 +29,11 @@ import com.example.m1_android_project.core.ui.EtapeEvictions
 import com.example.m1_android_project.core.ui.EtapeMateriel
 
 @Composable
-fun ReglagesRoute(onRetour: () -> Unit, viewModel: ReglagesViewModel = hiltViewModel()) {
+fun ReglagesRoute(onRetour: () -> Unit, onAPropos: () -> Unit = {}, viewModel: ReglagesViewModel = hiltViewModel()) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
     ReglagesEcran(etat, onRetour, viewModel::choisirRegime, viewModel::basculerEviction,
         viewModel::basculerEquipement, viewModel::choisirAlcool, viewModel::choisirTheme,
-        viewModel::choisirHaptique, viewModel::relire)
+        viewModel::choisirHaptique, viewModel::relire, onAPropos)
 }
 
 @Composable
@@ -47,6 +47,7 @@ internal fun ReglagesEcran(
     onTheme: (Theme) -> Unit,
     onHaptique: (Boolean) -> Unit,
     onReessayer: () -> Unit,
+    onAPropos: () -> Unit = {},
 ) {
     val espace = TableTheme.espacements
     val haptique = LocalHapticFeedback.current
@@ -98,6 +99,7 @@ internal fun ReglagesEcran(
                     }
                 }
                 Interrupteur(stringResource(R.string.reglages_haptique), preferences.haptiqueActive, onHaptique)
+                TextButton(onClick = onAPropos) { Text(stringResource(R.string.reglages_apropos)) }
                 Spacer(Modifier.height(espace.l))
             }
         }
