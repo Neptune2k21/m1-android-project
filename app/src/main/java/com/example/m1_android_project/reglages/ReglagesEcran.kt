@@ -3,11 +3,15 @@ package com.example.m1_android_project.reglages
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -19,7 +23,10 @@ import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
 import com.example.m1_android_project.core.model.*
 import com.example.m1_android_project.core.preferences.*
-import com.example.m1_android_project.premierlancement.*
+import com.example.m1_android_project.core.model.normaliser
+import com.example.m1_android_project.core.ui.EtapeRegime
+import com.example.m1_android_project.core.ui.EtapeEvictions
+import com.example.m1_android_project.core.ui.EtapeMateriel
 
 @Composable
 fun ReglagesRoute(onRetour: () -> Unit, viewModel: ReglagesViewModel = hiltViewModel()) {
@@ -42,6 +49,7 @@ internal fun ReglagesEcran(
     onReessayer: () -> Unit,
 ) {
     val espace = TableTheme.espacements
+    val haptique = LocalHapticFeedback.current
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(espace.marge), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(espace.m)) {
@@ -70,7 +78,7 @@ internal fun ReglagesEcran(
                     if (profil.majorite != Majorite.Majeur) Text(stringResource(R.string.boissons_texte_mineur),
                         style = TableTheme.typo.secondaire, color = TableTheme.couleurs.texteSecondaire)
                 }
-                Column {
+                Column(Modifier.selectableGroup()) {
                     Text(stringResource(R.string.reglages_theme), style = TableTheme.typo.section)
                     Theme.entries.forEach { theme ->
                         val libelle = when (theme) {
@@ -78,8 +86,11 @@ internal fun ReglagesEcran(
                             Theme.Clair -> R.string.reglages_jour
                             Theme.Sombre -> R.string.reglages_nuit
                         }
-                        Row(Modifier.fillMaxWidth().toggleable(preferences.theme == theme,
-                            role = Role.RadioButton, onValueChange = { onTheme(theme) }).padding(vertical = 4.dp),
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(preferences.theme == theme,
+                            role = Role.RadioButton, onClick = {
+                                haptique.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onTheme(theme)
+                            }).padding(vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically) {
                             RadioButton(selected = preferences.theme == theme, onClick = null)
                             Text(stringResource(libelle), Modifier.padding(start = espace.s), style = TableTheme.typo.corps)
@@ -95,7 +106,11 @@ internal fun ReglagesEcran(
 
 @Composable
 private fun Interrupteur(texte: String, coche: Boolean, onChoix: (Boolean) -> Unit, actif: Boolean = true) {
-    Row(Modifier.fillMaxWidth().toggleable(coche, enabled = actif, role = Role.Switch, onValueChange = onChoix)
+    val haptique = LocalHapticFeedback.current
+    Row(Modifier.fillMaxWidth().toggleable(coche, enabled = actif, role = Role.Switch, onValueChange = {
+        haptique.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        onChoix(it)
+    })
         .padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(texte, Modifier.weight(1f), style = TableTheme.typo.corps)
         Switch(checked = coche, onCheckedChange = null, enabled = actif)

@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.m1_android_project.core.model.*
 import com.example.m1_android_project.core.preferences.*
-import com.example.m1_android_project.premierlancement.*
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -14,16 +13,21 @@ import kotlinx.coroutines.launch
 data class EtatReglages(val preferences: PreferencesUtilisateur? = null, val erreur: Boolean = false)
 
 @HiltViewModel
-class ReglagesViewModel @Inject constructor(private val stockage: StockagePreferences) : ViewModel() {
+class ReglagesViewModel @Inject constructor(private val stockage: com.example.m1_android_project.core.data.PreferencesRepository) : ViewModel() {
     private val _etat = MutableStateFlow(EtatReglages())
     val etat = _etat.asStateFlow()
+
+    private var lecture: kotlinx.coroutines.Job? = null
 
     init { relire() }
 
     fun relire() {
-        viewModelScope.launch {
-            stockage.preferences.catch { _etat.update { it.copy(erreur = true) } }
-                .collect { preferences -> _etat.update { it.copy(preferences = preferences) } }
+        lecture?.cancel()
+        lecture = viewModelScope.launch {
+            stockage.preferences.catch { erreur ->
+                if (erreur !is java.io.IOException) throw erreur
+                _etat.update { it.copy(erreur = true) }
+            }.collect { preferences -> _etat.update { it.copy(preferences = preferences, erreur = false) } }
         }
     }
 

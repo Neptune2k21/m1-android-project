@@ -1,6 +1,4 @@
-package com.example.m1_android_project.premierlancement
-
-import com.example.m1_android_project.core.model.Regime
+package com.example.m1_android_project.core.model
 
 /** Ce que l'on mange ->un seul à la fois, du moins au plus strict */
 val RegimesDeBase = listOf(Regime.DeTout, Regime.Pescetarien, Regime.Vegetarien, Regime.Vegetalien)

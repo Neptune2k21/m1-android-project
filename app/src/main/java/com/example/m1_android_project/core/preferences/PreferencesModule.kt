@@ -25,6 +25,9 @@ private val Context.preferencesUtilisateur by preferencesDataStore(
 @InstallIn(SingletonComponent::class)
 object PreferencesModule {
     @Provides
+    fun fournirPreferences(stockage: StockagePreferences): com.example.m1_android_project.core.data.PreferencesRepository = stockage
+
+    @Provides
     @Singleton
     fun fournirDataStore(@ApplicationContext contexte: Context): DataStore<Preferences> =
         contexte.preferencesUtilisateur

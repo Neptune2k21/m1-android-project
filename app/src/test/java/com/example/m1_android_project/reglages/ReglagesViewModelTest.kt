@@ -66,6 +66,29 @@ class ReglagesViewModelTest {
         }
     }
 
+    @Test fun uneLectureEnErreurPeutEtreRelancee() = runTest {
+        var echec = true
+        val attendu = PreferencesUtilisateur(theme = Theme.Clair)
+        val repository = object : com.example.m1_android_project.core.data.PreferencesRepository {
+            override val preferences = kotlinx.coroutines.flow.flow {
+                if (echec) throw java.io.IOException()
+                emit(attendu)
+            }
+            override suspend fun transformerProfil(transformer: (Profil) -> Profil) = Unit
+            override suspend fun modifierTheme(choix: Theme) = Unit
+            override suspend fun modifierHaptique(active: Boolean) = Unit
+        }
+        val vm = ReglagesViewModel(repository)
+        runCurrent()
+        assertTrue(vm.etat.value.erreur)
+        assertNull(vm.etat.value.preferences)
+        echec = false
+        vm.relire()
+        runCurrent()
+        assertFalse(vm.etat.value.erreur)
+        assertEquals(attendu, vm.etat.value.preferences)
+    }
+
     @Test fun erreurEcritureConserveLesValeursEtPermetUnNouvelEssai() = runTest {
         var echec = true
         val fragile = StockagePreferences(object : DataStore<Preferences> {

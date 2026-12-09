@@ -30,17 +30,10 @@ data class PreferencesUtilisateur(
  * Seul un fichier corrompu est remplacé, par PreferencesModule.
  * Les noms persistés sont des clés de schéma à conserver lors des renommages.
  */
-class StockagePreferences @Inject constructor(private val dataStore: DataStore<Preferences>) {
-    val preferences: Flow<PreferencesUtilisateur> = dataStore.data.map { valeurs ->
+class StockagePreferences @Inject constructor(private val dataStore: DataStore<Preferences>) : com.example.m1_android_project.core.data.PreferencesRepository {
+    override val preferences: Flow<PreferencesUtilisateur> = dataStore.data.map { valeurs ->
         PreferencesUtilisateur(
-            Profil(
-                majorite = enumOuDefaut(valeurs[majorite], Majorite.NonRenseignee),
-                preferenceBoissons = enumOuDefaut(valeurs[boissons], PreferenceBoissons.SansAlcool),
-                regimes = Regime.entries.filter { it.name in valeurs[regimes].orEmpty() }.toSet(),
-                equipements = Equipement.entries.filter { it.name in valeurs[equipements].orEmpty() }.toSet(),
-                prenom = valeurs[prenom],
-                avatar = valeurs[avatar],
-            ),
+            lireProfil(valeurs),
             enumOuDefaut(valeurs[theme], Theme.Systeme),
             valeurs[haptique] ?: true,
         )
@@ -51,16 +44,9 @@ class StockagePreferences @Inject constructor(private val dataStore: DataStore<P
     suspend fun modifierProfil(profil: Profil) { dataStore.edit { it.ecrireProfil(profil) } }
 
     /** Transformation atomique : deux gestes rapides ne s'écrasent pas. */
-    suspend fun transformerProfil(transformer: (Profil) -> Profil) {
+    override suspend fun transformerProfil(transformer: (Profil) -> Profil) {
         dataStore.edit { valeurs ->
-            val actuel = Profil(
-                majorite = enumOuDefaut(valeurs[majorite], Majorite.NonRenseignee),
-                preferenceBoissons = enumOuDefaut(valeurs[boissons], PreferenceBoissons.SansAlcool),
-                regimes = Regime.entries.filter { it.name in valeurs[regimes].orEmpty() }.toSet(),
-                equipements = Equipement.entries.filter { it.name in valeurs[equipements].orEmpty() }.toSet(),
-                prenom = valeurs[prenom],
-                avatar = valeurs[avatar],
-            )
+            val actuel = lireProfil(valeurs)
             valeurs.ecrireProfil(transformer(actuel).copy(majorite = actuel.majorite))
         }
     }
@@ -73,8 +59,17 @@ class StockagePreferences @Inject constructor(private val dataStore: DataStore<P
         }
     }
 
-    suspend fun modifierTheme(choix: Theme) { dataStore.edit { it[theme] = choix.name } }
-    suspend fun modifierHaptique(active: Boolean) { dataStore.edit { it[haptique] = active } }
+    override suspend fun modifierTheme(choix: Theme) { dataStore.edit { it[theme] = choix.name } }
+    override suspend fun modifierHaptique(active: Boolean) { dataStore.edit { it[haptique] = active } }
+
+    private fun lireProfil(valeurs: Preferences) = Profil(
+        majorite = enumOuDefaut(valeurs[majorite], Majorite.NonRenseignee),
+        preferenceBoissons = enumOuDefaut(valeurs[boissons], PreferenceBoissons.SansAlcool),
+        regimes = Regime.entries.filter { it.name in valeurs[regimes].orEmpty() }.toSet(),
+        equipements = Equipement.entries.filter { it.name in valeurs[equipements].orEmpty() }.toSet(),
+        prenom = valeurs[prenom],
+        avatar = valeurs[avatar],
+    )
 
     private fun MutablePreferences.ecrireProfil(profil: Profil) {
         this[majorite] = profil.majorite.name
