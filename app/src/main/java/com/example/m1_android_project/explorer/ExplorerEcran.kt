@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.clip
@@ -22,6 +23,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.m1_android_project.R
 import com.example.m1_android_project.core.designsystem.composant.Bandeau
+import com.example.m1_android_project.core.designsystem.composant.BoutonRetour
 import com.example.m1_android_project.core.designsystem.composant.BoutonSecondaire
 import com.example.m1_android_project.core.data.PaysCarte
 import com.example.m1_android_project.core.network.Sources
@@ -42,6 +44,8 @@ fun ExplorerRoute(
     cocktailsViewModel: CocktailsExplorerViewModel = hiltViewModel(),
     vinsViewModel: VinsExplorerViewModel = hiltViewModel(),
     favorisViewModel: com.example.m1_android_project.favoris.FavorisViewModel = hiltViewModel(),
+    choix: ChoixExplorer? = null,
+    onRetour: () -> Unit = {},
 ) {
     val idsPlatsFavoris by favorisViewModel.idsPlats.collectAsStateWithLifecycle()
     val idsBoissonsFavoris by favorisViewModel.idsBoissons.collectAsStateWithLifecycle()
@@ -76,8 +80,13 @@ fun ExplorerRoute(
         onBasculerPlatFavori = { favorisViewModel.basculer(com.example.m1_android_project.core.data.TypeFavori.Plat, it) },
         onBasculerBoissonFavori = { favorisViewModel.basculer(com.example.m1_android_project.core.data.TypeFavori.Boisson, it) },
         photoFavorite = favorisViewModel::photoLocale,
+        choix = choix,
+        onRetour = onRetour,
     )
 }
+
+/** Un toucher choisit pour le menu au lieu d'ouvrir la fiche */
+data class ChoixExplorer(val titre: String, val boissons: Boolean)
 
 @Composable
 fun ExplorerEcran(
@@ -108,8 +117,10 @@ fun ExplorerEcran(
     onBasculerPlatFavori: (String) -> Unit = {},
     onBasculerBoissonFavori: (String) -> Unit = {},
     photoFavorite: (String) -> String? = { null },
+    choix: ChoixExplorer? = null,
+    onRetour: () -> Unit = {},
 ) {
-    var onglet by rememberSaveable { mutableIntStateOf(0) }
+    var onglet by rememberSaveable { mutableIntStateOf(if (choix?.boissons == true) 1 else 0) }
     var filtres by rememberSaveable { mutableStateOf(false) }
     val espaces = TableTheme.espacements
     val grille = rememberLazyGridState()
@@ -125,13 +136,17 @@ fun ExplorerEcran(
     }
 
     val afficherVins = etatCocktails.peutVoirAlcool
-    val ongletActif = if (!afficherVins && onglet == 2) 1 else onglet
-    LaunchedEffect(ongletActif) { if (onglet != ongletActif) onglet = ongletActif }
-    val onglets = buildList {
-        add(R.string.explorer_plats)
-        add(R.string.explorer_cocktails)
-        if (afficherVins) add(R.string.explorer_vins)
+    // Pour le menu, seuls les onglets de la place restent
+    val visibles = buildList {
+        if (choix?.boissons != true) add(0)
+        if (choix == null || choix.boissons) {
+            add(1)
+            if (afficherVins) add(2)
+        }
     }
+    val ongletActif = if (onglet in visibles) onglet else visibles.last()
+    LaunchedEffect(ongletActif) { if (onglet != ongletActif) onglet = ongletActif }
+    val onglets = listOf(R.string.explorer_plats, R.string.explorer_cocktails, R.string.explorer_vins)
     val texteRecherche = when (ongletActif) {
         0 -> etat.texte
         1 -> etatCocktails.texte
@@ -145,11 +160,20 @@ fun ExplorerEcran(
     val placeholder = if (ongletActif == 0) R.string.explorer_recherche else R.string.explorer_recherche_boisson
 
     Column(modifier.fillMaxSize().background(TableTheme.couleurs.fond).padding(horizontal = espaces.marge)) {
-        Text(stringResource(R.string.onglet_explorer), Modifier.padding(vertical = espaces.l).semantics { heading() },
-            style = TableTheme.typo.titre, color = TableTheme.couleurs.texte)
-        PrimaryTabRow(selectedTabIndex = ongletActif.coerceAtMost(onglets.lastIndex), containerColor = TableTheme.couleurs.fond, contentColor = TableTheme.couleurs.action) {
-            onglets.forEachIndexed { index, titre ->
-                Tab(ongletActif == index, onClick = { onglet = index }, text = { Text(stringResource(titre), style = TableTheme.typo.action) })
+        if (choix != null) {
+            Row(Modifier.padding(vertical = espaces.s), verticalAlignment = Alignment.CenterVertically) {
+                BoutonRetour(onRetour)
+                Text(choix.titre, Modifier.semantics { heading() }, style = TableTheme.typo.section, color = TableTheme.couleurs.texte)
+            }
+        } else {
+            Text(stringResource(R.string.onglet_explorer), Modifier.padding(vertical = espaces.l).semantics { heading() },
+                style = TableTheme.typo.titre, color = TableTheme.couleurs.texte)
+        }
+        if (visibles.size > 1) {
+            PrimaryTabRow(selectedTabIndex = visibles.indexOf(ongletActif), containerColor = TableTheme.couleurs.fond, contentColor = TableTheme.couleurs.action) {
+                visibles.forEach { index ->
+                    Tab(ongletActif == index, onClick = { onglet = index }, text = { Text(stringResource(onglets[index]), style = TableTheme.typo.action) })
+                }
             }
         }
         OutlinedTextField(
@@ -161,7 +185,7 @@ fun ExplorerEcran(
         )
         when (ongletActif) {
             0 -> {
-                Button(
+                if (choix == null) Button(
                     onClick = onOuvrirCarteMonde,
                     modifier = Modifier.fillMaxWidth().padding(top = espaces.m),
                     shape = TableTheme.formes.bouton,
