@@ -16,12 +16,17 @@ data class Preparation(
         return ingredients.filter { ingredient ->
             val motsNom = motsNormalises(ingredient.nom)
             motsNom.isNotEmpty() && (
-                motsEtape.windowed(motsNom.size).any { it == motsNom } ||
-                    (motsNom.size > 1 && motsNom.last().length >= 5 && motsNom.last() in motsEtape)
+                motsEtape.contientSequence(motsNom) ||
+                    (motsNom.size > 1 && motsNom.last().length >= 5 && motsNom.last() in motsEtape) ||
+                    (motsNom.size > 2 && motsEtape.contientSequence(motsNom.takeLast(2))) ||
+                    (motsNom.size == 2 && motsNom.last() == cleIngredient("clove") && motsNom.first() in motsEtape)
                 )
         }
     }
 }
+
+private fun List<String>.contientSequence(mots: List<String>): Boolean =
+    windowed(mots.size).any { it == mots }
 
 private fun motsNormalises(texte: String): List<String> =
     cleIngredient(texte).split(' ').filter(String::isNotEmpty)

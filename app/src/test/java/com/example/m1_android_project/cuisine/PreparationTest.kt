@@ -39,6 +39,34 @@ class PreparationTest {
         assertTrue(preparation.ingredientsEtape(99).isEmpty())
     }
 
+    @Test fun rapprocheLaShakshoukaMealDbEtRespecteLaQuantite() {
+        // Extraits de la réponse MealDB lookup-53215.json conservée dans test/resources.
+        val recette = Recette("mealdb:53215", "Shakshouka", listOf(
+            Ingredient("Tomato", lireQuantite("250g")),
+            Ingredient("Extra Virgin Olive Oil", lireQuantite("40 ml")),
+            Ingredient("Egg", lireQuantite("4")),
+            Ingredient("Garlic Clove", lireQuantite("4 sliced")),
+            Ingredient("Black Pepper", lireQuantite("to taste")),
+        ), listOf(
+            "First, pan fry the black pepper and garlic over a dry medium heat until fragrant.",
+            "Add a good amount of extra virgin olive oil and infuse for a minute.",
+            "Make craters for the eggs and lower the heat.",
+            "Serve with flatbread. Enjoy!",
+        ))
+        val preparation = recette.preparer(8)
+        assertEquals(listOf("Black Pepper", "Garlic Clove"), preparation.ingredientsEtape(0).map { it.nom }.sorted())
+        assertEquals(listOf("Extra Virgin Olive Oil"), preparation.ingredientsEtape(1).map { it.nom })
+        assertEquals(lireQuantite("80 ml"), preparation.ingredientsEtape(1).single().quantite)
+        assertEquals(listOf("Egg"), preparation.ingredientsEtape(2).map { it.nom })
+        assertTrue(preparation.ingredientsEtape(3).isEmpty())
+    }
+
+    @Test fun reconnaitUnNomComposeQuandLeTexteNeGardeQueLesDerniersMots() {
+        val preparation = Preparation("Salade", listOf(Ingredient("Extra Virgin Olive Oil")),
+            listOf(EtapePreparation("Drizzle with olive oil.")))
+        assertEquals("Extra Virgin Olive Oil", preparation.ingredientsEtape(0).single().nom)
+    }
+
     @Test fun eviteLesMorceauxDeMotsEtLesTermesComposesTropGeneriques() {
         val preparation = Preparation("Test", listOf(
             Ingredient("Egg"), Ingredient("Olive Oil"), Ingredient("Tomato Sauce"),
