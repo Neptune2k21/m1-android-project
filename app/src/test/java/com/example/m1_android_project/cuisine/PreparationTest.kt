@@ -24,6 +24,28 @@ class PreparationTest {
         assertEquals(recette.etapes, preparation.etapes.map { it.texte })
     }
 
+    @Test fun rapprocheLesIngredientsDesEtapesSansInventerDeCorrespondance() {
+        val recette = Recette("mealdb:52777", "Mediterranean Pasta Salad", listOf(
+            Ingredient("Eggs", lireQuantite("2")),
+            Ingredient("Cherry Tomatoes", lireQuantite("250 g")),
+            Ingredient("Fresh Basil", lireQuantite("1 bunch")),
+            Ingredient("Sugar", lireQuantite("20 g")),
+        ), listOf("Beat the EGG, then quarter the tomatoes.", "Scatter fresh basil on top."))
+        val preparation = recette.preparer(8)
+        assertEquals(listOf("Eggs", "Cherry Tomatoes"), preparation.ingredientsEtape(0).map { it.nom })
+        assertEquals(lireQuantite("4"), preparation.ingredientsEtape(0).first().quantite)
+        assertEquals(lireQuantite("500 g"), preparation.ingredientsEtape(0)[1].quantite)
+        assertEquals(listOf("Fresh Basil"), preparation.ingredientsEtape(1).map { it.nom })
+        assertTrue(preparation.ingredientsEtape(99).isEmpty())
+    }
+
+    @Test fun eviteLesMorceauxDeMotsEtLesTermesComposesTropGeneriques() {
+        val preparation = Preparation("Test", listOf(
+            Ingredient("Egg"), Ingredient("Olive Oil"), Ingredient("Tomato Sauce"),
+        ), listOf(EtapePreparation("Add eggplant, oil and tomatoes.")))
+        assertTrue(preparation.ingredientsEtape(0).isEmpty())
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun refuseZeroVerre() {
         Cocktail("cocktaildb:1", "Drink", false, emptyList(), listOf("Mix.")).preparer(0)
