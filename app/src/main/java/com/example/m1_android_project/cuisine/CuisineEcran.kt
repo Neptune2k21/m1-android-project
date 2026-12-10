@@ -115,7 +115,6 @@ fun CuisineEcran(
     val espaces = TableTheme.espacements
     val couleurs = TableTheme.couleurs
     val etape = preparation.etapes.getOrNull(index)
-    var ingredientsOuverts by rememberSaveable { mutableStateOf(false) }
     val defilement = rememberScrollState()
     LaunchedEffect(index) { defilement.scrollTo(0) }
     Column(modifier.fillMaxSize().background(couleurs.fond).padding(espaces.marge)) {
@@ -150,7 +149,20 @@ fun CuisineEcran(
                     Text(etape.texte, Modifier.semantics { heading() },
                         style = TableTheme.typo.corps.copy(fontSize = 24.sp, lineHeight = 34.sp), color = couleurs.texte)
                 }
-                BoutonSecondaire(stringResource(R.string.fiche_ingredients), { ingredientsOuverts = true })
+                val ingredientsEtape = preparation.ingredientsEtape(index)
+                if (ingredientsEtape.isNotEmpty()) FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(espaces.s),
+                    verticalArrangement = Arrangement.spacedBy(espaces.s),
+                ) {
+                    ingredientsEtape.forEach { ingredient ->
+                        Row(Modifier.background(couleurs.teinteAction, TableTheme.formes.puce)
+                            .padding(horizontal = espaces.m, vertical = espaces.s),
+                            horizontalArrangement = Arrangement.spacedBy(espaces.xs)) {
+                            Text("• ${ingredient.nom}", style = TableTheme.typo.badge, color = couleurs.texte)
+                            Text(texteQuantite(ingredient.quantite), style = TableTheme.typo.badge, color = couleurs.action)
+                        }
+                    }
+                }
                 etape?.durees?.forEachIndexed { numero, duree ->
                     if (!duree.nuit && duree.secondes.last > 0) BoutonSecondaire(
                         stringResource(R.string.cuisine_minuteur_demarrer, etape.texte.substring(duree.debut, duree.fin)),
@@ -169,20 +181,6 @@ fun CuisineEcran(
                 fleche = etape != null && index < preparation.etapes.lastIndex)
         }
     }
-    if (ingredientsOuverts) AlertDialog(
-        onDismissRequest = { ingredientsOuverts = false },
-        title = { Text(stringResource(R.string.fiche_ingredients)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(espaces.m)) {
-                preparation.ingredients.forEach {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(espaces.m)) {
-                        Text(it.nom, Modifier.weight(1f), style = TableTheme.typo.corps)
-                        Text(texteQuantite(it.quantite), style = TableTheme.typo.valeur, color = couleurs.action)
-                    }
-                }
-            }
-        },
-        confirmButton = { TextButton({ ingredientsOuverts = false }) { Text(stringResource(R.string.cuisine_fermer_liste)) } })
 }
 
 @Composable
