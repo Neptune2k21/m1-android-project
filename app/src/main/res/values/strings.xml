@@ -340,6 +340,11 @@
     </plurals>
     <string name="courses_voir_recette">Voir la recette</string>
     <string name="courses_retirer_plat">Retirer ce plat</string>
+    <string name="courses_puce_menu">Menu · %1$s</string>
+    <string name="courses_pour_menu">Pour le menu « %1$s »</string>
+    <string name="courses_voir_menu">Voir le menu</string>
+    <string name="courses_retirer_menu">Retirer ce menu</string>
+    <string name="courses_menu_retire">Menu retiré : %1$s</string>
     <string name="courses_plat_retire">Plat retiré : %1$s</string>
     <string name="courses_plat_retire_message">Ses ingrédients sont sortis de la liste.</string>
     <string name="courses_vide_rubrique">Liste de courses</string>

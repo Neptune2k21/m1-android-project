@@ -163,6 +163,7 @@ fun TableApp(
                         CoursesRoute(
                             onOuvrirCarte = { navController.allerA(Onglet.Carte) },
                             onOuvrirFiche = { navController.ouvrirFicheDe(it) },
+                            onOuvrirMenu = { navController.navigate(Routes.ComposerMenu(it)) },
                         )
                     }
                     ecran<Routes.Favoris> {
