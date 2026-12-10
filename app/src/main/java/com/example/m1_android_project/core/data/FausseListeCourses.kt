@@ -16,13 +16,21 @@ class FausseListeCourses(depart: List<PlatCourses> = emptyList()) : CoursesRepos
 
     override val plats: StateFlow<List<PlatCourses>> = liste
 
-    override suspend fun ajouterPlat(recette: Recette, portions: Int, ingredients: List<Ingredient>) {
-        val articles = ingredients.map { ArticleCourses(it.nom, it.quantite, id = ++dernierId) }
-        liste.update { plats ->
-            val ancien = plats.firstOrNull { it.recetteId == recette.id }
-            val plat = PlatCourses(recette.id, recette.nom, recette.portionsBase, portions, articles, recette.photoUrl, ancien?.ajouteLe ?: ++tic)
-            if (ancien == null) plats + plat else plats.map { if (it.recetteId == recette.id) plat else it }
+    override suspend fun ajouterPlat(recette: Recette, portions: Int, ingredients: List<Ingredient>) =
+        liste.update { plats -> plats.avec(recette, portions, ingredients, menuId = plats.firstOrNull { it.recetteId == recette.id }?.menuId) }
+
+    override suspend fun envoyerMenu(menuId: Long, plats: List<Recette>, convives: Int) = liste.update { actuels ->
+        val gardes = plats.map { it.id }.toSet()
+        plats.distinctBy { it.id }.fold(actuels.filter { it.menuId != menuId || it.recetteId in gardes }) { liste, recette ->
+            liste.avec(recette, convives, recette.ingredients, menuId)
         }
+    }
+
+    private fun List<PlatCourses>.avec(recette: Recette, portions: Int, ingredients: List<Ingredient>, menuId: Long?): List<PlatCourses> {
+        val articles = ingredients.map { ArticleCourses(it.nom, it.quantite, id = ++dernierId) }
+        val ancien = firstOrNull { it.recetteId == recette.id }
+        val plat = PlatCourses(recette.id, recette.nom, recette.portionsBase, portions, articles, recette.photoUrl, ancien?.ajouteLe ?: ++tic, menuId)
+        return if (ancien == null) this + plat else map { if (it.recetteId == recette.id) plat else it }
     }
 
     override suspend fun changerPortions(recetteId: String, portions: Int) =

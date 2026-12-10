@@ -14,6 +14,8 @@ data class PlatCoursesEntity(
     val portionsBase: Int,
     val portions: Int,
     val ajouteLe: Long,
+    /** Null pour un plat ajouté seul */
+    val menuId: Long? = null,
 )
 
 data class PlatAvecArticles(

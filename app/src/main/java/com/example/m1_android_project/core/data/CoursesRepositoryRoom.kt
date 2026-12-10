@@ -1,6 +1,7 @@
 package com.example.m1_android_project.core.data
 
 import com.example.m1_android_project.core.database.dao.CoursesDao
+import com.example.m1_android_project.core.database.entity.PlatAvecArticles
 import com.example.m1_android_project.core.database.entity.PlatCoursesEntity
 import com.example.m1_android_project.core.database.mapper.articlesEntity
 import com.example.m1_android_project.core.database.mapper.toDomain
@@ -29,10 +30,22 @@ class CoursesRepositoryRoom @Inject constructor(
     override val plats: Flow<List<PlatCourses>> = dao.observer().map { plats -> plats.map { it.toDomain() } }
 
     override suspend fun ajouterPlat(recette: Recette, portions: Int, ingredients: List<Ingredient>) = verrou.withLock {
-        // Rajouté, le plat garde sa place dans la liste
-        val ajouteLe = dao.plat(recette.id)?.ajouteLe ?: horloge.millis()
-        val plat = PlatCoursesEntity(recette.id, recette.nom, recette.photoUrl, recette.portionsBase, portions, ajouteLe)
-        dao.remplacerPlat(plat, ingredients.map { ArticleCourses(it.nom, it.quantite).toEntity(recette.id) })
+        // Rajouté, le plat garde sa place dans la liste et dans son menu
+        val ancien = dao.plat(recette.id)
+        val plat = recette.platCourses(portions, ancien?.ajouteLe ?: horloge.millis(), ancien?.menuId)
+        dao.remplacerPlat(plat, recette.articles(ingredients))
+    }
+
+    override suspend fun envoyerMenu(menuId: Long, plats: List<Recette>, convives: Int) = verrou.withLock {
+        val maintenant = horloge.millis()
+        // Les nouveaux venus suivent l'ordre du repas
+        dao.remplacerMenu(
+            menuId,
+            plats.distinctBy { it.id }.mapIndexed { rang, recette ->
+                val ajouteLe = dao.plat(recette.id)?.ajouteLe ?: (maintenant + rang)
+                PlatAvecArticles(recette.platCourses(convives, ajouteLe, menuId), recette.articles(recette.ingredients))
+            },
+        )
     }
 
     override suspend fun changerPortions(recetteId: String, portions: Int) = verrou.withLock {
@@ -57,6 +70,11 @@ class CoursesRepositoryRoom @Inject constructor(
         dao.remettre(plats.map { it.toEntity() }, plats.flatMap { it.articlesEntity() })
     }
 }
+
+private fun Recette.platCourses(portions: Int, ajouteLe: Long, menuId: Long?) =
+    PlatCoursesEntity(id, nom, photoUrl, portionsBase, portions, ajouteLe, menuId)
+
+private fun Recette.articles(ingredients: List<Ingredient>) = ingredients.map { ArticleCourses(it.nom, it.quantite).toEntity(id) }
 
 /** Ce que le retrait emporte, plat par plat, et les plats qu'il laisse vides */
 internal fun partagerRetrait(plats: List<PlatCourses>, ids: Set<Long>): Pair<List<PlatCourses>, List<String>> {

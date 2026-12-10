@@ -8,6 +8,8 @@ import com.example.m1_android_project.core.data.CoursesRepository
 import com.example.m1_android_project.core.data.CoursesRepositoryRoom
 import com.example.m1_android_project.core.data.DessertRepository
 import com.example.m1_android_project.core.data.DessertRepositoryMealDb
+import com.example.m1_android_project.core.data.MenuRepository
+import com.example.m1_android_project.core.data.MenuRepositoryRoom
 import com.example.m1_android_project.core.data.PhotosHorsLigne
 import com.example.m1_android_project.core.data.PhotosHorsLigneCoil
 import com.example.m1_android_project.core.data.ProfilRepository
@@ -40,6 +42,9 @@ abstract class DataModule {
 
     @Binds
     abstract fun coursesRepository(impl: CoursesRepositoryRoom): CoursesRepository
+
+    @Binds
+    abstract fun menuRepository(impl: MenuRepositoryRoom): MenuRepository
 
     @Binds
     abstract fun photosHorsLigne(impl: PhotosHorsLigneCoil): PhotosHorsLigne

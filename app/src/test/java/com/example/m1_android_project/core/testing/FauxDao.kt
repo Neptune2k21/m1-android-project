@@ -3,13 +3,18 @@ package com.example.m1_android_project.core.testing
 import com.example.m1_android_project.core.database.dao.BoissonDao
 import com.example.m1_android_project.core.database.dao.CarteDuJourDao
 import com.example.m1_android_project.core.database.dao.CoursesDao
+import com.example.m1_android_project.core.database.dao.MenuDao
 import com.example.m1_android_project.core.database.dao.RecetteDao
 import com.example.m1_android_project.core.database.entity.ArticleCoursesEntity
 import com.example.m1_android_project.core.database.entity.BoissonEntity
 import com.example.m1_android_project.core.database.entity.CarteDuJourEntity
+import com.example.m1_android_project.core.database.entity.MenuAvecElements
+import com.example.m1_android_project.core.database.entity.MenuElementEntity
+import com.example.m1_android_project.core.database.entity.MenuEntity
 import com.example.m1_android_project.core.database.entity.PlatAvecArticles
 import com.example.m1_android_project.core.database.entity.PlatCoursesEntity
 import com.example.m1_android_project.core.database.entity.RecetteEntity
+import com.example.m1_android_project.core.model.PlaceMenu
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -69,6 +74,8 @@ class FauxCoursesDao : CoursesDao() {
 
     override suspend fun plat(recetteId: String): PlatCoursesEntity? = plats.value[recetteId]
 
+    override suspend fun platsDuMenu(menuId: Long): List<String> = plats.value.values.filter { it.menuId == menuId }.map { it.recetteId }
+
     override suspend fun enregistrerPlat(plat: PlatCoursesEntity) = plats.update { it + (plat.recetteId to plat) }
 
     override suspend fun ajouterPlatsAbsents(plats: List<PlatCoursesEntity>) =
@@ -98,5 +105,41 @@ class FauxCoursesDao : CoursesDao() {
 
     private fun lire() = plats.value.values.sortedWith(compareBy({ it.ajouteLe }, { it.recetteId })).map { plat ->
         PlatAvecArticles(plat, articles.value.values.filter { it.recetteId == plat.recetteId })
+    }
+}
+
+/** Tables menu et menu_element en mémoire, id auto-incrémentés comme Room */
+class FauxMenuDao : MenuDao {
+    private val menus = MutableStateFlow<Map<Long, MenuEntity>>(emptyMap())
+    private val elements = MutableStateFlow<Map<Pair<Long, PlaceMenu>, MenuElementEntity>>(emptyMap())
+    private var dernierId = 0L
+
+    override fun observer(id: Long): Flow<MenuAvecElements?> = combine(menus, elements) { _, _ -> lire(id) }
+
+    override fun observerParIds(ids: List<Long>): Flow<List<MenuAvecElements>> =
+        combine(menus, elements) { _, _ -> ids.mapNotNull(::lire) }
+
+    override suspend fun brouillon(): Long? = menus.value.values.filter { !it.garde }.maxOfOrNull { it.id }
+
+    override suspend fun creer(menu: MenuEntity): Long {
+        val id = ++dernierId
+        menus.update { it + (id to menu.copy(id = id)) }
+        return id
+    }
+
+    override suspend fun changer(id: Long, occasion: String?, convives: Int) = modifier(id) { it.copy(occasion = occasion, convives = convives) }
+
+    override suspend fun placer(element: MenuElementEntity) = elements.update { it + ((element.menuId to element.place) to element) }
+
+    override suspend fun liberer(menuId: Long, place: PlaceMenu) = elements.update { it - (menuId to place) }
+
+    override suspend fun garder(id: Long) = modifier(id) { it.copy(garde = true) }
+
+    private fun modifier(id: Long, transformation: (MenuEntity) -> MenuEntity) =
+        menus.update { table -> table[id]?.let { table + (id to transformation(it)) } ?: table }
+
+    // Room rend une relation dans le désordre
+    private fun lire(id: Long) = menus.value[id]?.let { menu ->
+        MenuAvecElements(menu, elements.value.values.filter { it.menuId == id }.reversed())
     }
 }

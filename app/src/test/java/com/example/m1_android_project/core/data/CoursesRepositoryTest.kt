@@ -86,6 +86,40 @@ abstract class CoursesRepositoryContrat {
         assertEquals(avant, plats())
     }
 
+    @Test
+    fun `un menu envoie ses plats aux convives dans l ordre du repas`() = runTest {
+        val dessert = Recette("mealdb:3", "Affogato", listOf(Ingredient("Ice cream", lireQuantite("500 ml"))), listOf("Pour."))
+
+        depot.envoyerMenu(7, listOf(tajine, salade, dessert), 6)
+
+        assertEquals(
+            listOf(Triple("Tajine", 6, 7L), Triple("Salade", 6, 7L), Triple("Affogato", 6, 7L)),
+            plats().map { Triple(it.nom, it.portions, it.menuId) },
+        )
+        assertEquals(lireQuantite("3"), plats().first().articlesAjustes.single().quantite)
+    }
+
+    @Test
+    fun `renvoyer le menu retire les plats qui n en font plus partie`() = runTest {
+        val seul = Recette("mealdb:9", "Soupe", listOf(Ingredient("Leek", lireQuantite("1"))), listOf("Simmer."))
+        depot.ajouterPlat(seul, 2)
+        depot.envoyerMenu(7, listOf(salade, tajine), 4)
+
+        depot.envoyerMenu(7, listOf(salade), 2)
+
+        assertEquals(listOf("Soupe" to null, "Salade" to 7L), plats().map { it.nom to it.menuId })
+        assertEquals(2, plats().last().portions)
+    }
+
+    @Test
+    fun `rajoute depuis sa fiche un plat reste dans son menu`() = runTest {
+        depot.envoyerMenu(7, listOf(salade), 6)
+
+        depot.ajouterPlat(salade, 2, listOf(Ingredient("Salt", lireQuantite("to taste"))))
+
+        assertEquals(Triple("Salade", 2, 7L), plats().single().let { Triple(it.nom, it.portions, it.menuId) })
+    }
+
     private suspend fun plats() = depot.plats.first()
 }
 
