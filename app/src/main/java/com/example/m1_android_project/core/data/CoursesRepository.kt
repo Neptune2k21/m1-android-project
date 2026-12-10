@@ -13,7 +13,7 @@ interface CoursesRepository {
     /** Ingrédients à acheter, quantités de la recette ; un plat déjà présent est remplacé et reste dans son menu */
     suspend fun ajouterPlat(recette: Recette, portions: Int, ingredients: List<Ingredient> = recette.ingredients)
 
-    /** Tous les ingrédients, aux convives ; renvoyé, le menu remplace ses plats d'avant */
+    /** Renvoyé, le menu remplace ses plats d'avant */
     suspend fun envoyerMenu(menuId: Long, plats: List<Recette>, convives: Int)
 
     suspend fun changerPortions(recetteId: String, portions: Int)

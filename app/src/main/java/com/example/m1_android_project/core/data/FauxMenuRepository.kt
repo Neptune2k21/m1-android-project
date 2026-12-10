@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
-/** Menus en mémoire, même contrat que les vrais, pour coder l'écran et les favoris sans Room */
+/** En mémoire, même contrat que MenuRepositoryRoom */
 class FauxMenuRepository(depart: List<Menu> = emptyList()) : MenuRepository {
     private val menus = MutableStateFlow(depart.associateBy { it.id })
     private var dernierId = depart.maxOfOrNull { it.id } ?: 0

@@ -3,7 +3,7 @@ package com.example.m1_android_project.core.model
 /** Dans l'ordre du repas */
 enum class PlaceMenu { Entree, Plat, Dessert, Boisson }
 
-/** Une fiche posée sur le menu ->mealdb, cocktaildb ou vin */
+/** Une fiche du menu ->mealdb, cocktaildb ou vin */
 data class ElementMenu(
     val id: String,
     val nom: String,
@@ -16,15 +16,14 @@ data class ElementMenu(
     }
 }
 
-/** Une occasion, ses convives et jusqu'à quatre places */
 data class Menu(
     val id: Long,
-    /** Null ->le jour et le moment de sa création, Samedi soir */
+    /** Null ->le jour de création, Jeudi soir */
     val occasion: String?,
     val convives: Int,
     val elements: Map<PlaceMenu, ElementMenu>,
     val creeLe: Long,
-    /** Faux tant que c'est le brouillon ->ni en favori ni envoyé aux courses */
+    /** Faux pour le brouillon ->ni favori ni envoyé aux courses */
     val garde: Boolean = false,
 ) {
     val idFavori: String get() = "$SOURCE:$id"
