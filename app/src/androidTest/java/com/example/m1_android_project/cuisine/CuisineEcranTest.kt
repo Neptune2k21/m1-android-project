@@ -15,18 +15,28 @@ class CuisineEcranTest {
     @Test fun etapeUniqueListeSepareeEtMinuteurOrigineEnClair() {
         afficher(false)
         compose.onNodeWithText("Étape 2 sur 2").assertIsDisplayed()
-        compose.onNodeWithText("Serve.").assertIsDisplayed()
+        compose.onNodeWithText("Serve.").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Boil for 10 seconds.").assertDoesNotExist()
-        compose.onNodeWithText("Soupe · étape 1").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Soupe · étape 1").assertIsDisplayed()
         compose.onNodeWithText("00:07").assertIsDisplayed()
-        compose.onNodeWithText("Ingrédients").performScrollTo().performClick()
-        compose.onNodeWithText("Water").assertIsDisplayed()
+    }
+
+    @Test fun afficheLesIngredientsDeLEtapeEtLeursQuantites() {
+        val plat = Preparation("Salade", listOf(
+            Ingredient("Cherry Tomatoes", lireQuantite("250 g")), Ingredient("Fresh Basil", lireQuantite("1 bunch")),
+            Ingredient("Eggs", lireQuantite("2")),
+        ), listOf(EtapePreparation("Quarter the tomatoes and add basil.")))
+        compose.setContent { TableTheme { CuisineEcran(plat, 0, null, {}, {}, {}, {}, {}) } }
+        compose.onNodeWithText("Cherry Tomatoes", substring = true).assertExists()
+        compose.onNodeWithText("250\u00A0g").assertExists()
+        compose.onNodeWithText("Fresh Basil", substring = true).assertExists()
+        compose.onNodeWithText("Eggs").assertDoesNotExist()
     }
 
     @Test fun minuteurEtNavigationEnSombre() {
         afficher(true)
         compose.onNodeWithText("Terminer").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Mettre en pause").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithContentDescription("Mettre en pause").assertIsDisplayed()
     }
 
     @Test fun arreterRetireLeBlocSansChangerLEtape() {
@@ -40,7 +50,7 @@ class CuisineEcranTest {
                     onArreter = { minuteur.value = null })
             }
         }
-        compose.onNodeWithText("Arrêter le minuteur").performScrollTo().performClick()
+        compose.onNodeWithText("Arrêter le minuteur").performClick()
         compose.onNodeWithText("00:07").assertDoesNotExist()
         compose.onNodeWithText("Soupe · étape 1").assertDoesNotExist()
         compose.onNodeWithText("Étape 2 sur 2").assertIsDisplayed()
