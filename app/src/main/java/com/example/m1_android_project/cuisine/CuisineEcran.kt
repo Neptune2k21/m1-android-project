@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.example.m1_android_project.core.designsystem.icone.Picto
+import com.example.m1_android_project.core.designsystem.icone.Pictogramme
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -63,9 +64,8 @@ fun CuisineRoute(onRetour: () -> Unit, viewModel: CuisineViewModel = hiltViewMod
             (etat as UiState.Contenu).erreur?.let { BandeauErreur(it, viewModel::reessayer) }
             CuisineEcran(preparation, index, minuteur,
                 onPrecedent = viewModel::precedent,
-                onSuivant = { if (preparation.etapes.isEmpty() || index == preparation.etapes.lastIndex) {
-                    viewModel.quitter(); onRetour()
-                } else viewModel.suivant() },
+                onSuivant = { if (preparation.etapes.isEmpty() || index == preparation.etapes.lastIndex) sortir()
+                    else viewModel.suivant() },
                 onFermer = ::sortir, onDemarrer = viewModel::demarrer, onPause = viewModel::pauseOuReprise,
                 onArreter = viewModel::arreterMinuteur)
         }
@@ -122,14 +122,14 @@ fun CuisineEcran(
             val fermer = stringResource(R.string.cuisine_fermer)
             TextButton(onClick = onFermer, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                 .semantics { contentDescription = fermer }) {
-                Text("×", fontSize = 28.sp)
+                Pictogramme(Picto.Fermer, couleur = couleurs.texte)
             }
             Text(stringResource(R.string.cuisine_etape, if (etape == null) 0 else index + 1, preparation.etapes.size),
                 Modifier.weight(1f), style = TableTheme.typo.action, textAlign = TextAlign.Center)
             Row(Modifier.background(couleurs.teinteAction, TableTheme.formes.puce)
                 .padding(horizontal = espaces.m, vertical = espaces.s),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(espaces.xs)) {
-                Text("☀", Modifier.clearAndSetSemantics {}, color = couleurs.action)
+                Pictogramme(Picto.Soleil, Modifier.size(16.dp).clearAndSetSemantics {}, couleurs.action)
                 Text(stringResource(R.string.cuisine_ecran_allume), style = TableTheme.typo.badge, color = couleurs.action)
             }
         }
@@ -139,12 +139,14 @@ fun CuisineEcran(
             }
         }
         BoxWithConstraints(Modifier.weight(1f)) {
+            val compact = maxHeight < 300.dp
             Column(Modifier.verticalScroll(defilement).heightIn(min = maxHeight),
                 verticalArrangement = Arrangement.spacedBy(espaces.l)) {
                 if (etape == null) Text(stringResource(R.string.cuisine_sans_etapes), Modifier.padding(top = espaces.xl),
                     style = TableTheme.typo.corps)
                 else {
-                    Text((index + 1).toString(), Modifier.padding(top = espaces.xl), fontSize = 72.sp, lineHeight = 80.sp,
+                    Text((index + 1).toString(), Modifier.padding(top = if (compact) espaces.s else espaces.xl),
+                        fontSize = if (compact) 48.sp else 72.sp, lineHeight = if (compact) 54.sp else 80.sp,
                         color = couleurs.action, style = TableTheme.typo.titre)
                     Text(etape.texte, Modifier.semantics { heading() },
                         style = TableTheme.typo.corps.copy(fontSize = 24.sp, lineHeight = 34.sp), color = couleurs.texte)
@@ -169,10 +171,11 @@ fun CuisineEcran(
                         { onDemarrer(numero) })
                 }
                 if (preparation.contientAlcool) MentionSanitaire()
-                Spacer(Modifier.weight(1f))
-                if (minuteur != null) BlocMinuteur(preparation.nom, minuteur, onPause, onArreter)
-                Spacer(Modifier.height(espaces.s))
             }
+        }
+        if (minuteur != null) {
+            BlocMinuteur(preparation.nom, minuteur, onPause, onArreter)
+            Spacer(Modifier.height(espaces.s))
         }
         Row(Modifier.fillMaxWidth().padding(top = espaces.l), horizontalArrangement = Arrangement.spacedBy(espaces.m)) {
             BoutonIcone(Picto.Retour, stringResource(R.string.cuisine_precedent), onPrecedent, actif = index > 0)
@@ -204,7 +207,7 @@ private fun BlocMinuteur(nom: String, etat: EtatMinuteur, onPause: () -> Unit, o
             TextButton(onPause, enabled = etat.restantes > 0, modifier = Modifier.size(48.dp)
                 .background(couleurs.fond.copy(alpha = .15f), TableTheme.formes.puce)
                 .semantics { contentDescription = description }) {
-                Text(if (etat.enCours) "Ⅱ" else "▶", color = couleurs.fond)
+                Pictogramme(if (etat.enCours) Picto.Pause else Picto.Lecture, couleur = couleurs.fond)
             }
         }
         TextButton(onArreter, modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp)) {
