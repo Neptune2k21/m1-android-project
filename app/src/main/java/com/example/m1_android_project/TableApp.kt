@@ -171,6 +171,8 @@ fun TableApp(
                             onOuvrirPlat = { navController.navigate(Routes.Fiche(it)) },
                             onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
+                            onOuvrirMenu = { navController.navigate(Routes.ComposerMenu(it)) },
+                            onComposerMenu = { navController.navigate(Routes.ComposerMenu()) },
                         )
                     }
                     premierLancement(
