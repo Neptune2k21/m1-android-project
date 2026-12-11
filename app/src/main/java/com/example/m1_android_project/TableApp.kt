@@ -33,6 +33,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.m1_android_project.accords.AccordsRoute
+import com.example.m1_android_project.accords.TableDressee
 import com.example.m1_android_project.carte.CarteRoute
 import com.example.m1_android_project.core.designsystem.composant.BarreNavigation
 import com.example.m1_android_project.core.designsystem.composant.ElementBarre
@@ -42,6 +43,7 @@ import com.example.m1_android_project.core.designsystem.icone.IconeCourses
 import com.example.m1_android_project.core.designsystem.icone.IconeExplorer
 import com.example.m1_android_project.core.designsystem.icone.IconeFavoris
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
+import com.example.m1_android_project.core.model.PlaceMenu
 import com.example.m1_android_project.core.navigation.LocalPorteeEcran
 import com.example.m1_android_project.core.navigation.LocalRetoucheOnglet
 import com.example.m1_android_project.core.navigation.LocalTransitionPartagee
@@ -50,11 +52,18 @@ import com.example.m1_android_project.core.navigation.Routes
 import com.example.m1_android_project.core.navigation.allerA
 import com.example.m1_android_project.core.navigation.onglet
 import com.example.m1_android_project.core.navigation.ouvrirExplorerAvecFiltre
+import com.example.m1_android_project.core.state.servie
 import com.example.m1_android_project.courses.CompteurCoursesViewModel
 import com.example.m1_android_project.courses.CoursesRoute
 import com.example.m1_android_project.explorer.ExplorerRoute
 import com.example.m1_android_project.explorer.CarteMondeRoute
+import com.example.m1_android_project.explorer.ChoixExplorer
 import com.example.m1_android_project.favoris.FavorisRoute
+import com.example.m1_android_project.menu.CLE_CHOIX_MENU
+import com.example.m1_android_project.menu.ComposerMenuRoute
+import com.example.m1_android_project.menu.categorie
+import com.example.m1_android_project.menu.choisir
+import com.example.m1_android_project.menu.encoderChoix
 import com.example.m1_android_project.premierlancement.premierLancement
 import com.example.m1_android_project.recette.FicheRecetteRoute
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -147,12 +156,14 @@ fun TableApp(
                             onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
                             onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
+                            onComposerMenu = { navController.composerMenu(it) },
                         )
                     }
                     ecran<Routes.Courses> {
                         CoursesRoute(
                             onOuvrirCarte = { navController.allerA(Onglet.Carte) },
-                            onOuvrirFiche = { navController.navigate(Routes.Fiche(it)) },
+                            onOuvrirFiche = { navController.ouvrirFicheDe(it) },
+                            onOuvrirMenu = { navController.navigate(Routes.ComposerMenu(it)) },
                         )
                     }
                     ecran<Routes.Favoris> {
@@ -193,6 +204,33 @@ fun TableApp(
                             onOuvrirCocktail = { navController.navigate(Routes.Cocktail(it)) },
                             onOuvrirVin = { navController.navigate(Routes.Vin(it)) },
                             onRetour = { navController.popBackStack() },
+                            onComposerMenu = { navController.composerMenu(it) },
+                        )
+                    }
+                    ecran<Routes.ComposerMenu> { entreePile ->
+                        val choix by entreePile.savedStateHandle.getStateFlow<String?>(CLE_CHOIX_MENU, null).collectAsStateWithLifecycle()
+                        ComposerMenuRoute(
+                            choix = choix,
+                            onChoixTraite = { entreePile.savedStateHandle[CLE_CHOIX_MENU] = null },
+                            onRetour = { navController.popBackStack() },
+                            onChoisir = { place -> navController.navigate(Routes.ChoixMenu(place.name, place.categorie)) },
+                            onOuvrirFiche = { navController.ouvrirFicheDe(it) },
+                            onOuvrirCourses = { navController.allerA(Onglet.Courses) },
+                        )
+                    }
+                    ecran<Routes.ChoixMenu> { entreePile ->
+                        val place = PlaceMenu.valueOf(entreePile.toRoute<Routes.ChoixMenu>().place)
+                        // La fiche touchée revient au menu au lieu de s'ouvrir
+                        val rendre: (String) -> Unit = { id ->
+                            navController.previousBackStackEntry?.savedStateHandle?.set(CLE_CHOIX_MENU, encoderChoix(place, id))
+                            navController.popBackStack()
+                        }
+                        ExplorerRoute(
+                            onOuvrirFiche = rendre,
+                            onOuvrirCocktail = rendre,
+                            onOuvrirVin = rendre,
+                            choix = ChoixExplorer(stringResource(place.choisir), boissons = place == PlaceMenu.Boisson),
+                            onRetour = { navController.popBackStack() },
                         )
                     }
                     ecran<Routes.Vin>(
@@ -220,6 +258,17 @@ fun TableApp(
         }
     }
 }
+
+private fun NavHostController.ouvrirFicheDe(id: String) = when {
+    id.startsWith("vin:") -> navigate(Routes.Vin(id))
+    id.startsWith("cocktaildb:") -> navigate(Routes.Cocktail(id))
+    else -> navigate(Routes.Fiche(id))
+}
+
+// Le premier verre de la table devient la boisson du menu
+private fun NavHostController.composerMenu(table: TableDressee) = navigate(
+    Routes.ComposerMenu(plat = table.plat.id, dessert = table.dessert.servie()?.id, boisson = table.verre.servie()?.id),
+)
 
 // Le plat de la table est souvent la fiche d'où l'on vient : on y retourne
 private fun NavHostController.ouvrirFiche(id: String) {

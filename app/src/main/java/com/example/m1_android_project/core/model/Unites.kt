@@ -18,6 +18,7 @@ private val aliasUnites = listOf(
     listOf("fl oz", "fluid ounce", "fluid ounces"),
     listOf("lb", "lbs", "pound", "pounds"),
     listOf("piece", "pieces", "pièce", "pièces"),
+    listOf("bottle", "bottles", "bouteille", "bouteilles"),
 ).flatMap { variantes -> variantes.map { it to variantes.first() } }.toMap()
 
 internal fun normaliserEspaces(texte: String): String = texte.replace(espaces, " ").trim()

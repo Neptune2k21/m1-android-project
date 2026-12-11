@@ -25,6 +25,10 @@ fun texteQuantite(quantite: Quantite): String =
                     if (quantite.valeur.estUn()) R.string.unite_piece_singulier else R.string.unite_piece_pluriel,
                     nombre,
                 )
+                "bottle" -> stringResource(
+                    if (quantite.valeur.estUn()) R.string.unite_bouteille_singulier else R.string.unite_bouteille_pluriel,
+                    nombre,
+                )
                 null -> nombre
                 else -> listOf(nombre, libelleUnite(quantite.unite)).joinToString("\u00A0")
             }

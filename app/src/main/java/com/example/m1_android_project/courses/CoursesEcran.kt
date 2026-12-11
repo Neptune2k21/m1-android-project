@@ -47,6 +47,7 @@ import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.designsystem.theme.ThemePreviews
 import com.example.m1_android_project.core.model.ArticleCourses
 import com.example.m1_android_project.core.model.LigneCourses
+import com.example.m1_android_project.core.model.Menu
 import com.example.m1_android_project.core.model.PlatCourses
 import com.example.m1_android_project.core.model.Rayon
 import com.example.m1_android_project.core.model.lignes
@@ -55,12 +56,14 @@ import com.example.m1_android_project.core.navigation.RemonterAuRetouche
 import com.example.m1_android_project.core.state.UiState
 import com.example.m1_android_project.core.ui.StateScreen
 import com.example.m1_android_project.core.ui.texteQuantite
+import com.example.m1_android_project.menu.libelleOccasion
 
 @Composable
 fun CoursesRoute(
     onOuvrirCarte: () -> Unit,
     onOuvrirFiche: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onOuvrirMenu: (Long) -> Unit = {},
     viewModel: CoursesViewModel = hiltViewModel(),
 ) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
@@ -78,6 +81,7 @@ fun CoursesRoute(
             annulerRetrait = viewModel::annulerRetrait,
             ouvrirCarte = onOuvrirCarte,
             ouvrirFiche = onOuvrirFiche,
+            ouvrirMenu = onOuvrirMenu,
         ),
         modifier = modifier,
     )
@@ -85,7 +89,7 @@ fun CoursesRoute(
 
 /** Ce que l'écran peut demander, regroupé pour ne pas aligner dix paramètres */
 data class ActionsCourses(
-    val choisir: (recetteId: String?) -> Unit = {},
+    val choisir: (cle: String?) -> Unit = {},
     val cocher: (LigneCourses, Boolean) -> Unit = { _, _ -> },
     val changerPortions: (Int) -> Unit = {},
     val retirerCoches: () -> Unit = {},
@@ -93,6 +97,7 @@ data class ActionsCourses(
     val annulerRetrait: () -> Unit = {},
     val ouvrirCarte: () -> Unit = {},
     val ouvrirFiche: (String) -> Unit = {},
+    val ouvrirMenu: (Long) -> Unit = {},
 )
 
 /** Tous les plats additionnés pour le magasin, ou un seul avec son nombre de personnes */
@@ -164,7 +169,7 @@ private fun Liste(liste: ListeCourses, actions: ActionsCourses) {
     }
 }
 
-/** « Tout » puis un plat par puce, dans l'ordre d'ajout */
+/** « Tout » puis un plat ou un menu par puce, dans l'ordre d'ajout */
 @Composable
 private fun Plats(liste: ListeCourses, onChoisir: (String?) -> Unit) {
     Row(
@@ -172,11 +177,18 @@ private fun Plats(liste: ListeCourses, onChoisir: (String?) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(TableTheme.espacements.s),
     ) {
         Puce(stringResource(R.string.courses_tout), { onChoisir(null) }, selectionne = liste.selection == null)
-        liste.plats.forEach { plat ->
-            Puce(plat.nom, { onChoisir(plat.recetteId) }, selectionne = plat.recetteId == liste.selection?.recetteId)
+        liste.groupes.forEach { groupe ->
+            val nom = when (groupe) {
+                is GroupeCourses.Plat -> groupe.plat.nom
+                is GroupeCourses.DuMenu -> stringResource(R.string.courses_puce_menu, nomMenu(groupe.menu))
+            }
+            Puce(nom, { onChoisir(groupe.cle) }, selectionne = groupe.cle == liste.selection?.cle)
         }
     }
 }
+
+@Composable
+private fun nomMenu(menu: Menu?): String = menu?.let { libelleOccasion(it) } ?: stringResource(R.string.menu_carte)
 
 /** Pour qui on achète, et combien il en reste à prendre */
 @Composable
@@ -192,12 +204,23 @@ private fun Entete(liste: ListeCourses, onPortionsChange: (Int) -> Unit, modifie
         if (selection != null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(R.string.courses_pour, selection.nom),
+                    when (selection) {
+                        is GroupeCourses.Plat -> stringResource(R.string.courses_pour, selection.plat.nom)
+                        is GroupeCourses.DuMenu -> stringResource(R.string.courses_pour_menu, nomMenu(selection.menu))
+                    },
                     Modifier.weight(1f).padding(end = TableTheme.espacements.m).semantics { heading() },
                     style = TableTheme.typo.libelle,
                     color = TableTheme.couleurs.texte,
                 )
                 CompteurPortions(selection.portions, onPortionsChange)
+            }
+            if (selection is GroupeCourses.DuMenu) {
+                Text(
+                    selection.plats.joinToString(" · ") { it.nom },
+                    Modifier.padding(top = TableTheme.espacements.xs),
+                    style = TableTheme.typo.secondaire,
+                    color = TableTheme.couleurs.texteSecondaire,
+                )
             }
         }
         Text(
@@ -236,9 +259,16 @@ private fun Actions(liste: ListeCourses, actions: ActionsCourses, modifier: Modi
         verticalArrangement = Arrangement.spacedBy(TableTheme.espacements.s),
     ) {
         if (liste.coches > 0) BoutonSecondaire(stringResource(R.string.courses_retirer_coches), actions.retirerCoches)
-        if (selection != null) {
-            BoutonSecondaire(stringResource(R.string.courses_voir_recette), { actions.ouvrirFiche(selection.recetteId) })
-            BoutonSecondaire(stringResource(R.string.courses_retirer_plat), actions.retirerPlat)
+        when (selection) {
+            is GroupeCourses.Plat -> {
+                BoutonSecondaire(stringResource(R.string.courses_voir_recette), { actions.ouvrirFiche(selection.plat.recetteId) })
+                BoutonSecondaire(stringResource(R.string.courses_retirer_plat), actions.retirerPlat)
+            }
+            is GroupeCourses.DuMenu -> {
+                BoutonSecondaire(stringResource(R.string.courses_voir_menu), { actions.ouvrirMenu(selection.menuId) })
+                BoutonSecondaire(stringResource(R.string.courses_retirer_menu), actions.retirerPlat)
+            }
+            null -> Unit
         }
     }
 }
@@ -274,12 +304,13 @@ private fun Annulation(retrait: Retrait?, onAnnuler: () -> Unit, modifier: Modif
         val titre = when (val dernier = affiche.value) {
             is Retrait.Articles -> pluralStringResource(R.plurals.courses_retires, dernier.nombre, dernier.nombre)
             is Retrait.Plat -> stringResource(R.string.courses_plat_retire, dernier.nom)
+            is Retrait.DuMenu -> stringResource(R.string.courses_menu_retire, nomMenu(dernier.menu))
             null -> ""
         }
         Bandeau(
             titre = titre,
             message = stringResource(
-                if (affiche.value is Retrait.Plat) R.string.courses_plat_retire_message else R.string.courses_retires_message,
+                if (affiche.value is Retrait.Articles) R.string.courses_retires_message else R.string.courses_plat_retire_message,
             ),
             modifier = Modifier.fillMaxWidth().padding(TableTheme.espacements.marge),
             action = stringResource(R.string.courses_annuler),
@@ -318,7 +349,7 @@ private fun ApercuCourses() = TableTheme {
 @Composable
 private fun ApercuCoursesPlat() = TableTheme {
     CoursesEcran(
-        UiState.Contenu(ListeCourses(Exemple, Exemple.first(), listOf(RayonCourses(Rayon.Epicerie, listOf(Exemple.first()).lignes())))),
+        UiState.Contenu(ListeCourses(Exemple, GroupeCourses.Plat(Exemple.first()), listOf(RayonCourses(Rayon.Epicerie, listOf(Exemple.first()).lignes())))),
         null,
         ActionsCourses(),
     )
