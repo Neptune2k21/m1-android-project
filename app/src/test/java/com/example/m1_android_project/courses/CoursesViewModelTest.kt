@@ -2,8 +2,10 @@ package com.example.m1_android_project.courses
 
 import androidx.lifecycle.SavedStateHandle
 import com.example.m1_android_project.core.data.FausseListeCourses
+import com.example.m1_android_project.core.data.FauxMenuRepository
 import com.example.m1_android_project.core.model.ArticleCourses
 import com.example.m1_android_project.core.model.Ingredient
+import com.example.m1_android_project.core.model.Menu
 import com.example.m1_android_project.core.model.PlatCourses
 import com.example.m1_android_project.core.model.Rayon
 import com.example.m1_android_project.core.model.RayonsTest
@@ -44,7 +46,8 @@ class CoursesViewModelTest {
         ),
     )
     private val navigation = SavedStateHandle()
-    private val vm by lazy { CoursesViewModel(courses, RayonsTest.chargerRayons(), navigation) }
+    private val menus = FauxMenuRepository(listOf(Menu(7, "Samedi soir", 6, emptyMap(), creeLe = 0, garde = true)))
+    private val vm by lazy { CoursesViewModel(courses, RayonsTest.chargerRayons(), navigation, menus) }
 
     @Test
     fun `tout additionne les plats et range les lignes par rayon`() = runTest {
@@ -134,6 +137,53 @@ class CoursesViewModelTest {
         runCurrent()
         assertEquals(2, compteur.aAcheter.value)
     }
+
+    @Test
+    fun `les plats d un menu se regroupent sous lui a la place du premier`() = runTest {
+        courses.envoyerMenu(7, listOf(omelette, soupe), 6)
+        suivre()
+
+        val groupes = liste().groupes
+        assertEquals(listOf("mealdb:1", "mealdb:2", "menu:7"), groupes.map { it.cle })
+        val menu = groupes.last() as GroupeCourses.DuMenu
+        assertEquals("Samedi soir" to listOf("Omelette", "Soupe"), menu.menu?.occasion to menu.plats.map { it.nom })
+    }
+
+    @Test
+    fun `un menu choisi montre ses lignes et son compteur change tous ses plats`() = runTest {
+        courses.envoyerMenu(7, listOf(omelette, soupe), 6)
+        suivre()
+
+        vm.choisir("menu:7")
+        runCurrent()
+        assertEquals(listOf("Eggs" to lireQuantite("6"), "Leek" to lireQuantite("3")), lignes().sortedBy { it.first })
+
+        vm.changerPortions(2)
+        runCurrent()
+        assertEquals(listOf(2, 2), liste().selection!!.plats.map { it.portions })
+        assertEquals(listOf("Eggs" to lireQuantite("2"), "Leek" to lireQuantite("1")), lignes().sortedBy { it.first })
+    }
+
+    @Test
+    fun `retirer le menu emporte ses plats et annuler les rend`() = runTest {
+        courses.envoyerMenu(7, listOf(omelette, soupe), 6)
+        suivre()
+        vm.choisir("menu:7")
+        runCurrent()
+
+        vm.retirerPlat()
+        runCurrent()
+        assertNull(liste().selection)
+        assertEquals(listOf("Salade", "Tajine"), liste().plats.map { it.nom })
+        assertEquals(7L, (vm.retrait.value as Retrait.DuMenu).menu?.id)
+
+        vm.annulerRetrait()
+        runCurrent()
+        assertEquals(listOf("mealdb:1", "mealdb:2", "menu:7"), liste().groupes.map { it.cle })
+    }
+
+    private val omelette = Recette("mealdb:3", "Omelette", listOf(Ingredient("Eggs", lireQuantite("4"))), listOf("Whisk."))
+    private val soupe = Recette("mealdb:4", "Soupe", listOf(Ingredient("Leek", lireQuantite("2"))), listOf("Simmer."))
 
     private fun TestScope.suivre() {
         backgroundScope.launch { vm.etat.collect {} }

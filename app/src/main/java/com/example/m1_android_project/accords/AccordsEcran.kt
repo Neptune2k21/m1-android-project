@@ -35,6 +35,7 @@ import com.example.m1_android_project.core.data.CATEGORIE_DESSERT
 import com.example.m1_android_project.core.designsystem.composant.BadgeAlcool
 import com.example.m1_android_project.core.designsystem.composant.BadgeSansAlcool
 import com.example.m1_android_project.core.designsystem.composant.BoutonRetour
+import com.example.m1_android_project.core.designsystem.composant.BoutonSecondaire
 import com.example.m1_android_project.core.designsystem.composant.LignePointillee
 import com.example.m1_android_project.core.designsystem.composant.MentionSanitaire
 import com.example.m1_android_project.core.designsystem.composant.PastilleNumero
@@ -65,6 +66,7 @@ fun AccordsRoute(
     onOuvrirVin: (String) -> Unit,
     modifier: Modifier = Modifier,
     onRetour: (() -> Unit)? = null,
+    onComposerMenu: (TableDressee) -> Unit = {},
     viewModel: AccordsViewModel = hiltViewModel(),
 ) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
@@ -78,6 +80,7 @@ fun AccordsRoute(
         onOuvrirVin = onOuvrirVin,
         modifier = modifier,
         onRetour = onRetour,
+        onComposerMenu = onComposerMenu,
     )
 }
 
@@ -92,6 +95,7 @@ fun AccordsEcran(
     onOuvrirVin: (String) -> Unit,
     modifier: Modifier = Modifier,
     onRetour: (() -> Unit)? = null,
+    onComposerMenu: (TableDressee) -> Unit = {},
 ) {
     val table = (etat as? UiState.Contenu)?.donnees
 
@@ -103,6 +107,7 @@ fun AccordsEcran(
                 onReessayer = onReessayer,
                 onBoisson = { boisson -> if (boisson is Vin) onOuvrirVin(boisson.id) else onOuvrirCocktail(boisson.id) },
                 onRecette = { onOuvrirFiche(it.id) },
+                onComposerMenu = { onComposerMenu(servie) },
             )
         }
     }
@@ -138,6 +143,7 @@ private fun Corps(
     onReessayer: () -> Unit,
     onBoisson: (Boisson) -> Unit,
     onRecette: (Recette) -> Unit,
+    onComposerMenu: () -> Unit,
 ) {
     val espacements = TableTheme.espacements
     val marge = Modifier.padding(horizontal = espacements.marge)
@@ -197,6 +203,7 @@ private fun Corps(
                 },
             )
         }
+        BoutonSecondaire(stringResource(R.string.menu_faire_menu), onComposerMenu, marge.fillMaxWidth().padding(top = espacements.xl))
         AnimatedVisibility(table.alcoolServi, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
             MentionSanitaire(marge.padding(top = espacements.xl))
         }
