@@ -1,18 +1,22 @@
 package com.example.m1_android_project.favoris
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -25,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -35,23 +40,31 @@ import coil3.compose.AsyncImage
 import com.example.m1_android_project.R
 import com.example.m1_android_project.core.data.TypeFavori
 import com.example.m1_android_project.core.designsystem.composant.BoutonFavori
+import com.example.m1_android_project.core.designsystem.composant.BoutonSecondaire
+import com.example.m1_android_project.core.designsystem.icone.Picto
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
 import com.example.m1_android_project.core.model.Boisson
 import com.example.m1_android_project.core.model.Cocktail
+import com.example.m1_android_project.core.model.Menu
+import com.example.m1_android_project.core.model.PlaceMenu
 import com.example.m1_android_project.core.model.Recette
 import com.example.m1_android_project.core.model.Vin
+import com.example.m1_android_project.menu.libelleOccasion
 
 @Composable
 fun FavorisRoute(
     onOuvrirPlat: (String) -> Unit,
     onOuvrirCocktail: (String) -> Unit,
     onOuvrirVin: (String) -> Unit,
+    onOuvrirMenu: (Long) -> Unit = {},
+    onComposerMenu: () -> Unit = {},
     viewModel: FavorisViewModel = hiltViewModel(),
 ) {
     val idsPlats by viewModel.idsPlats.collectAsStateWithLifecycle()
     val idsBoissons by viewModel.idsBoissons.collectAsStateWithLifecycle()
     val plats by viewModel.favorisPlats.collectAsStateWithLifecycle()
     val boissons by viewModel.favorisBoissons.collectAsStateWithLifecycle()
+    val menus by viewModel.favorisMenus.collectAsStateWithLifecycle()
 
     FavorisEcran(
         plats = plats,
@@ -64,6 +77,10 @@ fun FavorisRoute(
         onBasculerPlat = { viewModel.basculer(TypeFavori.Plat, it) },
         onBasculerBoisson = { viewModel.basculer(TypeFavori.Boisson, it) },
         photoLocale = viewModel::photoLocale,
+        menus = menus,
+        onOuvrirMenu = onOuvrirMenu,
+        onComposerMenu = onComposerMenu,
+        onBasculerMenu = { viewModel.basculer(TypeFavori.Menu, it) },
     )
 }
 
@@ -80,6 +97,10 @@ fun FavorisEcran(
     onBasculerBoisson: (String) -> Unit,
     photoLocale: (String) -> String? = { null },
     modifier: Modifier = Modifier,
+    menus: List<Menu> = emptyList(),
+    onOuvrirMenu: (Long) -> Unit = {},
+    onComposerMenu: () -> Unit = {},
+    onBasculerMenu: (String) -> Unit = {},
 ) {
     var onglet by rememberSaveable { mutableIntStateOf(0) }
     val titres = listOf(R.string.favoris_plats, R.string.favoris_boissons, R.string.favoris_menus)
@@ -157,8 +178,68 @@ fun FavorisEcran(
                     }
                 }
             }
-            else -> FavorisVides(R.string.favoris_vides_menus)
+            else -> Menus(menus, onOuvrirMenu, onComposerMenu, onBasculerMenu, Modifier.weight(1f))
         }
+    }
+}
+
+/** Composer reprend le brouillon, puis les menus au cœur */
+@Composable
+private fun Menus(
+    menus: List<Menu>,
+    onOuvrir: (Long) -> Unit,
+    onComposer: () -> Unit,
+    onFavori: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val espaces = TableTheme.espacements
+
+    LazyColumn(
+        modifier,
+        verticalArrangement = Arrangement.spacedBy(espaces.m),
+        contentPadding = PaddingValues(vertical = espaces.m),
+    ) {
+        item(key = "composer") {
+            BoutonSecondaire(stringResource(R.string.favoris_composer_menu), onComposer, Modifier.fillMaxWidth(), picto = Picto.Plus)
+        }
+        if (menus.isEmpty()) item(key = "vide") { FavorisVides(R.string.favoris_vides_menus) }
+        items(menus, key = Menu::id) { menu -> CarteMenu(menu, { onOuvrir(menu.id) }, { onFavori(menu.idFavori) }) }
+    }
+}
+
+@Composable
+private fun CarteMenu(menu: Menu, onOuvrir: () -> Unit, onFavori: () -> Unit) {
+    val couleurs = TableTheme.couleurs
+    val espaces = TableTheme.espacements
+    val forme = TableTheme.formes.carte
+
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(forme)
+            .border(espaces.filet, couleurs.filet, forme)
+            .clickable(onClick = onOuvrir)
+            .padding(start = espaces.l, top = espaces.m, bottom = espaces.m, end = espaces.xs),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(libelleOccasion(menu), style = TableTheme.typo.valeur, color = couleurs.texte)
+            Text(
+                pluralStringResource(R.plurals.menu_convives, menu.convives, menu.convives),
+                style = TableTheme.typo.secondaire,
+                color = couleurs.texteSecondaire,
+            )
+            val noms = PlaceMenu.entries.mapNotNull { menu.elements[it]?.nom }
+            if (noms.isNotEmpty()) {
+                Text(
+                    noms.joinToString(" · "),
+                    Modifier.padding(top = espaces.s),
+                    style = TableTheme.typo.corps,
+                    color = couleurs.texte,
+                )
+            }
+        }
+        BoutonFavori(favori = true, onFavoriChange = { onFavori() })
     }
 }
 

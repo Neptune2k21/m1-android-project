@@ -70,4 +70,39 @@ class FavorisEcranTest {
         compose.onNode(hasContentDescription("Favori")).performClick()
         assertEquals(platId, favoriRetire)
     }
+
+    @Test
+    fun lOngletMenusComposeEtOuvreUnMenuGarde() {
+        var composer = false
+        var ouvert = 0L
+        val menu = com.example.m1_android_project.core.model.Menu(
+            7, "Samedi soir", 6,
+            mapOf(com.example.m1_android_project.core.model.PlaceMenu.Plat to com.example.m1_android_project.core.model.ElementMenu("mealdb:1", "Shakshuka")),
+            creeLe = 0, garde = true,
+        )
+        compose.setContent {
+            TableTheme {
+                FavorisEcran(
+                    plats = emptyList(),
+                    boissons = emptyList(),
+                    idsPlats = emptySet(),
+                    idsBoissons = emptySet(),
+                    onOuvrirPlat = {},
+                    onOuvrirCocktail = {},
+                    onOuvrirVin = {},
+                    onBasculerPlat = {},
+                    onBasculerBoisson = {},
+                    menus = listOf(menu),
+                    onOuvrirMenu = { ouvert = it },
+                    onComposerMenu = { composer = true },
+                )
+            }
+        }
+
+        compose.onNodeWithText("Menus").performClick()
+        compose.onNodeWithText("Composer un menu").performClick()
+        compose.onNodeWithText("Shakshuka").performClick()
+
+        assertEquals(true to 7L, composer to ouvert)
+    }
 }

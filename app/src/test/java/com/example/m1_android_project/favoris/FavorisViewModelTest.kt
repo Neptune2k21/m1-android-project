@@ -3,6 +3,7 @@ package com.example.m1_android_project.favoris
 import app.cash.turbine.test
 import com.example.m1_android_project.core.data.BoissonRepository
 import com.example.m1_android_project.core.data.FauxFavorisRepository
+import com.example.m1_android_project.core.data.FauxMenuRepository
 import com.example.m1_android_project.core.data.PhotosHorsLigne
 import com.example.m1_android_project.core.data.ProfilRepository
 import com.example.m1_android_project.core.data.RecetteRepository
@@ -48,10 +49,11 @@ class FavorisViewModelTest {
     private val vins = FauxVins(listOf(vin))
     private val profils = FauxProfil()
     private val photos = FauxPhotos()
+    private val menus = FauxMenuRepository()
 
     private fun creerViewModel(profil: Profil = Profil()): FavorisViewModel {
         profils.etat.value = profil
-        return FavorisViewModel(depot, recettes, boissons, vins, profils, photos)
+        return FavorisViewModel(depot, recettes, boissons, vins, profils, photos, menus)
     }
 
     @Test
@@ -98,6 +100,23 @@ class FavorisViewModelTest {
             assertEquals(listOf(mocktail), awaitItem())
         }
         assertTrue(viewModel.favorisBoissons.value.none { it is Vin })
+    }
+
+    @Test
+    fun lesMenusAuCoeurArriventDansLOrdreEtSeRetirent() = runTest {
+        val viewModel = creerViewModel()
+        backgroundScope.launch { viewModel.favorisMenus.collect {} }
+        val premier = menus.brouillon().also { menus.changer(it, "Samedi soir", 6); menus.garder(it) }
+        val second = menus.brouillon()
+        depot.basculer(TypeFavori.Menu, "menu:$second")
+        depot.basculer(TypeFavori.Menu, "menu:$premier")
+        advanceUntilIdle()
+
+        assertEquals(listOf(second, premier), viewModel.favorisMenus.value.map { it.id })
+
+        viewModel.basculer(TypeFavori.Menu, "menu:$second")
+        advanceUntilIdle()
+        assertEquals(listOf("Samedi soir"), viewModel.favorisMenus.value.map { it.occasion })
     }
 
     private fun kotlinx.coroutines.test.TestScope.abonner(viewModel: FavorisViewModel) {
