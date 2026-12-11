@@ -92,6 +92,23 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun la_v6_ajoute_les_menus_et_laisse_les_plats_des_courses_hors_menu() {
+        helper.createDatabase(BASE, 5).use { v5 ->
+            v5.execSQL("INSERT INTO plat_courses (recetteId, nom, photoUrl, portionsBase, portions, ajouteLe) VALUES ('mealdb:1', 'Soupe', NULL, 4, 6, 0)")
+        }
+
+        helper.runMigrationsAndValidate(BASE, 6, true).use { v6 ->
+            v6.execSQL("INSERT INTO menu (occasion, convives, creeLe, garde) VALUES ('Samedi soir', 6, 0, 0)")
+            v6.execSQL("INSERT INTO menu_element (menuId, place, elementId, nom, photoUrl, parAccord) VALUES (1, 'Plat', 'mealdb:1', 'Soupe', NULL, 0)")
+            v6.query("SELECT p.menuId, e.nom FROM plat_courses p, menu_element e").use { ligne ->
+                ligne.moveToFirst()
+                assertEquals(true, ligne.isNull(0))
+                assertEquals("Soupe", ligne.getString(1))
+            }
+        }
+    }
+
     private companion object {
         const val BASE = "migration-test"
     }

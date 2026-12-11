@@ -24,10 +24,12 @@ class FavorisRepositoryRoom @Inject constructor(
         get() = when (this) {
             TypeFavori.Plat -> TYPE_PLAT
             TypeFavori.Boisson -> TYPE_BOISSON
+            TypeFavori.Menu -> TYPE_MENU
         }
 
     private companion object {
         const val TYPE_PLAT = "plat"
         const val TYPE_BOISSON = "boisson"
+        const val TYPE_MENU = "menu"
     }
 }

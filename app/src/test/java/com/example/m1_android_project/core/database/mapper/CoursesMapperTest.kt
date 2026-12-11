@@ -22,6 +22,7 @@ class CoursesMapperTest {
             ),
             photoUrl = "https://exemple.test/cake.jpg",
             ajouteLe = 42,
+            menuId = 7,
         )
 
         // Room rend une relation dans le désordre
