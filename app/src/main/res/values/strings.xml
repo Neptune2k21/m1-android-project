@@ -340,6 +340,11 @@
     </plurals>
     <string name="courses_voir_recette">Voir la recette</string>
     <string name="courses_retirer_plat">Retirer ce plat</string>
+    <string name="courses_puce_menu">Menu · %1$s</string>
+    <string name="courses_pour_menu">Pour le menu « %1$s »</string>
+    <string name="courses_voir_menu">Voir le menu</string>
+    <string name="courses_retirer_menu">Retirer ce menu</string>
+    <string name="courses_menu_retire">Menu retiré : %1$s</string>
     <string name="courses_plat_retire">Plat retiré : %1$s</string>
     <string name="courses_plat_retire_message">Ses ingrédients sont sortis de la liste.</string>
     <string name="courses_vide_rubrique">Liste de courses</string>
@@ -389,4 +394,53 @@
     <string name="apropos_chargement">Lecture des notices…</string>
     <string name="apropos_lien_erreur">Aucune application ne peut ouvrir ce lien.</string>
     <string name="apropos_licence_absente">Notice non fournie dans les métadonnées de cette bibliothèque.</string>
+
+    <!-- Composer un menu (écran 16) -->
+    <string name="menu_titre">Composer le menu</string>
+    <string name="menu_carte">Menu</string>
+    <string name="menu_place_entree">Entrée</string>
+    <string name="menu_place_plat">Plat</string>
+    <string name="menu_place_dessert">Dessert</string>
+    <string name="menu_place_boisson">Au verre</string>
+    <string name="menu_choisir_entree">Choisir une entrée</string>
+    <string name="menu_choisir_plat">Choisir un plat</string>
+    <string name="menu_choisir_dessert">Choisir un dessert</string>
+    <string name="menu_choisir_boisson">Choisir une boisson</string>
+    <string name="menu_en_cours">Mise en place…</string>
+    <string name="menu_sans_alcool">ou %1$s</string>
+    <string name="menu_modifier">Modifier</string>
+    <string name="menu_occasion_convives">%1$s · %2$s</string>
+    <plurals name="menu_convives">
+        <item quantity="one">%1$d convive</item>
+        <item quantity="other">%1$d convives</item>
+    </plurals>
+    <string-array name="menu_jours">
+        <item>Lundi</item>
+        <item>Mardi</item>
+        <item>Mercredi</item>
+        <item>Jeudi</item>
+        <item>Vendredi</item>
+        <item>Samedi</item>
+        <item>Dimanche</item>
+    </string-array>
+    <string name="menu_occasion_midi">%1$s midi</string>
+    <string name="menu_occasion_soir">%1$s soir</string>
+    <string name="menu_changer">Changer</string>
+    <string name="menu_voir_fiche">Voir la fiche</string>
+    <string name="menu_retirer">Retirer du menu</string>
+    <string name="menu_courses">Courses</string>
+    <string name="menu_partager">Partager le menu</string>
+    <string name="menu_occasion">L’occasion</string>
+    <string name="menu_convives_titre">Les convives</string>
+    <string name="menu_valider">Valider</string>
+    <plurals name="menu_envoye">
+        <item quantity="one">%1$d fiche du menu, pour %2$s</item>
+        <item quantity="other">%1$d fiches du menu, pour %2$s</item>
+    </plurals>
+    <string name="menu_indisponible">Une fiche manque</string>
+    <string name="menu_indisponible_message">Elle se charge avec le réseau, puis reste disponible hors ligne.</string>
+    <string name="menu_partage_ligne">%1$s : %2$s</string>
+    <string name="menu_faire_menu">En faire un menu</string>
+    <string name="unite_bouteille_singulier">%1$s&#160;bouteille</string>
+    <string name="unite_bouteille_pluriel">%1$s&#160;bouteilles</string>
 </resources>

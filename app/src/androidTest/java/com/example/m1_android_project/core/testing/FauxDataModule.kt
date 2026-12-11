@@ -5,6 +5,8 @@ import com.example.m1_android_project.core.data.CarteDuJour
 import com.example.m1_android_project.core.data.CarteDuJourRepository
 import com.example.m1_android_project.core.data.CoursesRepository
 import com.example.m1_android_project.core.data.FausseListeCourses
+import com.example.m1_android_project.core.data.FauxMenuRepository
+import com.example.m1_android_project.core.data.MenuRepository
 import com.example.m1_android_project.core.data.DessertRepository
 import com.example.m1_android_project.core.data.FauxDessertRepository
 import com.example.m1_android_project.core.model.Cocktail
@@ -55,6 +57,10 @@ abstract class FauxDataModule {
         @Provides
         @Singleton
         fun coursesRepository(): CoursesRepository = FausseListeCourses()
+
+        @Provides
+        @Singleton
+        fun menuRepository(): MenuRepository = FauxMenuRepository()
     }
 }
 

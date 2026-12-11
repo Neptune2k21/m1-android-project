@@ -41,4 +41,10 @@ object Routes {
 
     /** La table dressée autour du plat mealdb:52777 */
     @Serializable data class Table(val id: String)
+
+    /** Sans id ->le brouillon, que la table dressée peut remplir */
+    @Serializable data class ComposerMenu(val id: Long? = null, val plat: String? = null, val dessert: String? = null, val boisson: String? = null)
+
+    /** Explorer pour une place du menu, categorie MealDB ->Starter */
+    @Serializable data class ChoixMenu(val place: String, val categorie: String? = null)
 }
