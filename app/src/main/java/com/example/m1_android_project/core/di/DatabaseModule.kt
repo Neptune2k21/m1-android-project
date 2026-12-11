@@ -7,6 +7,7 @@ import com.example.m1_android_project.core.database.dao.BoissonDao
 import com.example.m1_android_project.core.database.dao.CarteDuJourDao
 import com.example.m1_android_project.core.database.dao.CoursesDao
 import com.example.m1_android_project.core.database.dao.FavorisDao
+import com.example.m1_android_project.core.database.dao.MenuDao
 import com.example.m1_android_project.core.database.dao.RecetteDao
 import dagger.Module
 import dagger.Provides
@@ -38,6 +39,9 @@ object DatabaseModule {
 
     @Provides
     fun provideFavorisDao(database: TableDatabase): FavorisDao = database.favorisDao()
+
+    @Provides
+    fun provideMenuDao(database: TableDatabase): MenuDao = database.menuDao()
 
     private const val DATABASE_NAME = "table.db"
 }

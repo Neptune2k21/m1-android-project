@@ -21,6 +21,7 @@ data class PlatCourses(
     val articles: List<ArticleCourses>,
     val photoUrl: String? = null,
     val ajouteLe: Long = 0,
+    val menuId: Long? = null,
 ) {
     val articlesAjustes: List<ArticleCourses>
         get() = articles.map { it.copy(quantite = it.quantite.mettreAEchelle(portionsBase, portions)) }

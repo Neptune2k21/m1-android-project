@@ -9,7 +9,7 @@ import com.example.m1_android_project.core.model.Quantite
 import java.math.BigDecimal
 
 fun PlatCourses.toEntity(): PlatCoursesEntity =
-    PlatCoursesEntity(recetteId, nom, photoUrl, portionsBase, portions, ajouteLe)
+    PlatCoursesEntity(recetteId, nom, photoUrl, portionsBase, portions, ajouteLe, menuId)
 
 fun PlatCourses.articlesEntity(): List<ArticleCoursesEntity> = articles.map { it.toEntity(recetteId) }
 
@@ -32,6 +32,7 @@ fun PlatAvecArticles.toDomain(): PlatCourses = PlatCourses(
     articles = articles.sortedBy { it.id }.map { it.toDomain() },
     photoUrl = plat.photoUrl,
     ajouteLe = plat.ajouteLe,
+    menuId = plat.menuId,
 )
 
 fun ArticleCoursesEntity.toDomain(): ArticleCourses = ArticleCourses(

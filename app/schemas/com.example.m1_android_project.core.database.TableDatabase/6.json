@@ -1,0 +1,462 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 6,
+    "identityHash": "6914cc9d650d3ab9cc4b5378d1f16dbe",
+    "entities": [
+      {
+        "tableName": "recette",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nom` TEXT NOT NULL, `photoUrl` TEXT, `pays` TEXT, `origineCulinaire` TEXT, `categorie` TEXT, `portionsBase` INTEGER NOT NULL, `ingredients` TEXT NOT NULL, `etapes` TEXT NOT NULL, `dateMiseEnCacheEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoUrl",
+            "columnName": "photoUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "pays",
+            "columnName": "pays",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "origineCulinaire",
+            "columnName": "origineCulinaire",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "categorie",
+            "columnName": "categorie",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "portionsBase",
+            "columnName": "portionsBase",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ingredientsJson",
+            "columnName": "ingredients",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "etapesJson",
+            "columnName": "etapes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dateMiseEnCacheEpochMillis",
+            "columnName": "dateMiseEnCacheEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "boisson",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nom` TEXT NOT NULL, `photoUrl` TEXT, `type` TEXT NOT NULL, `contientAlcool` INTEGER NOT NULL, `ingredients` TEXT, `etapes` TEXT, `verre` TEXT, `cepage` TEXT, `couleur` TEXT, `profilGustatif` TEXT, `accords` TEXT, `temperatureServiceCelsius` INTEGER, `dateMiseEnCacheEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoUrl",
+            "columnName": "photoUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contientAlcool",
+            "columnName": "contientAlcool",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ingredientsJson",
+            "columnName": "ingredients",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "etapesJson",
+            "columnName": "etapes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "verre",
+            "columnName": "verre",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cepage",
+            "columnName": "cepage",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "couleur",
+            "columnName": "couleur",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "profilGustatif",
+            "columnName": "profilGustatif",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "accordsJson",
+            "columnName": "accords",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "temperatureServiceCelsius",
+            "columnName": "temperatureServiceCelsius",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "dateMiseEnCacheEpochMillis",
+            "columnName": "dateMiseEnCacheEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "carte_du_jour",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`date` TEXT NOT NULL, `platId` TEXT NOT NULL, `verreId` TEXT, `dessertId` TEXT, PRIMARY KEY(`date`))",
+        "fields": [
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "platId",
+            "columnName": "platId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "verreId",
+            "columnName": "verreId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dessertId",
+            "columnName": "dessertId",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "date"
+          ]
+        }
+      },
+      {
+        "tableName": "plat_courses",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`recetteId` TEXT NOT NULL, `nom` TEXT NOT NULL, `photoUrl` TEXT, `portionsBase` INTEGER NOT NULL, `portions` INTEGER NOT NULL, `ajouteLe` INTEGER NOT NULL, `menuId` INTEGER, PRIMARY KEY(`recetteId`))",
+        "fields": [
+          {
+            "fieldPath": "recetteId",
+            "columnName": "recetteId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoUrl",
+            "columnName": "photoUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "portionsBase",
+            "columnName": "portionsBase",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "portions",
+            "columnName": "portions",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ajouteLe",
+            "columnName": "ajouteLe",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "menuId",
+            "columnName": "menuId",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "recetteId"
+          ]
+        }
+      },
+      {
+        "tableName": "article_courses",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `recetteId` TEXT NOT NULL, `nom` TEXT NOT NULL, `valeur` TEXT, `unite` TEXT, `texte` TEXT, `coche` INTEGER NOT NULL, FOREIGN KEY(`recetteId`) REFERENCES `plat_courses`(`recetteId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recetteId",
+            "columnName": "recetteId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "valeur",
+            "columnName": "valeur",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "unite",
+            "columnName": "unite",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "texte",
+            "columnName": "texte",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "coche",
+            "columnName": "coche",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_article_courses_recetteId",
+            "unique": false,
+            "columnNames": [
+              "recetteId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_article_courses_recetteId` ON `${TABLE_NAME}` (`recetteId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "plat_courses",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "recetteId"
+            ],
+            "referencedColumns": [
+              "recetteId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "favori",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`type` TEXT NOT NULL, `id` TEXT NOT NULL, `dateAjoutEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`type`, `id`))",
+        "fields": [
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dateAjoutEpochMillis",
+            "columnName": "dateAjoutEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "type",
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "menu",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `occasion` TEXT, `convives` INTEGER NOT NULL, `creeLe` INTEGER NOT NULL, `garde` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "occasion",
+            "columnName": "occasion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "convives",
+            "columnName": "convives",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creeLe",
+            "columnName": "creeLe",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "garde",
+            "columnName": "garde",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "menu_element",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`menuId` INTEGER NOT NULL, `place` TEXT NOT NULL, `elementId` TEXT NOT NULL, `nom` TEXT NOT NULL, `photoUrl` TEXT, `parAccord` INTEGER NOT NULL, PRIMARY KEY(`menuId`, `place`), FOREIGN KEY(`menuId`) REFERENCES `menu`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "menuId",
+            "columnName": "menuId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "place",
+            "columnName": "place",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "elementId",
+            "columnName": "elementId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoUrl",
+            "columnName": "photoUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "parAccord",
+            "columnName": "parAccord",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "menuId",
+            "place"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "menu",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "menuId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6914cc9d650d3ab9cc4b5378d1f16dbe')"
+    ]
+  }
+}

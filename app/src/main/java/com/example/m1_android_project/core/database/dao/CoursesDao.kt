@@ -34,6 +34,9 @@ abstract class CoursesDao {
     @Upsert
     abstract suspend fun enregistrerArticles(articles: List<ArticleCoursesEntity>)
 
+    @Query("SELECT recetteId FROM plat_courses WHERE menuId = :menuId")
+    abstract suspend fun platsDuMenu(menuId: Long): List<String>
+
     @Query("UPDATE plat_courses SET portions = :portions WHERE recetteId = :recetteId")
     abstract suspend fun changerPortions(recetteId: String, portions: Int)
 
@@ -54,6 +57,13 @@ abstract class CoursesDao {
         enregistrerPlat(plat)
         viderPlat(plat.recetteId)
         enregistrerArticles(articles)
+    }
+
+    /** Un plat sorti du menu quitte aussi la liste */
+    @Transaction
+    open suspend fun remplacerMenu(menuId: Long, plats: List<PlatAvecArticles>) {
+        supprimerPlats(platsDuMenu(menuId) - plats.map { it.plat.recetteId }.toSet())
+        plats.forEach { remplacerPlat(it.plat, it.articles) }
     }
 
     @Transaction
