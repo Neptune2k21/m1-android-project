@@ -95,4 +95,8 @@ class FicheCocktailViewModelTest {
             assertEquals(2, observations)
         }
     }
+
+    @Test fun uneRouteSansIdEstUneErreurDeProgrammation() {
+        assertThrows(IllegalStateException::class.java) { FicheCocktailViewModel(SavedStateHandle(), boissons, profils) }
+    }
 }

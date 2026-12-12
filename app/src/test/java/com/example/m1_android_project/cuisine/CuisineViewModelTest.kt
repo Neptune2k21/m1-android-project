@@ -144,4 +144,50 @@ class CuisineViewModelTest {
         runCurrent()
         assertEquals(UiState.Erreur(AppError.Introuvable), vin.etat.value)
     }
+
+    @Test fun sansIdLaRouteEstIntrouvable() = runTest {
+        val vm = CuisineViewModel(SavedStateHandle(), recettes, boissons, profils, HorlogeCuisine { testScheduler.currentTime })
+        runCurrent()
+        assertEquals(UiState.Erreur(AppError.Introuvable), vm.etat.value)
+    }
+
+    @Test fun uneErreurApresLeDebutGardeLaPreparationAffichee() = runTest {
+        plat.value = UiState.Contenu(recette)
+        val vm = CuisineViewModel(SavedStateHandle(mapOf("id" to recette.id)), recettes, boissons, profils,
+            HorlogeCuisine { testScheduler.currentTime })
+        runCurrent()
+
+        plat.value = UiState.Erreur(AppError.HorsLigne)
+        runCurrent()
+
+        assertEquals(recette.etapes.size, (vm.etat.value as UiState.Contenu).donnees.etapes.size)
+    }
+
+    @Test fun uneNuitOuUneDureeInconnueNeLancentPasDeMinuteur() = runTest {
+        plat.value = UiState.Contenu(recette.copy(etapes = listOf("Chill overnight.", "Serve.")))
+        val vm = CuisineViewModel(SavedStateHandle(mapOf("id" to recette.id)), recettes, boissons, profils,
+            HorlogeCuisine { testScheduler.currentTime })
+        runCurrent()
+
+        vm.demarrer(0)
+        vm.demarrer(5)
+        vm.confirmerRemplacement()
+        vm.pauseOuReprise()
+
+        assertNull(vm.remplacement.value)
+        assertTrue(vm.minuteur.value?.enCours != true)
+    }
+
+    @Test fun unCocktailMasqueNAvanceNiNeDemarre() = runTest {
+        cocktail.value = UiState.Contenu(Cocktail("cocktaildb:1", "Drink", true, recette.ingredients, recette.etapes))
+        val vm = CuisineViewModel(SavedStateHandle(mapOf("id" to "cocktaildb:1")), recettes, boissons, profils,
+            HorlogeCuisine { testScheduler.currentTime })
+        runCurrent()
+
+        vm.suivant()
+        vm.demarrer(0)
+
+        assertEquals(0, vm.index.value)
+        assertNull(vm.minuteur.value)
+    }
 }
