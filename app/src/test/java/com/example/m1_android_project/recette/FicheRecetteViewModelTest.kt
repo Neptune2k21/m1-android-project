@@ -19,6 +19,7 @@ import com.example.m1_android_project.core.testing.FauxRecetteRepository
 import com.example.m1_android_project.core.testing.Fixtures
 import com.example.m1_android_project.core.testing.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -26,6 +27,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Rule
 import org.junit.Test
 
@@ -136,6 +138,36 @@ class FicheRecetteViewModelTest {
         viewModel.etat.test {
             skipItems(1)
             assertNull((awaitItem() as UiState.Contenu).donnees.compatibilite)
+        }
+    }
+
+    @Test
+    fun `de tout choisi explicitement ne juge pas non plus la recette`() = runTest {
+        profils.terminerPremierLancement(Profil(regimes = setOf(Regime.DeTout)))
+        recettes.etat.value = UiState.Contenu(recette)
+
+        viewModel.etat.test {
+            skipItems(1)
+            assertNull((awaitItem() as UiState.Contenu).donnees.compatibilite)
+        }
+    }
+
+    @Test
+    fun `rien ne part aux courses tant que la fiche charge`() = runTest {
+        backgroundScope.launch { viewModel.etat.collect {} }
+        runCurrent()
+
+        viewModel.ajouterAuxCourses()
+        runCurrent()
+
+        assertNull(viewModel.ajout.value)
+        assertEquals(emptyList<Any>(), courses.plats.first())
+    }
+
+    @Test
+    fun `une route sans id est une erreur de programmation`() {
+        assertThrows(IllegalStateException::class.java) {
+            FicheRecetteViewModel(SavedStateHandle(), recettes, profils, courses, ReglesRegimesTest.chargerRegles())
         }
     }
 

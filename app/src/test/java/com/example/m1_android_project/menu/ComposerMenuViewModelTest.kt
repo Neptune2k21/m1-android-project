@@ -224,6 +224,44 @@ class ComposerMenuViewModelTest {
         assertEquals("Anniversaire" to 12, viewModel.compose { it.menu.occasion != null }.menu.let { it.occasion to it.convives })
     }
 
+    @Test
+    fun `un menu supprime s ouvre sur une erreur`() = runTest {
+        val viewModel = viewModel(SavedStateHandle(mapOf("id" to 999L)))
+
+        assertEquals(UiState.Erreur(AppError.Introuvable), viewModel.etat.first { it !is UiState.Chargement })
+    }
+
+    @Test
+    fun `retirer le coeur ne rend pas le menu au brouillon`() = runTest {
+        val viewModel = viewModel().also { garderOuvert(it) }
+        viewModel.compose()
+        viewModel.basculerFavori()
+        viewModel.compose { it.favori }
+
+        viewModel.basculerFavori()
+
+        assertTrue(!viewModel.compose { !it.favori }.favori)
+        assertTrue(favoris.observer(TypeFavori.Menu).first().isEmpty())
+    }
+
+    @Test
+    fun `un menu vide ne part pas et une fiche perdue bloque tout l envoi`() = runTest {
+        val viewModel = viewModel().also { garderOuvert(it) }
+        viewModel.compose()
+        viewModel.envoyerAuxCourses()
+        runCurrent()
+        assertNull(viewModel.avis.value)
+
+        viewModel.choisir(PlaceMenu.Plat, soupe.id)
+        viewModel.compose { it.menu.elements.isNotEmpty() }
+        fichesRecettes.remove(soupe.id)
+        viewModel.envoyerAuxCourses()
+        runCurrent()
+
+        assertEquals(AvisMenu.Indisponible(AppError.HorsLigne), viewModel.avis.value)
+        assertTrue(courses.plats.first().isEmpty())
+    }
+
     private fun TestScope.garderOuvert(viewModel: ComposerMenuViewModel) {
         backgroundScope.launch { viewModel.etat.collect {} }
     }

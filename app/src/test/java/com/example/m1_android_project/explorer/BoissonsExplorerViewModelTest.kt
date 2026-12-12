@@ -103,6 +103,117 @@ class BoissonsExplorerViewModelTest {
         assertTrue(vm.etat.value.vins.isEmpty())
     }
 
+    @Test fun unChoixManuelResisteAUnChangementDeProfilQuiGardeLAlcool() = runTest {
+        majeur()
+        val vm = vmCocktails()
+        advanceUntilIdle()
+        vm.type(TypeCocktailExplorer.AvecAlcool, false)
+        advanceUntilIdle()
+
+        profil.terminerPremierLancement(Profil(Majorite.Majeur, PreferenceBoissons.VinsEtCocktails, regimes = setOf(Regime.Vegetarien)))
+        advanceUntilIdle()
+
+        assertEquals(setOf(TypeCocktailExplorer.SansAlcool), vm.etat.value.types)
+        assertEquals(listOf("Virgin Mojito"), vm.etat.value.cocktails.map { it.apercu.nom })
+        assertEquals("Pas de nouvel appel réseau pour refiltrer", listOf(true, false), cocktails.listes)
+    }
+
+    @Test fun unMineurNeChangePasDeTypeEtSansAlcoolSeulNeSeRetirePas() = runTest {
+        val mineur = vmCocktails()
+        advanceUntilIdle()
+        mineur.type(TypeCocktailExplorer.AvecAlcool, true)
+        advanceUntilIdle()
+        assertEquals(setOf(TypeCocktailExplorer.SansAlcool), mineur.etat.value.types)
+
+        majeur()
+        val adulte = vmCocktails()
+        advanceUntilIdle()
+        adulte.type(TypeCocktailExplorer.AvecAlcool, false)
+        advanceUntilIdle()
+        adulte.type(TypeCocktailExplorer.SansAlcool, false)
+        advanceUntilIdle()
+        assertEquals(setOf(TypeCocktailExplorer.SansAlcool), adulte.etat.value.types)
+        assertEquals(listOf("Virgin Mojito"), adulte.etat.value.cocktails.map { it.apercu.nom })
+    }
+
+    @Test fun uneRechercheEnErreurSeReessaieEtLaMemeSaisieNeRelancePasRien() = runTest {
+        majeur()
+        val vm = vmCocktails()
+        advanceUntilIdle()
+        cocktails.erreur = AppError.HorsLigne
+        vm.chercher("mojito")
+        advanceUntilIdle()
+        assertEquals(UiState.Erreur(AppError.HorsLigne), vm.etat.value.resultat)
+
+        vm.chercher("mojito")
+        advanceUntilIdle()
+        assertEquals(listOf("mojito"), cocktails.recherches)
+
+        cocktails.erreur = null
+        vm.reessayer()
+        advanceUntilIdle()
+        assertEquals(listOf("Mojito"), vm.etat.value.cocktails.map { it.apercu.nom })
+    }
+
+    @Test fun perdreLAccesPendantUneRechercheRefiltreSansRelancer() = runTest {
+        majeur()
+        val vm = vmCocktails()
+        advanceUntilIdle()
+        vm.chercher("mojito")
+        advanceUntilIdle()
+
+        profil.terminerPremierLancement(Profil(majorite = Majorite.Mineur))
+        advanceUntilIdle()
+
+        assertEquals(listOf("Virgin Mojito"), vm.etat.value.cocktails.map { it.apercu.nom })
+        assertEquals(listOf("mojito"), cocktails.recherches)
+    }
+
+    @Test fun unCatalogueDeVinsIllisibleSeReessaieEtGardeLErreurPendantLaSaisie() = runTest {
+        majeur()
+        vins.illisible = true
+        val vm = vmVins()
+        advanceUntilIdle()
+        assertEquals(UiState.Erreur(AppError.Serveur), vm.etat.value.resultat)
+
+        vm.chercher("merlot")
+        assertEquals(UiState.Erreur(AppError.Serveur), vm.etat.value.resultat)
+
+        vins.illisible = false
+        vm.reessayer()
+        advanceUntilIdle()
+        assertEquals(listOf("Château Exemple"), vm.etat.value.vins.map { it.nom })
+    }
+
+    @Test fun sansAccesReessayerNeLitPasLeCatalogue() = runTest {
+        vins.illisible = true
+        val vm = vmVins()
+        advanceUntilIdle()
+        vm.reessayer()
+        advanceUntilIdle()
+        assertEquals(UiState.Contenu(emptyList<Vin>()), vm.etat.value.resultat)
+    }
+
+    @Test fun unReessaiQuiEchoueApresLaPerteDeLAccesNAfficheRien() = runTest {
+        majeur()
+        vins.illisible = true
+        val vm = vmVins()
+        advanceUntilIdle()
+        vins.lecture = kotlinx.coroutines.CompletableDeferred()
+        vm.reessayer()
+        advanceUntilIdle()
+
+        profil.terminerPremierLancement(Profil(majorite = Majorite.Mineur))
+        advanceUntilIdle()
+        vins.lecture!!.complete(Unit)
+        advanceUntilIdle()
+
+        assertEquals(UiState.Contenu(emptyList<Vin>()), vm.etat.value.resultat)
+    }
+
+    private suspend fun majeur() =
+        profil.terminerPremierLancement(Profil(majorite = Majorite.Majeur, preferenceBoissons = PreferenceBoissons.VinsEtCocktails))
+
     private fun vmCocktails() = CocktailsExplorerViewModel(SavedStateHandle(), cocktails, profil)
     private fun vmVins() = VinsExplorerViewModel(SavedStateHandle(), vins, profil)
 
@@ -129,9 +240,15 @@ class BoissonsExplorerViewModelTest {
     }
 
     private class FauxVins : VinRepository {
-        override suspend fun catalogue() = listOf(
-            Vin("vin:merlot", "Château Exemple", "Merlot", CouleurVin.Rouge, "Souple", listOf("Viande"), temperatureServiceCelsius = 16),
-            Vin("vin:chardonnay", "Domaine Blanc", "Chardonnay", CouleurVin.Blanc, "Sec", listOf("Poisson"), temperatureServiceCelsius = 10),
-        )
+        var illisible = false
+        var lecture: kotlinx.coroutines.CompletableDeferred<Unit>? = null
+        override suspend fun catalogue(): List<Vin> {
+            lecture?.await()
+            if (illisible) throw java.io.IOException("asset")
+            return listOf(
+                Vin("vin:merlot", "Château Exemple", "Merlot", CouleurVin.Rouge, "Souple", listOf("Viande"), temperatureServiceCelsius = 16),
+                Vin("vin:chardonnay", "Domaine Blanc", "Chardonnay", CouleurVin.Blanc, "Sec", listOf("Poisson"), temperatureServiceCelsius = 10),
+            )
+        }
     }
 }

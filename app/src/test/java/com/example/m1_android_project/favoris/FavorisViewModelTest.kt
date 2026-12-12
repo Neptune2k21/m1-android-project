@@ -19,6 +19,7 @@ import com.example.m1_android_project.core.model.Profil
 import com.example.m1_android_project.core.model.Recette
 import com.example.m1_android_project.core.model.Vin
 import com.example.m1_android_project.core.network.ResultatApi
+import com.example.m1_android_project.core.state.AppError
 import com.example.m1_android_project.core.state.UiState
 import com.example.m1_android_project.core.testing.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -38,7 +39,7 @@ class FavorisViewModelTest {
     @get:Rule
     val main = MainDispatcherRule()
 
-    private val recette = Recette("mealdb:52777", "Salade", emptyList(), listOf("Mélanger."))
+    private val recette = Recette("mealdb:52777", "Salade", emptyList(), listOf("Mélanger."), photoUrl = "https://exemple.test/salade.jpg")
     private val mojito = Cocktail("cocktaildb:11007", "Mojito", true, emptyList(), listOf("Mélanger."))
     private val mocktail = Cocktail("cocktaildb:178332", "Virgin Mojito", false, emptyList(), listOf("Mélanger."))
     private val vin = Vin("vin:merlot", "Merlot", "Merlot", CouleurVin.Rouge,
@@ -119,6 +120,53 @@ class FavorisViewModelTest {
         assertEquals(listOf("Samedi soir"), viewModel.favorisMenus.value.map { it.occasion })
     }
 
+    @Test
+    fun unMenuSeMetAuCoeurSansRienTelecharger() = runTest {
+        val viewModel = creerViewModel()
+        backgroundScope.launch { viewModel.favorisMenus.collect {} }
+        val id = menus.brouillon()
+
+        viewModel.basculer(TypeFavori.Menu, "menu:$id")
+        advanceUntilIdle()
+
+        assertEquals(listOf(id), viewModel.favorisMenus.value.map { it.id })
+        assertTrue(photos.photosSauvees.isEmpty())
+    }
+
+    @Test
+    fun uneFicheIntrouvableOuSansPhotoGardeeNEntrePasEnFavori() = runTest {
+        val viewModel = creerViewModel(Profil(Majorite.Majeur, PreferenceBoissons.VinsEtCocktails))
+        abonner(viewModel)
+
+        recettes.reponse = UiState.Erreur(AppError.HorsLigne)
+        viewModel.basculer(TypeFavori.Plat, recette.id)
+        viewModel.basculer(TypeFavori.Boisson, "vin:inconnu")
+        viewModel.basculer(TypeFavori.Boisson, "autre:1")
+        advanceUntilIdle()
+        recettes.reponse = UiState.Contenu(recette)
+        photos.copieImpossible = true
+        viewModel.basculer(TypeFavori.Plat, recette.id)
+        advanceUntilIdle()
+
+        assertTrue(viewModel.idsPlats.value.isEmpty())
+        assertTrue(viewModel.idsBoissons.value.isEmpty())
+    }
+
+    @Test
+    fun retirerUnFavoriOublieSaPhotoLocale() = runTest {
+        val viewModel = creerViewModel()
+        abonner(viewModel)
+        viewModel.basculer(TypeFavori.Plat, recette.id)
+        advanceUntilIdle()
+        assertEquals(recette.photoUrl, viewModel.photoLocale(recette.id))
+
+        viewModel.basculer(TypeFavori.Plat, recette.id)
+        advanceUntilIdle()
+
+        assertTrue(viewModel.idsPlats.value.isEmpty())
+        assertTrue(recette.id !in photos.photosSauvees)
+    }
+
     private fun kotlinx.coroutines.test.TestScope.abonner(viewModel: FavorisViewModel) {
         backgroundScope.launch { viewModel.idsPlats.collect {} }
         backgroundScope.launch { viewModel.idsBoissons.collect {} }
@@ -128,9 +176,10 @@ class FavorisViewModelTest {
 
     private class FauxRecettes(private val fiche: Recette) : RecetteRepository {
         val charges = mutableListOf<String>()
+        var reponse: UiState<Recette> = UiState.Contenu(fiche)
         override fun observerRecette(id: String): Flow<UiState<Recette>> {
             charges += id
-            return flowOf(UiState.Contenu(fiche))
+            return flowOf(reponse)
         }
         override fun observerEnCache(ids: List<String>) = flowOf(listOf(fiche).filter { it.id in ids })
         override suspend fun rechercher(nom: String): ResultatApi<List<Recette>> = ResultatApi.Succes(emptyList())
@@ -162,10 +211,15 @@ class FavorisViewModelTest {
 
     private class FauxPhotos : PhotosHorsLigne {
         val photosSauvees = mutableMapOf<String, String?>()
+        var copieImpossible = false
         override fun garder(urls: List<String>) = Unit
         override suspend fun garderFavori(id: String, url: String?): Boolean {
+            if (copieImpossible) return false
             photosSauvees[id] = url
             return true
+        }
+        override fun oublierFavori(id: String) {
+            photosSauvees -= id
         }
         override fun photoFavori(id: String): String? = photosSauvees[id]
     }

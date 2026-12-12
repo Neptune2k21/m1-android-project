@@ -159,10 +159,57 @@ class ExplorerViewModelTest {
         assertTrue(vm.resultats().isEmpty())
     }
 
+    @Test fun desFiltresIndisponiblesSeRechargentAvecReessayer() = runTest {
+        source.optionsHorsLigne = true
+        val vm = vm()
+        advanceUntilIdle()
+        assertEquals(AppError.HorsLigne, vm.etat.value.erreurOptions)
+        assertTrue(vm.etat.value.categories.isEmpty())
+
+        source.optionsHorsLigne = false
+        vm.reessayerOptions()
+        advanceUntilIdle()
+        assertNull(vm.etat.value.erreurOptions)
+        assertEquals(listOf("Vegetarian"), vm.etat.value.categories.map { it.nom })
+    }
+
+    @Test fun desFichesPerduesEnRouteGardentLesAutresAvecUneAlerte() = runTest {
+        source.fichesHorsLigne = { it == "mealdb:3" }
+        val vm = vm()
+        advanceUntilIdle()
+        val contenu = vm.etat.value.resultats as UiState.Contenu
+        assertEquals(AppError.HorsLigne, contenu.erreur)
+        assertTrue(contenu.donnees.none { it.recette.id == "mealdb:3" })
+
+        // Les fiches déjà lues restent en mémoire : seul un écran neuf se retrouve sans rien
+        source.fichesHorsLigne = { true }
+        val neuf = vm()
+        advanceUntilIdle()
+        assertEquals(UiState.Erreur(AppError.HorsLigne), neuf.etat.value.resultats)
+    }
+
+    @Test fun retoucherUnRegimeOuUnAppareilLeRetireEtLaMemeSaisieNeRelancePas() = runTest {
+        val vm = vm()
+        advanceUntilIdle()
+        vm.regime(Regime.Vegetarien)
+        vm.regime(Regime.Vegetarien)
+        vm.materiel(Equipement.Four)
+        vm.materiel(Equipement.Four)
+        advanceUntilIdle()
+        assertTrue(vm.etat.value.regimes.isEmpty())
+        assertNull(vm.etat.value.materiel)
+
+        vm.chercher("")
+        advanceUntilIdle()
+        assertEquals(listOf(""), source.recherches)
+    }
+
     private fun ExplorerViewModel.resultats() = (etat.value.resultats as UiState.Contenu).donnees
 
     private class FauxExplorer : ExplorerRepository {
         var horsLigne = false
+        var optionsHorsLigne = false
+        var fichesHorsLigne: (String) -> Boolean = { false }
         var lookups = 0
         var etapes = emptyList<String>()
         var origine: String? = null
@@ -172,6 +219,7 @@ class ExplorerViewModelTest {
         val recherches = mutableListOf<String>()
         override suspend fun categories(): ResultatApi<List<Categorie>> {
             optionsBloquees?.await()
+            if (optionsHorsLigne) return ResultatApi.Echec(AppError.HorsLigne)
             return ResultatApi.Succes(listOf(Categorie("Vegetarian")))
         }
         override suspend fun pays(): ResultatApi<List<Pays>> {
@@ -186,6 +234,7 @@ class ExplorerViewModelTest {
         override suspend fun fiche(id: String): ResultatApi<Recette?> {
             if (id == "mealdb:2") secondeFicheBloquee?.await()
             lookups++
+            if (fichesHorsLigne(id)) return ResultatApi.Echec(AppError.HorsLigne)
             return ResultatApi.Succes(Recette(id, "Plat $id",
                 if (id == "mealdb:1") listOf(Ingredient("flour", lireQuantite("100 g"))) else emptyList(),
                 etapes, pays = code, origineCulinaire = origine, categorie = "Vegetarian"))

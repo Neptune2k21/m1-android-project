@@ -182,6 +182,71 @@ class CoursesViewModelTest {
         assertEquals(listOf("mealdb:1", "mealdb:2", "menu:7"), liste().groupes.map { it.cle })
     }
 
+    @Test
+    fun `sans selection ni coche rien n est retire ni annulable`() = runTest {
+        suivre()
+        val avant = liste()
+
+        vm.changerPortions(8)
+        vm.retirerPlat()
+        vm.annulerRetrait()
+        runCurrent()
+
+        assertEquals(avant, liste())
+        assertNull(vm.retrait.value)
+        vm.choisir("mealdb:2")
+        runCurrent()
+        liste().lignes.filter { it.coche }.forEach { vm.cocher(it, false) }
+        runCurrent()
+        vm.retirerCoches()
+        runCurrent()
+        assertNull(vm.retrait.value)
+    }
+
+    @Test
+    fun `les personnes restent entre 1 et 12 et chaque rayon compte ses lignes prises`() = runTest {
+        suivre()
+        vm.choisir("mealdb:2")
+        runCurrent()
+
+        vm.changerPortions(40)
+        runCurrent()
+        assertEquals(12, liste().selection!!.portions)
+        vm.changerPortions(0)
+        runCurrent()
+        assertEquals(1, liste().selection!!.portions)
+
+        vm.choisir(null)
+        runCurrent()
+        assertEquals(listOf(Rayon.FruitsLegumes to 0, Rayon.Cremerie to 1, Rayon.Epicerie to 1), liste().rayons.map { it.rayon to it.pris })
+    }
+
+    @Test
+    fun `un nouveau retrait remplace le precedent qui devient definitif`() = runTest {
+        suivre()
+        vm.choisir("mealdb:1")
+        runCurrent()
+        vm.retirerPlat()
+        runCurrent()
+        vm.choisir("mealdb:2")
+        runCurrent()
+        vm.retirerPlat()
+        runCurrent()
+        assertEquals("Tajine", (vm.retrait.value as Retrait.Plat).nom)
+
+        vm.annulerRetrait()
+        runCurrent()
+        assertEquals(listOf("Tajine"), liste().plats.map { it.nom })
+    }
+
+    @Test
+    fun `un menu dont la fiche manque reste une puce sans nom`() {
+        val plat = PlatCourses("mealdb:5", "Soupe", 4, 4, emptyList(), ajouteLe = 1, menuId = 99)
+        val groupes = grouper(listOf(plat), emptyMap())
+        assertEquals(listOf(GroupeCourses.DuMenu(99, null, listOf(plat))), groupes)
+        assertEquals(4, groupes.single().portions)
+    }
+
     private val omelette = Recette("mealdb:3", "Omelette", listOf(Ingredient("Eggs", lireQuantite("4"))), listOf("Whisk."))
     private val soupe = Recette("mealdb:4", "Soupe", listOf(Ingredient("Leek", lireQuantite("2"))), listOf("Simmer."))
 

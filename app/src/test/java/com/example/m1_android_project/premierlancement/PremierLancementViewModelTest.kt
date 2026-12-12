@@ -154,4 +154,36 @@ class PremierLancementViewModelTest {
         viewModel.revenir()
         assertEquals(Etape.Regime, viewModel.etat.value.etape)
     }
+
+    @Test
+    fun `passer le materiel l oublie et passer les boissons dresse la table`() = runTest {
+        viewModel.repondreAge(majeur = true)
+        viewModel.continuer()
+        viewModel.continuer()
+        viewModel.basculerEquipement(Equipement.Grill)
+        viewModel.basculerEquipement(Equipement.Four)
+        viewModel.basculerEquipement(Equipement.Grill)
+        assertEquals(setOf(Equipement.Four), viewModel.etat.value.equipements)
+
+        viewModel.passer()
+        assertEquals(Etape.Boissons, viewModel.etat.value.etape)
+        assertTrue(viewModel.etat.value.equipements.isEmpty())
+
+        viewModel.passer()
+        assertTrue(viewModel.etat.value.enregistrement)
+        viewModel.revenir()
+        assertEquals("On ne revient pas pendant l'enregistrement", Etape.Boissons, viewModel.etat.value.etape)
+        advanceUntilIdle()
+        assertTrue(viewModel.etat.value.termine)
+    }
+
+    @Test
+    fun `l age ne se passe pas et on ne revient pas avant le regime`() {
+        viewModel.passer()
+        assertEquals(Etape.Age, viewModel.etat.value.etape)
+
+        viewModel.repondreAge(majeur = false)
+        viewModel.revenir()
+        assertEquals(Etape.Regime, viewModel.etat.value.etape)
+    }
 }

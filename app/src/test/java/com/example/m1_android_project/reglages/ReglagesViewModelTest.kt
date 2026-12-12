@@ -110,4 +110,14 @@ class ReglagesViewModelTest {
         assertFalse(vm.etat.value.erreur)
         assertEquals(Theme.Sombre, vm.etat.value.preferences?.theme)
     }
+
+    @Test fun unRegimeOuUneEvictionHorsDeSaListeEstIgnore() = runTest {
+        val vm = ReglagesViewModel(stockage)
+        runCurrent()
+        vm.choisirRegime(Regime.SansGluten)
+        vm.basculerEviction(Regime.Vegetarien)
+        runCurrent()
+        assertEquals(Profil().regimes, stockage.preferences.first().profil.regimes)
+        assertFalse(vm.etat.value.erreur)
+    }
 }
