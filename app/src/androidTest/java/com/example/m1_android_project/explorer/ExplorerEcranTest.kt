@@ -60,10 +60,36 @@ class ExplorerEcranTest {
     @Test fun horsLigneAvecReessaiEnSombre() {
         var essais = 0
         afficher(EtatExplorer(resultats = UiState.Erreur(AppError.HorsLigne)), true) { essais++ }
-        compose.onNodeWithText("Pas de réseau, pas de service.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("La recherche a besoin du réseau.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Pas de réseau, pas de service.").assertDoesNotExist()
         compose.onNodeWithText("Réessayer").performScrollTo().performClick()
         assertEquals(1, essais)
         compose.onNodeWithText("Aucun plat", substring = true).assertDoesNotExist()
+    }
+
+    @Test fun rechercheDeCocktailsHorsLigneAfficheLeMessageDeRecherche() {
+        var essais = 0
+        compose.setContent {
+            TableTheme {
+                ExplorerEcran(
+                    etat = EtatExplorer(resultats = UiState.Contenu(emptyList())),
+                    onRecherche = {}, onOuvrirFiche = {}, onVoirPlus = {}, onReessayer = {},
+                    onCategorie = {}, onPays = {}, onRegime = {}, onMateriel = {}, onOptions = {},
+                    etatCocktails = EtatCocktailsExplorer(resultat = UiState.Erreur(AppError.HorsLigne)),
+                    onReessayerCocktails = { essais++ },
+                )
+            }
+        }
+        compose.onNodeWithText("Cocktails").performClick()
+        compose.onNodeWithText("La recherche a besoin du réseau.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Réessayer").performScrollTo().performClick()
+        assertEquals(1, essais)
+    }
+
+    @Test fun uneAutreErreurDeRechercheGardeLArdoiseCommune() {
+        afficher(EtatExplorer(resultats = UiState.Erreur(AppError.Serveur)), false)
+        compose.onNodeWithText("La recherche a besoin du réseau.").assertDoesNotExist()
+        compose.onNodeWithText("Réessayer").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun ongletsBoissonsAffichentLesResultatsEtOuvrentLesFiches() {
