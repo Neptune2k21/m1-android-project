@@ -280,10 +280,10 @@ private fun detailBoisson(boisson: Boisson): String? = when (boisson) {
     is Cocktail -> boisson.ingredients.take(3).joinToString { it.nom }.ifEmpty { null }
 }
 
-private fun origine(recette: Recette): String? =
+internal fun origine(recette: Recette): String? =
     listOfNotNull(recette.pays?.let(::nomPays) ?: recette.origineCulinaire, recette.categorie).joinToString(" · ").ifEmpty { null }
 
-private fun CouleurVin.libelle(): Int = when (this) {
+internal fun CouleurVin.libelle(): Int = when (this) {
     CouleurVin.Rouge -> R.string.vin_rouge
     CouleurVin.Blanc -> R.string.vin_blanc
     CouleurVin.Rose -> R.string.vin_rose

@@ -174,15 +174,15 @@ private fun Carte(
     }
 }
 
-private data class Envie(
+internal data class Envie(
     @StringRes val libelle: Int,
     val categorie: String? = null,
     val regime: Regime? = null,
 )
 
-private data class PaysEnVedette(val code: String, val origineCulinaire: String)
+internal data class PaysEnVedette(val code: String, val origineCulinaire: String)
 
-private val envies = listOf(
+internal val envies = listOf(
     Envie(R.string.carte_envie_pates, categorie = "Pasta"),
     Envie(R.string.carte_envie_mer, categorie = "Seafood"),
     Envie(R.string.carte_envie_vegetarien, regime = Regime.Vegetarien),
@@ -195,7 +195,7 @@ private val envies = listOf(
     Envie(R.string.carte_envie_vegetalien, categorie = "Vegan"),
 )
 
-private val paysEnVedette = listOf(
+internal val paysEnVedette = listOf(
     PaysEnVedette("FR", "French"),
     PaysEnVedette("IT", "Italian"),
     PaysEnVedette("MX", "Mexican"),
