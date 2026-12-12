@@ -46,6 +46,7 @@ fun <T : Any> StateScreen(
     etat: UiState<T>,
     onReessayer: () -> Unit,
     modifier: Modifier = Modifier,
+    ardoise: @Composable (AppError) -> Unit = { ArdoiseErreur(it, onReessayer) },
     contenu: @Composable (T) -> Unit,
 ) {
     AnimatedContent(
@@ -61,7 +62,7 @@ fun <T : Any> StateScreen(
     ) { courant ->
         when (courant) {
             UiState.Chargement -> ChargementDiffere(Modifier.fillMaxSize())
-            is UiState.Erreur -> Erreur(courant.cause, onReessayer)
+            is UiState.Erreur -> Erreur { ardoise(courant.cause) }
             is UiState.Contenu -> Contenu(courant.donnees, courant.erreur, onReessayer, contenu)
         }
     }
@@ -124,7 +125,7 @@ fun BandeauErreur(erreur: AppError, onReessayer: () -> Unit, modifier: Modifier 
 
 // Centrée s'il y a la place, défilante sinon
 @Composable
-private fun Erreur(cause: AppError, onReessayer: () -> Unit) {
+private fun Erreur(ardoise: @Composable () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
@@ -133,7 +134,7 @@ private fun Erreur(cause: AppError, onReessayer: () -> Unit) {
                 .padding(TableTheme.espacements.marge),
             contentAlignment = Alignment.Center,
         ) {
-            ArdoiseErreur(cause, onReessayer)
+            ardoise()
         }
     }
 }
