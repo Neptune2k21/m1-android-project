@@ -16,7 +16,9 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -103,11 +105,56 @@ class CarteViewModelTest {
         assertEquals(listOf(Profil(), vegetarien), cartes.demandes)
     }
 
+    @Test
+    fun `reessayer une carte servie la garde affichee pendant le tirage`() = runTest {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        cartes.tirage = CompletableDeferred()
+
+        viewModel.reessayer()
+        runCurrent()
+
+        assertEquals(UiState.Contenu(carte), viewModel.etat.value)
+        assertEquals(2, cartes.demandes.size)
+    }
+
+    @Test
+    fun `actualiser pendant le premier tirage ne le double pas`() = runTest {
+        cartes.tirage = CompletableDeferred()
+        val viewModel = viewModel()
+        runCurrent()
+
+        viewModel.actualiser()
+        runCurrent()
+
+        assertEquals(UiState.Chargement, viewModel.etat.value)
+        assertEquals(1, cartes.demandes.size)
+    }
+
+    @Test
+    fun `au retour une erreur ou un dessert hors ligne relancent la carte`() = runTest {
+        cartes.reponse = UiState.Erreur(AppError.HorsLigne)
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        viewModel.actualiser()
+        advanceUntilIdle()
+        assertEquals(2, cartes.demandes.size)
+
+        cartes.reponse = UiState.Contenu(carte.copy(dessert = Place.Indisponible(AppError.HorsLigne)))
+        viewModel.reessayer()
+        advanceUntilIdle()
+        viewModel.actualiser()
+        advanceUntilIdle()
+        assertEquals(4, cartes.demandes.size)
+    }
+
     private class FausseCarte(var reponse: UiState<CarteDuJour>) : CarteDuJourRepository {
         val demandes = mutableListOf<Profil>()
+        var tirage: CompletableDeferred<Unit>? = null
 
         override suspend fun carteDuJour(profil: Profil): UiState<CarteDuJour> {
             demandes += profil
+            tirage?.await()
             return reponse
         }
     }

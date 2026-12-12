@@ -19,12 +19,14 @@ class FicheVinViewModelTest {
         "Fruité", listOf("Volaille"), temperatureServiceCelsius = 16)
     private val profils = FauxProfilRepository()
     private var echec = false
+    private var malforme = false
     private var absent = false
     private var lectures = 0
     private val source = object : VinRepository {
         override suspend fun catalogue(): List<Vin> {
             lectures++
             if (echec) throw IOException("asset illisible")
+            require(!malforme) { "JSON invalide" }
             return if (absent) emptyList() else listOf(vin)
         }
     }
@@ -73,6 +75,15 @@ class FicheVinViewModelTest {
             vm.reessayer()
             assertEquals(UiState.Chargement, awaitItem())
             assertEquals(UiState.Contenu(FicheVin.Visible(vin)), awaitItem())
+        }
+    }
+
+    @Test fun unCatalogueMalFormeSAfficheCommeUnEchecDeLecture() = runTest {
+        majeur()
+        malforme = true
+        vm().etat.test {
+            assertEquals(UiState.Chargement, awaitItem())
+            assertEquals(UiState.Contenu(FicheVin.EchecLecture), awaitItem())
         }
     }
 }
