@@ -136,5 +136,12 @@ kover {
                 classes("*_Impl", "*_Impl$*")
             }
         }
+
+        // La CI échoue sous 70 % des lignes
+        verify {
+            rule {
+                minBound(70)
+            }
+        }
     }
 }

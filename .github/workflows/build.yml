@@ -26,3 +26,18 @@ jobs:
           cache: gradle
 
       - run: ./gradlew assembleDebug test lintDebug
+
+      - name: Rapport de couverture
+        run: |
+          ./gradlew koverHtmlReportDebug
+          echo "### Couverture Kover" >> "$GITHUB_STEP_SUMMARY"
+          ./gradlew -q koverLogDebug | grep -i coverage >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: couverture-kover
+          path: app/build/reports/kover/htmlDebug
+          retention-days: 14
+
+      - name: Au moins 70 % des lignes
+        run: ./gradlew koverVerifyDebug

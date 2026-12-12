@@ -59,12 +59,15 @@ class AccordsViewModelTest {
     private val alcoolises = mutableSetOf("cocktaildb:11000", "cocktaildb:11007")
     private val sauvignon = Vin("vin:sauvignon-blanc", "Sauvignon blanc", "Sauvignon", CouleurVin.Blanc, "Vif", emptyList(), temperatureServiceCelsius = 9)
 
+    private var lireVins: () -> List<Vin> = { listOf(sauvignon) }
     private val vins = object : VinRepository {
-        override suspend fun catalogue(): List<Vin> = listOf(sauvignon)
+        override suspend fun catalogue(): List<Vin> = lireVins()
     }
+    private val etatsBoissons = mutableMapOf<String, UiState<Cocktail>>()
     private val ingredients = mutableMapOf<String, List<String>>()
     private val boissons = object : BoissonRepository {
         override fun observerCocktail(id: String): Flow<UiState<Cocktail>> {
+            etatsBoissons[id]?.let { return flowOf(it) }
             val composition = ingredients[id].orEmpty().map { Ingredient(it) }
             return flowOf(UiState.Contenu(Cocktail(id, "Boisson $id", id in alcoolises, composition, listOf("Mélanger."))))
         }
@@ -208,6 +211,69 @@ class AccordsViewModelTest {
 
         assertEquals(platDuJour, table.plat)
         assertTrue(recettes.observations.isEmpty())
+    }
+
+    @Test
+    fun `un vin absent du catalogue ou illisible laisse le cocktail servi`() = runTest {
+        adulte()
+        lireVins = { emptyList() }
+        val absent = viewModel().servie()
+        assertEquals(Place.Indisponible(AppError.Introuvable), absent.verre)
+        assertEquals("cocktaildb:11000", absent.cocktail.servie()?.id)
+
+        lireVins = { throw IOException("illisible") }
+        assertEquals(Place.Indisponible(AppError.Serveur), viewModel().servie().verre)
+    }
+
+    @Test
+    fun `un accord sans vin sert les boissons sans alcool meme a un adulte`() = runTest {
+        adulte()
+        accords = FauxAccordsRepository(Accords(PrioriteAccord.SansAlcool, emptyList(), emptyList(), listOf("cocktaildb:13036")))
+
+        val table = viewModel().servie()
+
+        assertTrue(table.avecAlcool)
+        assertEquals("cocktaildb:13036", table.verre.servie()?.id)
+        assertEquals(Place.Vide, table.cocktail)
+    }
+
+    @Test
+    fun `une boisson hors ligne rend sa place indisponible et une boisson en chargement la laisse en cours`() = runTest {
+        etatsBoissons["cocktaildb:13036"] = UiState.Erreur(AppError.HorsLigne)
+        etatsBoissons["cocktaildb:12862"] = UiState.Erreur(AppError.HorsLigne)
+        val horsLigne = viewModel().servie()
+        assertEquals(Place.Indisponible(AppError.HorsLigne), horsLigne.verre)
+        assertEquals(Place.Indisponible(AppError.HorsLigne), horsLigne.cocktail)
+
+        etatsBoissons["cocktaildb:12862"] = UiState.Chargement
+        val enCours = viewModel().etat.map { (it as? UiState.Contenu)?.donnees }.filterNotNull()
+            .first { it.dessert !is Place.EnCours }
+        assertEquals(Place.EnCours, enCours.verre)
+    }
+
+    @Test
+    fun `reessayer relance le dessert qui avait echoue`() = runTest {
+        var reponse: ResultatApi<Recette?> = ResultatApi.Echec(AppError.HorsLigne)
+        desserts = object : DessertRepository {
+            override suspend fun dessertPour(recette: Recette, profil: Profil) = reponse
+        }
+        val viewModel = viewModel()
+        garderOuvert(viewModel)
+        assertEquals(Place.Indisponible(AppError.HorsLigne), viewModel.servie().dessert)
+
+        reponse = ResultatApi.Succes(FauxDessertRepository.Exemple)
+        viewModel.reessayer()
+
+        assertEquals(Place.Servie(FauxDessertRepository.Exemple), viewModel.servie { it.dessert is Place.Servie }.dessert)
+    }
+
+    @Test
+    fun `un plat lu dans le cache garde son erreur de rafraichissement`() = runTest {
+        recettes.etat.value = UiState.Contenu(plat, AppError.HorsLigne)
+
+        val etat = viewModel().etat.first { it is UiState.Contenu }
+
+        assertEquals(AppError.HorsLigne, (etat as UiState.Contenu).erreur)
     }
 
     private fun sansAlcool(vararg mocktails: String) = FauxAccordsRepository(
