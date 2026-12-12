@@ -292,6 +292,8 @@
     <string name="explorer_plus">Voir plus</string>
     <string name="explorer_partiel">Recherche incomplète</string>
     <string name="explorer_partiel_message">Certains résultats ne sont pas disponibles. Vous pouvez réessayer.</string>
+    <string name="explorer_hors_ligne_titre">La recherche a besoin du réseau.</string>
+    <string name="explorer_hors_ligne_texte">Vos favoris, vos menus, la carte du jour et les fiches déjà ouvertes restent disponibles. Reconnectez-vous pour chercher.</string>
     <string name="explorer_signalee">À vérifier selon votre profil</string>
     <string name="explorer_substitution">Remplacez %1$s par %2$s</string>
     <string name="explorer_materiel_inconnu">Matériel non précisé</string>

@@ -6,6 +6,7 @@ import androidx.room.DeleteColumn
 import androidx.room.RoomDatabase
 import androidx.room.migration.AutoMigrationSpec
 import com.example.m1_android_project.core.database.dao.BoissonDao
+import com.example.m1_android_project.core.database.dao.CacheDao
 import com.example.m1_android_project.core.database.dao.CarteDuJourDao
 import com.example.m1_android_project.core.database.dao.CoursesDao
 import com.example.m1_android_project.core.database.dao.FavorisDao
@@ -47,6 +48,8 @@ abstract class TableDatabase : RoomDatabase() {
     abstract fun favorisDao(): FavorisDao
 
     abstract fun menuDao(): MenuDao
+
+    abstract fun cacheDao(): CacheDao
 
     /** Le matériel et les durées se lisent dans les étapes à l'affichage */
     @DeleteColumn.Entries(
