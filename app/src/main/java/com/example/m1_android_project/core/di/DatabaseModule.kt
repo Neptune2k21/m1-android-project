@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.example.m1_android_project.core.database.TableDatabase
 import com.example.m1_android_project.core.database.dao.BoissonDao
+import com.example.m1_android_project.core.database.dao.CacheDao
 import com.example.m1_android_project.core.database.dao.CarteDuJourDao
 import com.example.m1_android_project.core.database.dao.CoursesDao
 import com.example.m1_android_project.core.database.dao.FavorisDao
@@ -42,6 +43,9 @@ object DatabaseModule {
 
     @Provides
     fun provideMenuDao(database: TableDatabase): MenuDao = database.menuDao()
+
+    @Provides
+    fun provideCacheDao(database: TableDatabase): CacheDao = database.cacheDao()
 
     private const val DATABASE_NAME = "table.db"
 }

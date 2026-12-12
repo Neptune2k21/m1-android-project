@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -25,6 +26,7 @@ import com.example.m1_android_project.R
 import com.example.m1_android_project.core.designsystem.composant.Bandeau
 import com.example.m1_android_project.core.designsystem.composant.BoutonRetour
 import com.example.m1_android_project.core.designsystem.composant.BoutonSecondaire
+import com.example.m1_android_project.core.designsystem.composant.EtatVide
 import com.example.m1_android_project.core.data.PaysCarte
 import com.example.m1_android_project.core.network.Sources
 import com.example.m1_android_project.core.designsystem.theme.TableTheme
@@ -225,7 +227,8 @@ fun ExplorerEcran(
                         action = stringResource(R.string.reessayer), onAction = onReessayer,
                     )
                 }
-                StateScreen(contenu?.copy(erreur = null) ?: etat.resultats, onReessayer, Modifier.weight(1f)) { plats ->
+                StateScreen(contenu?.copy(erreur = null) ?: etat.resultats, onReessayer, Modifier.weight(1f),
+                    ardoise = { ArdoiseRecherche(it, onReessayer) }) { plats ->
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(2), state = grille,
                         verticalArrangement = Arrangement.spacedBy(espaces.l),
@@ -268,7 +271,8 @@ fun ExplorerEcran(
                         ),
                     )
                 }
-                StateScreen(etatCocktails.resultat, onReessayerCocktails, Modifier.weight(1f)) { cocktails ->
+                StateScreen(etatCocktails.resultat, onReessayerCocktails, Modifier.weight(1f),
+                    ardoise = { ArdoiseRecherche(it, onReessayerCocktails) }) { cocktails ->
                     if (cocktails.isEmpty()) {
                         Text(stringResource(R.string.explorer_aucun_cocktail), Modifier.padding(top = espaces.m),
                             style = TableTheme.typo.corps, color = TableTheme.couleurs.texteSecondaire)
@@ -317,6 +321,20 @@ fun ExplorerEcran(
         }
     }
     if (filtres) FiltresExplorer(etat, { filtres = false }, onCategorie, onRegime, onMateriel, onOptions)
+}
+
+/** Hors ligne, la recherche rappelle ce qui reste ouvert ; les autres erreurs gardent l'ardoise commune */
+@Composable
+private fun ArdoiseRecherche(cause: AppError, onReessayer: () -> Unit) {
+    if (cause != AppError.HorsLigne) return ArdoiseErreur(cause, onReessayer)
+    EtatVide(
+        rubrique = stringResource(R.string.erreur_hors_ligne),
+        titre = stringResource(R.string.explorer_hors_ligne_titre),
+        texte = stringResource(R.string.explorer_hors_ligne_texte),
+        action = stringResource(R.string.reessayer),
+        onAction = onReessayer,
+        illustration = painterResource(R.drawable.illustration_etat_ardoise_effacee),
+    )
 }
 
 @Composable
