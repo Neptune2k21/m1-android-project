@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" fill="none">
+  <!-- Kover : la jauge de couverture des tests -->
+  <rect width="256" height="256" rx="60" fill="#242938"/>
+  <path d="M48 168 A80 80 0 0 1 208 168" stroke="#3A4152" stroke-width="22" stroke-linecap="round"/>
+  <path d="M48 168 A80 80 0 0 1 185 112" stroke="#B07CFF" stroke-width="22" stroke-linecap="round"/>
+  <path d="M128 168 L170 120" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="128" cy="168" r="12" fill="#FFFFFF"/>
+</svg>

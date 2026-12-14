@@ -1,0 +1,14 @@
+# Le seuil bloquant reste koverVerifyDebug, Codecov commente seulement
+coverage:
+  status:
+    project:
+      default:
+        target: 70%
+        threshold: 1%
+    patch:
+      default:
+        informational: true
+
+comment:
+  layout: "condensed_header, diff, files"
+  require_changes: false

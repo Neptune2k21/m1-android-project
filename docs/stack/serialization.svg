@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" fill="none">
+  <!-- kotlinx.serialization : des accolades JSON -->
+  <rect width="256" height="256" rx="60" fill="#242938"/>
+  <g stroke="#B07CFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 60 C76 60 80 80 80 104 C80 120 72 128 58 128 C72 128 80 136 80 152 C80 176 76 196 100 196"/>
+    <path d="M156 60 C180 60 176 80 176 104 C176 120 184 128 198 128 C184 128 176 136 176 152 C176 176 180 196 156 196"/>
+  </g>
+</svg>
