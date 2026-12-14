@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" fill="none">
+  <!-- Retrofit et OkHttp : une requête part, la réponse revient -->
+  <rect width="256" height="256" rx="60" fill="#242938"/>
+  <g stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 100 H190 M160 70 L190 100 L160 130" stroke="#3DDC84"/>
+    <path d="M196 160 H66 M96 130 L66 160 L96 190" stroke="#4FC3F7"/>
+  </g>
+</svg>

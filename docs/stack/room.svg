@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" fill="none">
+  <!-- Room : une base de données locale -->
+  <rect width="256" height="256" rx="60" fill="#242938"/>
+  <g fill="#3DDC84">
+    <path d="M58 80 V176 C58 196 198 196 198 176 V80 Z" opacity="0.85"/>
+    <ellipse cx="128" cy="80" rx="70" ry="22"/>
+  </g>
+  <g stroke="#242938" stroke-width="8" fill="none">
+    <path d="M58 112 C58 132 198 132 198 112"/>
+    <path d="M58 144 C58 164 198 164 198 144"/>
+  </g>
+</svg>
