@@ -17,6 +17,9 @@ jobs:
     name: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -29,7 +32,7 @@ jobs:
 
       - name: Rapport de couverture
         run: |
-          ./gradlew koverHtmlReportDebug
+          ./gradlew koverHtmlReportDebug koverXmlReportDebug
           echo "### Couverture Kover" >> "$GITHUB_STEP_SUMMARY"
           ./gradlew -q koverLogDebug | grep -i coverage >> "$GITHUB_STEP_SUMMARY"
 
@@ -38,6 +41,14 @@ jobs:
           name: couverture-kover
           path: app/build/reports/kover/htmlDebug
           retention-days: 14
+
+      - name: Envoi à Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          use_oidc: true
+          files: app/build/reports/kover/reportDebug.xml
+          disable_search: true
+          flags: unittests
 
       - name: Au moins 70 % des lignes
         run: ./gradlew koverVerifyDebug
