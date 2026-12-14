@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" fill="none">
+  <!-- Navigation Compose : un trajet d'un écran à l'autre -->
+  <rect width="256" height="256" rx="60" fill="#242938"/>
+  <path d="M70 186 C70 120 186 150 186 84" stroke="#3DDC84" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 26" fill="none"/>
+  <circle cx="70" cy="190" r="20" fill="#3DDC84"/>
+  <path d="M186 50 C166 50 152 64 152 84 C152 106 186 132 186 132 C186 132 220 106 220 84 C220 64 206 50 186 50 Z" fill="#FFB020"/>
+  <circle cx="186" cy="84" r="11" fill="#242938"/>
+</svg>
