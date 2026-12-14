@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -354,9 +355,12 @@ private fun CartePlat(
 ) {
     val couleurs = TableTheme.couleurs
     val espaces = TableTheme.espacements
+    // Sans fond teinté, l'arrondi du bas rognait le pays
+    val forme = if (emblematique != null) TableTheme.formes.photo
+        else TableTheme.formes.photo.copy(bottomStart = CornerSize(0), bottomEnd = CornerSize(0))
     Column(
         Modifier.fillMaxWidth()
-            .clip(TableTheme.formes.photo)
+            .clip(forme)
             .background(if (emblematique != null) couleurs.teinteAccent else couleurs.fond)
             .clickable(onClick = onClick),
     ) {

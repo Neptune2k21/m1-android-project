@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" fill="none">
+  <!-- DataStore : la clé des préférences -->
+  <rect width="256" height="256" rx="60" fill="#242938"/>
+  <circle cx="96" cy="128" r="40" stroke="#FFB020" stroke-width="18"/>
+  <path d="M136 128 H206 M180 128 V160 M204 128 V152" stroke="#FFB020" stroke-width="18" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- le è de « complète » : la feuille du splash fait l'accent, trois étincelles au point d'impact -->
+  <g transform="translate(35.77 79.13)">
+    <g transform="scale(0.029 -0.029)">
+      <path d="M658 -28Q496 -28 358.5 41.5Q221 111 137.0 239.0Q53 367 53 543Q53 716 134.5 842.5Q216 969 353.5 1038.5Q491 1108 660 1108Q752 1108 847.5 1081.0Q943 1054 1024.0 984.5Q1105 915 1154.5 789.0Q1204 663 1204 465H310V661H845L826 616Q816 697 791.5 747.5Q767 798 730.5 821.5Q694 845 648 845Q581 845 541.0 803.5Q501 762 483.0 693.0Q465 624 465 541Q465 414 508.0 334.5Q551 255 654 255Q714 255 760.0 286.5Q806 318 834 390L1186 311Q1148 186 1062.0 111.5Q976 37 868.5 4.5Q761 -28 658 -28Z" fill="#0F1F17"/>
+    </g>
+  </g>
+  <g transform="translate(52.5 36.5)">
+    <g transform="rotate(-42)">
+      <g transform="scale(0.43)">
+          <path d="M0,-21 C14.04,-13.33 14.04,13.33 0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z" fill="#0F1F17" opacity="0.12" transform="translate(1.6 2.2)"/>
+          <path d="M0,-21 C14.04,-13.33 14.04,13.33 0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z" fill="#16764A"/>
+          <path d="M0,-21 L0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z" fill="#0E5C39"/>
+          <rect x="-0.7" y="-16" width="1.4" height="32" fill="#FFFFFF" opacity="0.3"/>
+      </g>
+    </g>
+  </g>
+  <g fill="none" stroke="#FFB020" stroke-width="2.2" stroke-linecap="round">
+    <path d="M66.5,38.5 L70.5,35"/>
+    <path d="M68.5,44 L73.5,43.5"/>
+    <path d="M63,33.5 L64.5,29"/>
+  </g>
+</svg>
