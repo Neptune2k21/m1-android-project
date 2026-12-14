@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
-    <string name="app_name">m1-android-project</string>
+    <string name="app_name">Table complète</string>
     <string name="langue" translatable="false">fr</string>
     <string name="mention_sanitaire">L’abus d’alcool est dangereux pour la santé. À consommer avec modération.</string>
 

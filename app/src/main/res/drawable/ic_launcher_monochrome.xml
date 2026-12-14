@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Généré depuis design/illustrations/icone/monochrome.svg par vers_drawable.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="35.77"
+        android:translateY="79.13">
+        <group
+            android:scaleX="0.029"
+            android:scaleY="-0.029">
+            <path
+                android:pathData="M658 -28Q496 -28 358.5 41.5Q221 111 137.0 239.0Q53 367 53 543Q53 716 134.5 842.5Q216 969 353.5 1038.5Q491 1108 660 1108Q752 1108 847.5 1081.0Q943 1054 1024.0 984.5Q1105 915 1154.5 789.0Q1204 663 1204 465H310V661H845L826 616Q816 697 791.5 747.5Q767 798 730.5 821.5Q694 845 648 845Q581 845 541.0 803.5Q501 762 483.0 693.0Q465 624 465 541Q465 414 508.0 334.5Q551 255 654 255Q714 255 760.0 286.5Q806 318 834 390L1186 311Q1148 186 1062.0 111.5Q976 37 868.5 4.5Q761 -28 658 -28Z"
+                android:fillColor="#000000" />
+        </group>
+    </group>
+    <group
+        android:translateX="52.5"
+        android:translateY="36.5">
+        <group
+            android:rotation="-42">
+            <group
+                android:scaleX="0.43"
+                android:scaleY="0.43">
+                <path
+                    android:pathData="M0,-21 C14.04,-13.33 14.04,13.33 0,21 C-14.04,13.33 -14.04,-13.33 0,-21 Z"
+                    android:fillColor="#000000" />
+            </group>
+        </group>
+    </group>
+</vector>

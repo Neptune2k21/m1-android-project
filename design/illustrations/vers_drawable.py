@@ -3,7 +3,8 @@
 
 Usage : python3 design/illustrations/vers_drawable.py
 Chaque design/illustrations/<dossier>/<nom>.svg devient
-app/src/main/res/drawable/illustration_<nom>.xml (tirets -> soulignés).
+app/src/main/res/drawable/illustration_<nom>.xml (tirets -> soulignés),
+sauf le dossier icone qui donne les calques ic_launcher_*.
 
 Sous-ensemble SVG pris en charge, celui des dessins du projet :
 g, path, circle, ellipse, rect (rx), line, clipPath ;
@@ -23,6 +24,12 @@ SORTIE = RACINE / "app" / "src" / "main" / "res" / "drawable"
 SVG = "{http://www.w3.org/2000/svg}"
 HERITES = ("fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin")
 TAILLE_MAX = 200
+# Calques de l'icône -> noms attendus par l'adaptive icon
+ICONE = {
+    "fond": "ic_launcher_background.xml",
+    "premier-plan": "ic_launcher_foreground.xml",
+    "monochrome": "ic_launcher_monochrome.xml",
+}
 
 
 def nombre(x):
@@ -182,7 +189,8 @@ def main():
     if not sources:
         sys.exit(f"Aucun SVG dans {SOURCES}")
     for svg in sources:
-        cible = SORTIE / f"illustration_{svg.stem.replace('-', '_')}.xml"
+        nom = ICONE.get(svg.stem) if svg.parent.name == "icone" else None
+        cible = SORTIE / (nom or f"illustration_{svg.stem.replace('-', '_')}.xml")
         cible.write_text(vers_drawable(svg), encoding="utf-8")
         print(f"{svg.relative_to(RACINE)} -> {cible.relative_to(RACINE)}")
 
